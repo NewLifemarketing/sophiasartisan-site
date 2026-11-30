@@ -1358,3 +1358,17 @@ ul.tick li::before {
   position: absolute !important; left: -9999px !important; top: auto !important;
   width: 1px !important; height: 1px !important; overflow: hidden !important;
 }
+
+/* Consent line under each Submit. Smaller than body copy but not grey-on-grey
+   — it has to be readable, since it is the notice people are agreeing to. */
+.form-consent {
+  margin-top: 14px; font-size: .84rem; line-height: 1.55;
+  color: var(--ink-soft); max-width: 46em;
+}
+.form-consent a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Stands where the retailer log-in button used to. Plain statement of fact,
+   not a disabled control, so nothing implies a portal is about to open. */
+.portal-note {
+  margin: 0; font-size: .92rem; color: var(--ink-soft);
+}
