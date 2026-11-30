@@ -143,7 +143,7 @@
  <div class="wrap">
  <h1 class="kicker" style="font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.9em">cannabis wholesale licensed producers</h1>
  <p class="hero-display" style="font-family:var(--display);font-weight:600;line-height:1.12;font-size:clamp(2.4rem,5.5vw,4rem);letter-spacing:-.01em;margin:0 0 .3em">We have manufactured for other licence holders since 2022. Your listing is not our first.</p>
- <p class="hero-sub">Over a million units produced and delivered, more than thirty cannabis SKUs manufactured under contract, and warehouse and flow-through experience. Two brands of our own, and a full education kit behind a free retail login.</p>
+ <p class="hero-sub">Over a million units produced and delivered, more than thirty cannabis SKUs manufactured under contract, and warehouse and flow-through experience. Two brands of our own, and a full education kit for the stores that carry them.</p>
  </div>
 </section>
 
@@ -222,9 +222,9 @@
 
 <section class="section" id="portal">
  <div class="wrap">
- <p class="kicker">Retail portal</p>
- <h2>Two account types, one login</h2>
- <p class="section-sub">Product information on this site is open to every adult visitor. The <strong>downloadable materials</strong> sit behind a free retail login, because they are written for the trade.</p>
+ <p class="kicker">Retail access</p>
+ <h2>Two account types</h2>
+ <p class="section-sub">Product information on this site is open to every adult visitor. The <strong>downloadable materials</strong> are for the trade, so we confirm who you are before sending them through.</p>
  <div class="tier-grid">
  <div class="tier" data-reveal data-reveal-delay="0">
  <h3>Retailers</h3>
@@ -252,9 +252,9 @@
  <p>Approved logo files and brand material for your listings and in-store use.</p>
  </div></div>
  <ol class="portal-steps">
- <li><strong>Register with your work email</strong> &mdash; accounts on a business domain are approved automatically.</li>
- <li><strong>We confirm the account</strong> &mdash; anything on a personal domain is reviewed by us before access is granted.</li>
- <li><strong>Download anytime</strong> &mdash; POS materials, education kits, specification sheets and comparison charts, always current.</li>
+ <li><strong>Register with your work email</strong> &mdash; tell us about your store and who you are.</li>
+ <li><strong>We review every registration</strong> &mdash; a person checks each one and confirms your access.</li>
+ <li><strong>We send the materials through</strong> &mdash; POS materials, education kits, specification sheets and comparison charts, always current.</li>
  </ol>
  <div class="portal-login"><span class="btn btn-ph" aria-disabled="true">Retailer log in &mdash; portal launching</span>
  <div class="portal-needs"></div></div>
@@ -282,6 +282,7 @@
  <p class="field"><label for="retailer-store_count">Number of stores <abbr title="required">*</abbr></label><input id="retailer-store_count" name="store_count" type="number" required></p>
  <p class="field"><label for="retailer-city_province">City / province <abbr title="required">*</abbr></label><input id="retailer-city_province" name="city_province" type="text" required></p>
  <p class="field"><label for="retailer-phone">Phone <abbr title="required">*</abbr></label><input id="retailer-phone" name="phone" type="tel" required></p>
+ <div class="sg-trap" aria-hidden="true"><label for="retailer-website">Website</label><input id="retailer-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
  <p class="form-actions">
  <button class="btn btn-solid" type="submit">Submit</button>
  </p>
@@ -401,6 +402,19 @@
 
  var payload = {};
  new FormData(form).forEach(function (v, k) { payload[k] = v; });
+
+ // Spam trap: a filled honeypot means a bot. Show the ordinary
+ // thank-you so it cannot tell it was caught, and send nothing.
+ if (payload.website) {
+ form.reset();
+ show(box, "ok",
+ "<strong>Thank you — we have your enquiry.</strong> " +
+ "Someone will come back to you shortly.");
+ btn.disabled = true;
+ btn.textContent = "Sent";
+ return;
+ }
+ delete payload.website;
 
  var label = btn.textContent;
  btn.disabled = true;

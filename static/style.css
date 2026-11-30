@@ -1351,3 +1351,10 @@ ul.tick li::before {
 .form-status.is-ok { background: rgba(132, 194, 141, .20); color: var(--ink); }
 .form-status.is-err { background: rgba(230, 85, 62, .13); color: var(--ink); }
 .form-status a { color: var(--navy); }
+
+/* Spam trap. Off-screen rather than display:none — a bot that reads the DOM
+   fills it either way, but display:none is the first thing a good bot skips. */
+.sg-trap {
+  position: absolute !important; left: -9999px !important; top: auto !important;
+  width: 1px !important; height: 1px !important; overflow: hidden !important;
+}
