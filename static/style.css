@@ -1319,3 +1319,35 @@ ul.tick li::before {
   .role-exps { grid-template-columns: 1fr; }
   .role-head { flex-direction: column; }
 }
+
+/* ----------------------------------------------------------------- forms --
+   Real enquiry forms (contact, retailer registration, co-manufacturing).
+   Deliberately plain: same type scale and button as the rest of the site, so
+   nothing about the page design changes by adding them. */
+.sg-form { margin-top: 1.2em; }
+.sg-form .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.sg-form label {
+  font-size: .82rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.sg-form label abbr { text-decoration: none; color: var(--red); }
+.sg-form input, .sg-form select, .sg-form textarea {
+  font: inherit; color: var(--ink); background: #fff;
+  border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px;
+  width: 100%; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.sg-form textarea { resize: vertical; min-height: 120px; }
+.sg-form input:focus, .sg-form select:focus, .sg-form textarea:focus {
+  outline: none; border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(102, 182, 175, .22);
+}
+.sg-form .form-actions { margin-top: 4px; }
+.sg-form button[disabled] { opacity: .6; cursor: default; }
+.form-status {
+  margin-top: 14px; padding: 12px 15px; border-radius: 8px;
+  font-size: .92rem; line-height: 1.5;
+}
+.form-status.is-pending { background: var(--mist-deep); color: var(--ink-soft); }
+.form-status.is-ok { background: rgba(132, 194, 141, .20); color: var(--ink); }
+.form-status.is-err { background: rgba(230, 85, 62, .13); color: var(--ink); }
+.form-status a { color: var(--navy); }
