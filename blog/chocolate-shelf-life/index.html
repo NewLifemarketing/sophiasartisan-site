@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chocolate shelf life: bloom, fat oxidation and moisture — Sophia’s Garden Artisan</title>
+<meta name="description" content="What limits chocolate shelf life: bloom at the surface, slow oxidation of the fat, and moisture, with what the research shows about holding off each one.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/chocolate-shelf-life/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Chocolate shelf life: bloom, fat oxidation and moisture — Sophia’s Garden Artisan">
+<meta property="og:description" content="What limits chocolate shelf life: bloom at the surface, slow oxidation of the fat, and moisture, with what the research shows about holding off each one.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/chocolate-shelf-life/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Chocolate shelf life</h1>
+ <p class="sga-title">Chocolate shelf life: the three things that end it and how each is held off</p>
+ <p class="sga-standfirst">Chocolate keeps because it holds very little water. What eventually changes it is physical and chemical: crystals at the surface, slow reactions in the fat, and moisture where it should not be.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/chocolate-shelf-life.jpg" alt="Three-column diagram of chocolate shelf life limits: bloom, fat oxidation and moisture, each with its cause and how it is held off" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Chocolate shelf life is rarely ended by microorganisms. It is ended at the surface and in the fat: by bloom, by the slow oxidation of the fat itself, and by moisture arriving where the product was made to keep it out. Each of those has a different cause, and each is held off by a different set of conditions, most of them decided before the chocolate leaves the line.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#why-chocolate-shelf-life-is-not-a-microbial-question">Why chocolate shelf life is not a microbial question</a></li>
+ <li><a href="#bloom-the-visible-limit">Bloom: the visible limit</a></li>
+ <li><a href="#fat-oxidation-the-slow-limit">Fat oxidation: the slow limit</a></li>
+ <li><a href="#moisture-the-surface-limit">Moisture: the surface limit</a></li>
+ <li><a href="#how-chocolate-shelf-life-is-held-off">How chocolate shelf life is held off</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="why-chocolate-shelf-life-is-not-a-microbial-question">Why chocolate shelf life is not a microbial question</h2>
+ <p>Chocolate holds very little water. A 2013 review in <a href="https://doi.org/10.3389/fmicb.2013.00331">Frontiers in Microbiology</a> lists it among low-moisture ready-to-eat foods, and notes that Gram-negative bacteria need a water activity above 0.93 for growth. Chocolate sits well below that line, so bacteria do not multiply in it.</p>
+ <p>That is not the same as sterility. The same review calls control of Salmonella a challenging task for chocolate manufacturers, and a 2023 study in <a href="https://doi.org/10.1016/j.foodres.2023.113209">Food Research International</a> found Salmonella could survive in dark, milk and white chocolate for up to 12 months at 22 °C. Low moisture stops growth; it does not remove what is already there. What limits chocolate shelf life, once that is in hand, is physical and chemical change.</p>
+ <p>Those changes are slow. A 2019 study in <a href="https://doi.org/10.3390/nu11112719">Nutrients</a> followed chocolates and their ingredients for 18 months, which was the period to the products' best-before date, stored in their own packages at 21 °C and 65% relative humidity to simulate a warehouse or point of sale.</p>
+ <h2 id="bloom-the-visible-limit">Bloom: the visible limit</h2>
+ <p>Bloom is the pale film that forms on a chocolate surface. A 2020 study in <a href="https://doi.org/10.1038/s41598-020-66820-1">Scientific Reports</a> states plainly that bloom reduces the shelf life of chocolate, and classifies it by composition as fat bloom or sugar bloom. It lists three kinds of cause: flaws in composition, such as fatty fillings; manufacturing errors, such as poor tempering; and storage in warm or humid conditions. Fat bloom samples, it notes, typically consist of cocoa butter in its most stable crystal form, Form VI. What each kind of bloom is, and which production conditions hold it back, is covered in <a href="/blog/chocolate-bloom/">our post on chocolate bloom</a> and is not repeated here.</p>
+ <p>For chocolate shelf life, the useful point is where those causes sit. Composition and tempering are settled in production. Temperature and humidity are settled by storage, after the package is sealed, which is why the same chocolate can bloom early in one place and late in another.</p>
+ <h2 id="fat-oxidation-the-slow-limit">Fat oxidation: the slow limit</h2>
+ <p>The Nutrients study identifies the fat components as the main source of oxidative deterioration in chocolate, and of the off-flavours that come with it. It describes rancidity as a two-step process: triglycerides are first hydrolysed into free fatty acids, which then oxidise.</p>
+ <p>In practice, the same study found that process to be very slow. Despite the fat content of the chocolates, lipid oxidation at the end of 18 months was very slow, and the authors credit the cocoa material's own polyphenols, which continued to protect the fat even as they were themselves used up. Polyphenols fell by 64% in cocoa mass and 87% in cocoa powder over the period, against 5% and 14% for vitamin E. Tocopherols, the vitamin E compounds, act by donating a hydrogen atom to lipid free radicals and slowing the chain of peroxidation. The study also cites earlier work finding that adding nuts shortens the shelf life of chocolate.</p>
+ <p>Measuring that oxidation has a trap in it. The peroxide value, a common measure, counts the hydroperoxides that oxidation produces early on. The Nutrients study observed the peroxide value of some samples falling late in storage, because those hydroperoxides had already broken down into short-chain aldehydes and other secondary products. A low reading late in a product's life can therefore mean that oxidation has moved on, not that it never started, and a shelf-life study has to follow the product over time rather than test it once.</p>
+ <p>Milk adds its own route. A 2023 study in <a href="https://doi.org/10.1371/journal.pone.0284691">PLOS ONE</a> made milk chocolates from whole milk powders that had already been stored for 20, 120 and 180 days, and tracked cholesterol oxidation products over a year. Packaging made a measurable difference: sealed, oxygen-impermeable packaging cut those products by up to 34% against the same chocolate in unsealed standard packaging. Two controls follow from it. Ingredients enter the chocolate with their own age, and the package decides how much oxygen reaches the fat afterwards.</p>
+ <h2 id="moisture-the-surface-limit">Moisture: the surface limit</h2>
+ <p>The third limit is water arriving from outside. The 2020 study describes sugar bloom forming when moisture dissolves sugar at the surface and the sugar then recrystallises. The film is the chocolate's own sugar, moved and re-formed.</p>
+ <p>Moisture is controlled at two points. During production, our <a href="/canadian-craft-manufacturing/">craft manufacturing</a> page describes each batch being tempered and moulded into individual units under controlled temperature and humidity. After packaging, the package and the storage conditions carry the job. Warm or humid storage is one of the three causes of bloom the 2020 study names.</p>
+ <h2 id="how-chocolate-shelf-life-is-held-off">How chocolate shelf life is held off</h2>
+ <ul>
+ <li><strong>Bloom</strong>: correct tempering in production, and steady temperatures afterwards.</li>
+ <li><strong>Fat oxidation</strong>: ingredients that have not aged before use, the cocoa material's own polyphenols and tocopherols, and packaging that limits oxygen.</li>
+ <li><strong>Moisture</strong>: humidity control during moulding, a sealed package, and storage away from warmth and damp.</li>
+ </ul>
+ <p>For a cannabis chocolate, the label carries part of this. Section 123(1)(c)(iii) of the Cannabis Regulations requires the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-123.html">recommended storage conditions</a> on every cannabis product label. The Regulations define durable life, in <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-1.html">section 1</a>, as the period from packaging during which a product stored under appropriate conditions retains, without appreciable deterioration, its normal palatability and any other qualities claimed for it, and <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-132.2.html">section 132.2(1)</a> requires that date on an edible whose durable life is 90 days or less. Which dates an edible label carries, and which it may not, is covered in <a href="/blog/do-edibles-expire/">do edibles expire</a>. How a sealed package should be kept at home is in <a href="/blog/safe-storage-for-cannabis-edibles/">storage for cannabis at home</a>.</p>
+ <p>Stability on a shelf is one of the constraints our <a href="/product-innovation/">product innovation</a> page lists among those a format has to solve. The studies above used conventional chocolates and milk chocolate prototypes, not cannabis chocolate, and we draw no figure for our own products from them. The cannabinoid content of a product is a separate question with its own chemistry; the chocolate shelf life described here is the part the cocoa butter, the sugar and the package decide.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/chocolate-bloom/"><span class="sga-rel-thumb"><img src="/static/img/blog/chocolate-bloom.jpg" alt="Diagram of fat bloom, with liquid fat moving to the surface as Form V to Form VI crystals, beside sugar bloom forming in a condensed water film" loading="lazy"></span><span class="sga-rel-meta">November 26, 2026</span><span class="sga-rel-title">Chocolate bloom: what fat bloom and sugar bloom are</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/do-edibles-expire/"><span class="sga-rel-thumb"><img src="/static/img/blog/do-edibles-expire.jpg" alt="Diagram of a generic edible label marking packaging date, storage conditions and best before, with expiry date struck out as not permitted" loading="lazy"></span><span class="sga-rel-meta">November 17, 2026</span><span class="sga-rel-title">Do edibles expire? Shelf life and the label dates</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/safe-storage-for-cannabis-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/child-resistant-container.jpg" alt="A closed black child-resistant container with a plain label reading Child-Resistant Container" loading="lazy"></span><span class="sga-rel-meta">October 29, 2026</span><span class="sga-rel-title">Storage for cannabis at home: Health Canada's guidance</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What limits chocolate shelf life?</summary>
+ <div class="sga-faq-a"><p>Not usually microorganisms, because chocolate is a low-moisture food. The limits are bloom at the surface, slow oxidation of the fat, and moisture, which can dissolve surface sugar and leave crystals behind.</p></div>
+ </details>
+ <details>
+ <summary>Does chocolate go rancid?</summary>
+ <div class="sga-faq-a"><p>Its fat can, slowly. A 2019 study describes rancidity as starting with the hydrolysis of triglycerides into free fatty acids, which then oxidise, but measured very slow lipid oxidation in chocolates stored for 18 months.</p></div>
+ </details>
+ <details>
+ <summary>Does packaging affect chocolate shelf life?</summary>
+ <div class="sga-faq-a"><p>It can. A 2023 study of milk chocolate found that sealed, oxygen-impermeable packaging reduced cholesterol oxidation products by up to 34% compared with unsealed standard packaging over a year.</p></div>
+ </details>
+ <details>
+ <summary>Why does humidity matter for chocolate?</summary>
+ <div class="sga-faq-a"><p>Moisture can dissolve sugar at the surface, which recrystallises as sugar bloom. Warm or humid storage is one of the causes of bloom identified in a 2020 study, alongside poor tempering and fatty fillings.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What limits chocolate shelf life?","acceptedAnswer":{"@type":"Answer","text":"Not usually microorganisms, because chocolate is a low-moisture food. The limits are bloom at the surface, slow oxidation of the fat, and moisture, which can dissolve surface sugar and leave crystals behind."}},{"@type":"Question","name":"Does chocolate go rancid?","acceptedAnswer":{"@type":"Answer","text":"Its fat can, slowly. A 2019 study describes rancidity as starting with the hydrolysis of triglycerides into free fatty acids, which then oxidise, but measured very slow lipid oxidation in chocolates stored for 18 months."}},{"@type":"Question","name":"Does packaging affect chocolate shelf life?","acceptedAnswer":{"@type":"Answer","text":"It can. A 2023 study of milk chocolate found that sealed, oxygen-impermeable packaging reduced cholesterol oxidation products by up to 34% compared with unsealed standard packaging over a year."}},{"@type":"Question","name":"Why does humidity matter for chocolate?","acceptedAnswer":{"@type":"Answer","text":"Moisture can dissolve sugar at the surface, which recrystallises as sugar bloom. Warm or humid storage is one of the causes of bloom identified in a 2020 study, alongside poor tempering and fatty fillings."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
