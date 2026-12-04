@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THC potency testing: how a lot is measured before labelling — Sophia’s Garden Artisan</title>
+<meta name="description" content="THC potency testing for a legal edible in Canada: what the Cannabis Regulations require, how a sample is taken and analysed, and how the result reaches the label.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/thc-potency-testing/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="THC potency testing: how a lot is measured before labelling — Sophia’s Garden Artisan">
+<meta property="og:description" content="THC potency testing for a legal edible in Canada: what the Cannabis Regulations require, how a sample is taken and analysed, and how the result reaches the label.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/thc-potency-testing/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2026</time></p>
+ <h1 class="sga-kicker">Thc potency testing</h1>
+ <p class="sga-title">THC potency testing: how a lot is measured before its label is printed</p>
+ <p class="sga-standfirst">The THC figure on a legal package is a laboratory result, taken from a sample of that lot, measured by a validated method and approved before sale. This is the sequence the Cannabis Regulations and Health Canada's guidance set out.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/thc-potency-testing.jpg" alt="THC potency testing flow: representative sample, extraction, liquid chromatography with UV detection, calibration against reference standards, Total THC calculation and quality assurance approval" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>THC potency testing is the measurement that stands behind every THC figure on a legal Canadian edible. The number on the package is not a recipe value or a target. Section 89 of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/FullText.html">Cannabis Regulations</a> prohibits selling a cannabis product until the testing in sections 90 to 92 has been done, and the label is built from what that testing found.</p>
+ <p>The wider set of tests a lot goes through, contaminants included, is covered in <a href="/blog/how-legal-cannabis-testing-works/">how cannabis testing works</a>. This post stays with one of them: how the cannabinoid content of a lot is measured, and how that measurement becomes a line on a label.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-thc-potency-testing-has-to-measure">What THC potency testing has to measure</a></li>
+ <li><a href="#sampling-a-lot-for-thc-potency-testing">Sampling a lot for THC potency testing</a></li>
+ <li><a href="#inside-the-laboratory-the-chromatography">Inside the laboratory: the chromatography</a></li>
+ <li><a href="#who-performs-the-analysis-and-who-signs-off">Who performs the analysis, and who signs off</a></li>
+ <li><a href="#from-result-to-label">From result to label</a></li>
+ <li><a href="#why-low-doses-make-the-measurement-harder">Why low doses make the measurement harder</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-thc-potency-testing-has-to-measure">What THC potency testing has to measure</h2>
+ <p>Section 90(1) requires testing for the quantity or concentration of four compounds on each lot or batch that is or will become a cannabis product: THC, THCA, CBD and CBDA. Section 90(2) says where: on the final form of the cannabis, before or after it is packaged and labelled.</p>
+ <p>Final form carries more weight in a chocolate than it might seem. The cannabinoid has been through an extract step, a fat phase, tempering and moulding by the time a piece sets. A measurement of the input says what went in. Only a measurement of the finished piece says what each unit carries, which is why the Regulations place the test there.</p>
+ <p>The acids are measured because a label counts them. An edible label states the THC each unit and the package could yield, "taking into account the potential to convert THCA into THC", under the headings "Total THC per unit" and "Total THC" (section 132.18). A test that reported THC alone would leave half of that sentence unmeasured.</p>
+ <h2 id="sampling-a-lot-for-thc-potency-testing">Sampling a lot for THC potency testing</h2>
+ <p>A laboratory never analyses a lot. It analyses a sample, and section 92(1) requires that sample to be representative of each lot or batch and the testing to use validated methods. Health Canada's <a href="https://www.canada.ca/en/health-canada/services/cannabis-regulations-licensed-producers/good-production-practices-guide/guidance-document.html">good production practices guide</a> adds that the sample must represent the lot as it is intended for sale, and that it is taken under an approved standard operating procedure, under sanitary conditions.</p>
+ <p>Part of that sample stays behind. Section 92(2) requires a portion to be retained for at least one year after the last sale of any part of the lot, and section 92(3) requires it to be large enough to determine THC, THCA, CBD and CBDA again. The original result can be checked against the same material it came from long after the lot has left the building.</p>
+ <h2 id="inside-the-laboratory-the-chromatography">Inside the laboratory: the chromatography</h2>
+ <p>The instrument in the published methods below is the liquid chromatograph (HPLC). A weighed portion of the sample is taken into solvent, the extract is injected onto a column, and the cannabinoids separate as they travel through it, each leaving at its own time. A detector at the end records how much of each passes.</p>
+ <p>A 2017 method published in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5395585/">Analytical and Bioanalytical Chemistry</a> by researchers in British Columbia shows the shape of it. Eight cannabinoids were separated and read by ultraviolet absorbance at 220 nm, and each was quantified against a certified reference material of known concentration. Before the method was used, it was validated for linearity, selectivity, accuracy, precision and its limits of detection and quantitation.</p>
+ <p>The choice of instrument is not neutral. Gas chromatography vaporises the sample at temperature, and a 2009 validation paper in the <a href="https://doi.org/10.1016/j.jchromb.2009.11.004">Journal of Chromatography B</a> sets out what that does: the acids convert to their neutral forms during the analysis, so the original balance between THCA and THC is lost before it is read. Liquid chromatography works in solution without that heating step and keeps the two apart, which is what section 90 asks for.</p>
+ <p>Validation is where a method earns the word. The GPP guide points licence holders to Health Canada's guidance on validating analytical procedures, or to standards in the publications listed in Schedule B to the Food and Drugs Act, and expects the validation to be shown before the method is relied on.</p>
+ <h2 id="who-performs-the-analysis-and-who-signs-off">Who performs the analysis, and who signs off</h2>
+ <p>The analysis is done by a third-party licensed analytical laboratory. Section 23 requires each holder of a licence for analytical testing to retain a head of laboratory who works at the licensed site and is responsible for the testing under sections 90 to 91.1. The accountability for a result sits with a named role inside a licensed lab.</p>
+ <p>The decision to release sits elsewhere. Section 88(1) requires a processor's methods for sampling and testing to be approved by its quality assurance person before they are put into use, and every lot to be approved by that person before it is made available for sale. The GPP guide adds that the specification a lot is tested against is approved by the quality assurance person before testing, so the pass mark is fixed before anyone sees the result.</p>
+ <p>That is the sequence we work to. A sample from the lot goes to a third-party licensed analytical laboratory, and a quality assurance person confirms the lot meets requirements. Product does not ship on commercial judgement alone, and the path from formulation to released lot is set out on our <a href="/canadian-craft-manufacturing/">craft manufacturing</a> page.</p>
+ <h2 id="from-result-to-label">From result to label</h2>
+ <p>Health Canada's <a href="https://www.canada.ca/en/health-canada/services/cannabis-regulations-licensed-producers/packaging-labelling-guide-cannabis-products.html">packaging and labelling guide</a> states that the figures displayed on a label are the values calculated when the cannabinoids are tested. The calculation is the conversion of THCA into the THC it could yield. Because THC weighs about 0.877 times as much as THCA, according to the molecular weights listed by <a href="https://pubchem.ncbi.nlm.nih.gov/compound/16078">PubChem</a>, the total is the THC measured plus about 0.877 times the THCA measured. The GPP guide requires the conversion factor a licence holder uses to be documented, justified and approved by the quality assurance person before use.</p>
+ <p>The Regulations then set how far the content of an edible may sit from the figure on its label. Under section 97(2), it must fall between 85% and 115% of a displayed quantity above 5 mg, between 80% and 120% above 2 mg up to 5 mg, and between 75% and 125% at 2 mg or less.</p>
+ <p>A result outside the specification does not get a second chance by repetition. The GPP guide says the product must not be approved for sale, that an out-of-specification result is not to be disregarded without scientific justification, and that a lot is not to be tested over and over until a result falls inside the limit. Any retest follows an approved procedure with its criteria set in advance.</p>
+ <h2 id="why-low-doses-make-the-measurement-harder">Why low doses make the measurement harder</h2>
+ <p>THC potency testing on a low-dose edible measures a very small quantity in a solid, fat-based piece. As our <a href="/cannabinoid-formulation-science/">formulation science</a> page puts it, manufacturing tolerance is proportional, not absolute: an error that is invisible on a 10 mg unit is ten times as significant on a 1 mg one. The same arithmetic applies to the measurement.</p>
+ <p>That is why THC potency testing is the last step of formulation, not the first. Process control gets a product to where it is believed to be right. Laboratory analysis is what confirms it, lot by lot. The record the laboratory produces is the certificate of analysis, and what it contains is explained in <a href="/blog/reading-a-certificate-of-analysis/">reading a certificate of analysis for an edible product</a>.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/how-legal-cannabis-testing-works/"><span class="sga-rel-thumb"><img src="/static/img/blog/thc-structure.jpg" alt="Chemical structure of delta-9-tetrahydrocannabinol (THC), molecular formula C21H30O2" loading="lazy"></span><span class="sga-rel-meta">October 23, 2026</span><span class="sga-rel-title">Cannabis testing: how a legal product is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/reading-a-certificate-of-analysis/"><span class="sga-rel-thumb sga-rel-ph"><img src="/static/img/logo-vertical-negative.png" alt="" loading="lazy"></span><span class="sga-rel-meta">August 23, 2026</span><span class="sga-rel-title">Reading a certificate of analysis for an edible product</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What does THC potency testing measure in a legal edible?</summary>
+ <div class="sga-faq-a"><p>Section 90 of the Cannabis Regulations requires the quantity of THC, THCA, CBD and CBDA to be tested on each lot or batch, on the cannabis in its final form. For a chocolate, that is the finished piece, not the batch or the input.</p></div>
+ </details>
+ <details>
+ <summary>How is THC measured in a laboratory?</summary>
+ <div class="sga-faq-a"><p>Liquid chromatography separates the cannabinoids in a solvent extract of the sample, and a detector measures each one against certified reference standards. Because the sample is not heated to vaporise it, THC and THCA are measured separately rather than one being converted into the other during the analysis.</p></div>
+ </details>
+ <details>
+ <summary>Who performs THC potency testing on a legal edible?</summary>
+ <div class="sga-faq-a"><p>The analysis is done under a licence for analytical testing. Section 23 requires each such laboratory to retain a head of laboratory, working at the licensed site, who is responsible for the testing. The lot is then approved by the processor's quality assurance person before it is made available for sale.</p></div>
+ </details>
+ <details>
+ <summary>What happens if a potency result is out of specification?</summary>
+ <div class="sga-faq-a"><p>Health Canada's good production practices guide says the product must not be approved for sale. A result cannot be set aside without scientific justification, and a lot cannot be tested repeatedly until a result falls within the specification.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does THC potency testing measure in a legal edible?","acceptedAnswer":{"@type":"Answer","text":"Section 90 of the Cannabis Regulations requires the quantity of THC, THCA, CBD and CBDA to be tested on each lot or batch, on the cannabis in its final form. For a chocolate, that is the finished piece, not the batch or the input."}},{"@type":"Question","name":"How is THC measured in a laboratory?","acceptedAnswer":{"@type":"Answer","text":"Liquid chromatography separates the cannabinoids in a solvent extract of the sample, and a detector measures each one against certified reference standards. Because the sample is not heated to vaporise it, THC and THCA are measured separately rather than one being converted into the other during the analysis."}},{"@type":"Question","name":"Who performs THC potency testing on a legal edible?","acceptedAnswer":{"@type":"Answer","text":"The analysis is done under a licence for analytical testing. Section 23 requires each such laboratory to retain a head of laboratory, working at the licensed site, who is responsible for the testing. The lot is then approved by the processor's quality assurance person before it is made available for sale."}},{"@type":"Question","name":"What happens if a potency result is out of specification?","acceptedAnswer":{"@type":"Answer","text":"Health Canada's good production practices guide says the product must not be approved for sale. A result cannot be set aside without scientific justification, and a lot cannot be tested repeatedly until a result falls within the specification."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
