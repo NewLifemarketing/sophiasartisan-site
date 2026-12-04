@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dutch process cocoa: what alkalizing changes — Sophia’s Garden Artisan</title>
+<meta name="description" content="What Dutch process cocoa is, where in cocoa processing the alkali is applied, how it shifts pH, colour and composition, and how Canada limits and labels it.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/dutch-process-cocoa/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Dutch process cocoa: what alkalizing changes — Sophia’s Garden Artisan">
+<meta property="og:description" content="What Dutch process cocoa is, where in cocoa processing the alkali is applied, how it shifts pH, colour and composition, and how Canada limits and labels it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/dutch-process-cocoa/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Dutch process cocoa</h1>
+ <p class="sga-title">Dutch process cocoa: what alkalizing changes in pH, colour and flavour</p>
+ <p class="sga-standfirst">Alkalizing is an optional step that moves cocoa from acidic towards neutral or slightly alkaline. This is where in the process it happens, what the measurements show it changes, and the limit Canada sets on it.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/dutch-process-cocoa.jpg" alt="Diagram of Dutch process cocoa showing alkali applied at the nib, liquor or press cake stage, above a pH scale from natural to heavily alkalized cocoa" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Dutch process cocoa is cocoa that has been processed with an alkali. Natural cocoa is acidic; alkalizing moves it towards neutral or past it, and that single change in pH carries others with it: in colour, in how the powder behaves in water, and in the compounds the cocoa contains. The step is optional. The 2022 review cited below calls it optional, which is why it can be described precisely: it is one deliberate intervention with measurable results.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-alkalizing-does-to-ph">What alkalizing does to pH</a></li>
+ <li><a href="#where-in-the-process-the-alkali-goes">Where in the process the alkali goes</a></li>
+ <li><a href="#what-else-changes-in-dutch-process-cocoa">What else changes in Dutch process cocoa</a></li>
+ <li><a href="#how-far-canada-lets-alkalizing-go">How far Canada lets alkalizing go</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-alkalizing-does-to-ph">What alkalizing does to pH</h2>
+ <p>A 2022 review in the <a href="https://doi.org/10.3390/ijms232214365">International Journal of Molecular Sciences</a> describes alkalization, also known as Dutching, as treating cocoa nibs with an alkali solution such as potassium bicarbonate or sodium bicarbonate to raise the pH to about 7 to 8. It gives three purposes: to modify the colour, to modify the taste, and to improve the dispersibility of the powder solids in water.</p>
+ <p>The starting point is measurable. A 2008 survey of commercial cocoa powders in the <a href="https://pubmed.ncbi.nlm.nih.gov/18710243/">Journal of Agricultural and Food Chemistry</a> found natural cocoa powders at an extractable pH of 5.3 to 5.8. It grouped alkalized powders into three bands:</p>
+ <ul>
+ <li>lightly treated: pH 6.50 to 7.20</li>
+ <li>the middle group: pH 7.21 to 7.60</li>
+ <li>heavily treated: pH 7.61 and higher</li>
+ </ul>
+ <p>So Dutch process cocoa is not one material. It is a range, and the pH of the finished powder is the simplest single measure of how far along that range a given cocoa sits.</p>
+ <h2 id="where-in-the-process-the-alkali-goes">Where in the process the alkali goes</h2>
+ <p>Alkali can be applied at three points, according to the 2022 review, and each one sits at a different stage of the sequence that turns nib into powder.</p>
+ <ul>
+ <li>Nib alkalization, the most common route. Shelled nibs are treated with the alkali before they are roasted and milled into liquor. Removing the shells before roasting is what makes this possible.</li>
+ <li>Liquor alkalization. The ground nib, cocoa liquor, is treated directly to modify its colour and flavour.</li>
+ <li>Cake alkalization. The liquor is first pressed to remove cocoa butter. The press cake is broken into gravel-sized pieces and treated in a reaction vessel.</li>
+ </ul>
+ <p>The Canadian compositional standard for cocoa nibs anticipates the first of these. Section 4.1.2 of Volume 4 of the <a href="https://inspection.canada.ca/en/about-cfia/acts-and-regulations/list-acts-and-regulations/documents-incorporated-reference/canadian-food-compositional-standards-0">Canadian Food Compositional Standards</a> caps residual shell in nibs at 1.75%, calculated to an alkali free basis if the nibs or the beans they came from have been processed with alkali.</p>
+ <p>The choice of route is tied to the choice of roast. The review notes that beans are usually roasted whole, which loosens the shell for the breaking and winnowing that follow. Nib alkalization reverses that order: the shell comes off first, the nibs take the alkali solution, and only then are they roasted. Cake alkalization leaves the roast and the press untouched and works on the material that will become powder, after most of the cocoa butter has already been taken out.</p>
+ <h2 id="what-else-changes-in-dutch-process-cocoa">What else changes in Dutch process cocoa</h2>
+ <p>Colour is the change most often given as the reason for the process. The 2008 survey measured two families of Dutch process cocoa, brown to black and red to brown, so alkalizing does not push every cocoa towards the same shade. The review's other stated purpose, dispersibility, concerns how readily the powder solids spread through water.</p>
+ <p>Composition changes too. The 2022 review reports that under alkaline conditions flavonoids oxidise and polymerise, which it links to reduced astringency. Alkalizing also lowers the content of methylxanthines in the nib, the review reports, with the loss increasing as the degree of alkalization increases, and it cites losses of theobromine above 20%. That fall is linked in the review to reduced bitterness.</p>
+ <p>The process also changes which forms of the same molecules remain. A 2011 study in <a href="https://doi.org/10.1186/1752-153X-5-53">Chemistry Central Journal</a> separated the stereoisomers of two flavan-3-ols, epicatechin and catechin. Comparing natural and Dutch-processed powders, it found progressive losses of (−)-epicatechin and (+)-catechin and smaller losses of (−)-catechin, so that in even lightly Dutch-processed powder, (−)-catechin exceeded (−)-epicatechin. The authors attribute much of that shift to heat-related epimerization, the conversion of one isomer into another that differs only in its arrangement at a single carbon atom.</p>
+ <h3>Why Dutch process cocoa is described as milder</h3>
+ <p>Taken together, those findings are the chemical account of the flavour change. Two groups of compounds the literature associates with astringency and bitterness, flavonoids and methylxanthines, are reduced or converted, and the acidity of natural cocoa is neutralized. The review lists taste beside colour as a reason for alkalizing, and the measured losses explain why the change runs in that direction.</p>
+ <h2 id="how-far-canada-lets-alkalizing-go">How far Canada lets alkalizing go</h2>
+ <p>Canada sets its limit on the alkali used. Health Canada's <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/10-adjusting-agents.html">List of Permitted Acidity Regulators and Acid-Reacting Materials</a> names the agents permitted in cocoa products as defined in Volume 4: carbonates, bicarbonates and hydroxides of ammonium, calcium, magnesium, potassium and sodium, in the forms the list sets out. Used singly or together, their total neutralizing value may not exceed that of 5% anhydrous potassium carbonate by weight of the cocoa product, calculated on a fat-free basis. Citric, tartaric and phosphoric acid are listed separately, with their own limits, outside that total.</p>
+ <p>The cap is written in terms of potassium carbonate whichever agent is used, which puts every alkali on one scale. It is also calculated on a fat-free basis, so the cocoa butter in the material does not count towards the weight the limit is measured against.</p>
+ <h3>How Dutch process cocoa appears on a Canadian label</h3>
+ <p>The CFIA's <a href="https://inspection.canada.ca/en/food-labels/labelling/industry/confectionery-chocolate-and-snacks">labelling guidance for confectionery and chocolate</a> covers this under the heading Dutched cocoa. Cocoa requires a list of ingredients, and that list must state whether the cocoa has been processed with one of the alkaline agents on Health Canada's list. The words dutch, dutched, dutch processed or processed with alkali are not required, although the CFIA says it would take no objection to them.</p>
+ <p>Under section 132.18 of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-132.18.html">Cannabis Regulations</a>, the label of edible cannabis in discrete units must also include a list of the ingredients, including constituents. For anyone reading such a list, or writing one, the distinction this post has drawn is the useful one: Dutch process cocoa is a measured position on a pH range, reached at a chosen point in the process, within a limit expressed in potassium carbonate.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/tempering-milk-chocolate/"><span class="sga-rel-thumb"><img src="/static/img/products/micro-zen-milk-a.jpg" alt="MICRO ZEN MILK — milk chocolate pieces" loading="lazy"></span><span class="sga-rel-meta">October 22, 2026</span><span class="sga-rel-title">Tempering milk chocolate: milk fat and cocoa butter crystals</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What is Dutch process cocoa?</summary>
+ <div class="sga-faq-a"><p>It is cocoa that has been processed with an alkali, a step also called alkalizing or Dutching. A 2022 review describes it as an optional step that raises the pH of the cocoa to about 7 to 8, changing its colour and taste and improving how the powder disperses in water.</p></div>
+ </details>
+ <details>
+ <summary>What pH is natural cocoa compared with Dutch process cocoa?</summary>
+ <div class="sga-faq-a"><p>A 2008 survey measured natural cocoa powders at an extractable pH of 5.3 to 5.8. Alkalized powders ran from 6.50 to 7.20 for lightly treated, 7.21 to 7.60 for the middle group, and 7.61 and higher for heavily treated cocoa.</p></div>
+ </details>
+ <details>
+ <summary>Which alkalis can be used on cocoa in Canada?</summary>
+ <div class="sga-faq-a"><p>Health Canada's list of permitted acidity regulators names carbonates, bicarbonates and hydroxides of ammonium, calcium, magnesium, potassium and sodium for cocoa products. Their total neutralizing value may not exceed that of 5% anhydrous potassium carbonate by weight of the cocoa product, on a fat-free basis.</p></div>
+ </details>
+ <details>
+ <summary>Does a Canadian label have to say &quot;Dutch processed&quot;?</summary>
+ <div class="sga-faq-a"><p>No. The CFIA says the ingredient list must state whether the cocoa was processed with one of the permitted alkaline agents, but the words dutch, dutched, dutch processed or processed with alkali are not required, although they are accepted.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Dutch process cocoa?","acceptedAnswer":{"@type":"Answer","text":"It is cocoa that has been processed with an alkali, a step also called alkalizing or Dutching. A 2022 review describes it as an optional step that raises the pH of the cocoa to about 7 to 8, changing its colour and taste and improving how the powder disperses in water."}},{"@type":"Question","name":"What pH is natural cocoa compared with Dutch process cocoa?","acceptedAnswer":{"@type":"Answer","text":"A 2008 survey measured natural cocoa powders at an extractable pH of 5.3 to 5.8. Alkalized powders ran from 6.50 to 7.20 for lightly treated, 7.21 to 7.60 for the middle group, and 7.61 and higher for heavily treated cocoa."}},{"@type":"Question","name":"Which alkalis can be used on cocoa in Canada?","acceptedAnswer":{"@type":"Answer","text":"Health Canada's list of permitted acidity regulators names carbonates, bicarbonates and hydroxides of ammonium, calcium, magnesium, potassium and sodium for cocoa products. Their total neutralizing value may not exceed that of 5% anhydrous potassium carbonate by weight of the cocoa product, on a fat-free basis."}},{"@type":"Question","name":"Does a Canadian label have to say \"Dutch processed\"?","acceptedAnswer":{"@type":"Answer","text":"No. The CFIA says the ingredient list must state whether the cocoa was processed with one of the permitted alkaline agents, but the words dutch, dutched, dutch processed or processed with alkali are not required, although they are accepted."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Cannabis can cause psychotic symptoms like severe paranoia. The risk is greatest in people younger than 25 or when using products higher in THC.</p>
+ <p lang="fr">MISE EN GARDE : Le cannabis peut entraîner des symptômes de troubles psychotiques comme une paranoïa grave. Le risque est le plus élevé chez les jeunes de moins de 25 ans ou chez les personnes qui consomment des produits à teneur élevée en THC.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
