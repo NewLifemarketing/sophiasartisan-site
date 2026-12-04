@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesticide testing cannabis: Health Canada's mandatory testing — Sophia’s Garden Artisan</title>
+<meta name="description" content="Pesticide testing cannabis lots must pass in Canada: the Cannabis Regulations on pest control products, Health Canada's list of 96 active ingredients, and what follows a positive.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/pesticide-testing-cannabis/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Pesticide testing cannabis: Health Canada's mandatory testing — Sophia’s Garden Artisan">
+<meta property="og:description" content="Pesticide testing cannabis lots must pass in Canada: the Cannabis Regulations on pest control products, Health Canada's list of 96 active ingredients, and what follows a positive.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/pesticide-testing-cannabis/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Pesticide testing cannabis</h1>
+ <p class="sga-title">Pesticide testing cannabis: Health Canada's mandatory testing for pest control products, explained</p>
+ <p class="sga-standfirst">A lot of cannabis cannot be used to make a legal product until it has been tested for a list of pest control products set by Health Canada. This is where that requirement comes from, how the testing works, and what happens when something is found.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/pesticide-testing-cannabis.jpg" alt="Pesticide testing cannabis flow: representative sample of each lot, third-party licensed analytical laboratory testing for 96 active ingredients, then a negative result releasing the lot or a positive result leading to quarantine and notice to Health Canada within 7 days" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Pesticide testing cannabis lots must pass in Canada rests on two documents rather than one. The <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/FullText.html">Cannabis Regulations</a> say which pest control products may be used on cannabis and how much residue may remain. Health Canada's mandatory testing requirements say how a lot is checked against that, by whom, and what happens when something is found.</p>
+ <p>The two fit together closely, but they are written differently, and it helps to see each on its own.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-the-cannabis-regulations-say-about-pest-control-product">What the Cannabis Regulations say about pest control products</a></li>
+ <li><a href="#health-canada-s-pesticide-testing-cannabis-requirements">Health Canada's pesticide testing cannabis requirements</a></li>
+ <li><a href="#the-list-of-96-active-ingredients-and-what-its-limits-mean">The list of 96 active ingredients, and what its limits mean</a></li>
+ <li><a href="#who-performs-pesticide-testing-and-what-counts-as-a-positive">Who performs pesticide testing, and what counts as a positive</a></li>
+ <li><a href="#what-follows-a-positive-result">What follows a positive result</a></li>
+ <li><a href="#where-pesticide-testing-cannabis-rules-meet-an-edible">Where pesticide testing cannabis rules meet an edible</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-the-cannabis-regulations-say-about-pest-control-product">What the Cannabis Regulations say about pest control products</h2>
+ <p>The starting rule is section 81(1): cannabis must not be treated with a pest control product unless that product is registered for use on cannabis under the Pest Control Products Act, or otherwise authorized under that Act. Section 231(1)(c) requires a licence holder to keep a record of each instance in which a substance, a pest control product included, is applied to cannabis, with the date it was applied.</p>
+ <p>The residue rules follow the product. Dried and fresh cannabis may carry residues of a registered or authorized product only within the maximum residue limits specified for cannabis under the Pest Control Products Act (section 93(2)). Section 94(1) applies the same limit to cannabis used to produce a cannabis extract, a cannabis topical or edible cannabis, so the rule reaches every product made from that cannabis.</p>
+ <p>What the Regulations' own testing section does not do is carry the pesticide test. Section 91(1) requires microbial and chemical contaminant testing, but it expressly excludes residues of a pest control product. Health Canada's <a href="https://www.canada.ca/en/health-canada/services/cannabis-regulations-licensed-producers/good-production-practices-guide/guidance-document.html">good production practices guide</a> notes the same exclusion and points to the separate requirements. Section 92(3)(a) still requires the retained sample of each lot to be large enough to check compliance with section 81, so the material is there if the question is asked later.</p>
+ <h2 id="health-canada-s-pesticide-testing-cannabis-requirements">Health Canada's pesticide testing cannabis requirements</h2>
+ <p>Mandatory testing for pesticide active ingredients has applied since January 2, 2019. It works as a licence condition: under section 40 of the Cannabis Act, licence holders must comply with the terms and conditions of their licences, and the <a href="https://www.canada.ca/en/public-health/services/publications/drugs-health-products/cannabis-testing-pesticide-requirements.html">requirements document</a> sets out what those conditions require.</p>
+ <p>For a processor, the key line is about what arrives at the door. A processing licence holder must not use, sell, distribute or export a lot or batch of cannabis it has received until that lot meets the requirements. It may rely on testing done by the licence holder that supplied the lot, or test the cannabis after receiving it. Either way, the pesticide testing cannabis lots undergo has to be settled before the lot goes into anything.</p>
+ <p>The sample is defined as tightly as the lot. Testing is conducted on a representative sample of each lot or batch, and a composite that blends several distinct lots is not considered representative. One result describes one lot.</p>
+ <h2 id="the-list-of-96-active-ingredients-and-what-its-limits-mean">The list of 96 active ingredients, and what its limits mean</h2>
+ <p>Health Canada publishes the active ingredients that must be tested for in a separate <a href="https://www.canada.ca/en/public-health/services/publications/drugs-health-products/cannabis-testing-pesticide-list-limits.html">list and limits</a> document. It sets out 96 of them, chosen because they were detected on cannabis in Canada or in American states that regulate it, are used against cannabis pests, were observed by inspectors, or carry identified risks. Each has a limit of quantification in parts per million: 0.1 ppm for abamectin, for example, and 0.02 ppm for myclobutanil and for bifenazate.</p>
+ <p>Those figures are easy to misread. Health Canada says they are not reporting limits. They are minimum standards of performance for testing laboratories: a laboratory's own limit of quantification has to be equal to or lower than the published one. The figure sets how small a quantity the method must be able to measure.</p>
+ <p>The list is reviewed periodically and revised as needed, based on industry monitoring and advances in analytical technology.</p>
+ <h2 id="who-performs-pesticide-testing-and-what-counts-as-a-positive">Who performs pesticide testing, and what counts as a positive</h2>
+ <p>The testing is done by a third-party licensed analytical laboratory. The requirements add a condition about independence: the laboratory must be a distinct entity that functions and reports independently of the licence holder that requested the analysis. Its methods must be validated before they are used. The licence holder requesting the work has its own duty here: it confirms that the laboratory is licensed, uses validated methods and is suitable for the analysis, and keeps a record of that assessment.</p>
+ <p>The definition of a positive result is deliberately strict. It includes any result equal to or above the testing laboratory's own limit of quantification, not Health Canada's. The requirements give an example: a laboratory with a limit of 0.05 ppm reports 0.087 ppm for an active ingredient whose published limit is 0.1 ppm. That result is below the published figure, and it is still a positive that has to be reported.</p>
+ <p>The consequence runs against intuition. A more sensitive method finds more positives, not fewer, and the requirement is written so that a residue a laboratory can measure is never set aside because it sits under a published number.</p>
+ <h2 id="what-follows-a-positive-result">What follows a positive result</h2>
+ <p>A positive starts a fixed sequence:</p>
+ <ul>
+ <li>the licence holder notifies Health Canada, with the laboratory's results for the affected lots, no later than 7 calendar days after receiving them</li>
+ <li>the affected lot or batch is quarantined until Health Canada instructs otherwise</li>
+ <li>the licence holder carries out a root cause analysis to find the source of the residue and submits it, and Health Canada may ask for a corrective and preventive action plan</li>
+ </ul>
+ <p>Release is Health Canada's decision, not the licence holder's. A licence holder that receives a lot also has to confirm that any earlier positive result on it was reported, and report it itself within 7 calendar days if it was not. A portion of each tested sample is kept for at least one year after the last sale, and the records for two years.</p>
+ <h2 id="where-pesticide-testing-cannabis-rules-meet-an-edible">Where pesticide testing cannabis rules meet an edible</h2>
+ <p>The cannabis used in producing an edible is covered by section 94(1)(c), and a processor cannot use a received lot until the pesticide testing cannabis requirements are met for it. The question is settled upstream, before an input ever reaches a formulation.</p>
+ <p>Our part of that sequence starts at receiving. Cannabinoid inputs are sourced from licensed suppliers and verified on receipt, and they arrive with food ingredients under the record-keeping the licence requires, as set out on our <a href="/canadian-craft-manufacturing/">craft manufacturing</a> page. The other tests a finished lot goes through are covered in <a href="/blog/how-legal-cannabis-testing-works/">how cannabis testing works</a>.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/how-legal-cannabis-testing-works/"><span class="sga-rel-thumb"><img src="/static/img/blog/thc-structure.jpg" alt="Chemical structure of delta-9-tetrahydrocannabinol (THC), molecular formula C21H30O2" loading="lazy"></span><span class="sga-rel-meta">October 23, 2026</span><span class="sga-rel-title">Cannabis testing: how a legal product is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>Is pesticide testing of cannabis mandatory in Canada?</summary>
+ <div class="sga-faq-a"><p>Yes. Health Canada made testing for a list of pesticide active ingredients mandatory from January 2, 2019, as a condition of licence. A lot cannot be sold, distributed, exported or used by a processor until the requirements are met.</p></div>
+ </details>
+ <details>
+ <summary>How many pesticides does Health Canada require cannabis to be tested for?</summary>
+ <div class="sga-faq-a"><p>Its published list sets out 96 active ingredients, each with a limit of quantification in parts per million that a laboratory's method has to meet or better. The list is reviewed periodically.</p></div>
+ </details>
+ <details>
+ <summary>What happens when pesticide testing finds a residue on cannabis?</summary>
+ <div class="sga-faq-a"><p>Any result at or above the laboratory's limit of quantification is a positive. The licence holder notifies Health Canada within 7 calendar days, quarantines the lot until Health Canada says otherwise, and submits a root cause analysis.</p></div>
+ </details>
+ <details>
+ <summary>Who performs pesticide testing on cannabis?</summary>
+ <div class="sga-faq-a"><p>A third-party licensed analytical laboratory, distinct from and reporting independently of the licence holder that asked for the analysis, using validated methods.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is pesticide testing of cannabis mandatory in Canada?","acceptedAnswer":{"@type":"Answer","text":"Yes. Health Canada made testing for a list of pesticide active ingredients mandatory from January 2, 2019, as a condition of licence. A lot cannot be sold, distributed, exported or used by a processor until the requirements are met."}},{"@type":"Question","name":"How many pesticides does Health Canada require cannabis to be tested for?","acceptedAnswer":{"@type":"Answer","text":"Its published list sets out 96 active ingredients, each with a limit of quantification in parts per million that a laboratory's method has to meet or better. The list is reviewed periodically."}},{"@type":"Question","name":"What happens when pesticide testing finds a residue on cannabis?","acceptedAnswer":{"@type":"Answer","text":"Any result at or above the laboratory's limit of quantification is a positive. The licence holder notifies Health Canada within 7 calendar days, quarantines the lot until Health Canada says otherwise, and submits a root cause analysis."}},{"@type":"Question","name":"Who performs pesticide testing on cannabis?","acceptedAnswer":{"@type":"Answer","text":"A third-party licensed analytical laboratory, distinct from and reporting independently of the licence holder that asked for the analysis, using validated methods."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
