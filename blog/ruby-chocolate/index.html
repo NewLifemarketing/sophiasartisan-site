@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruby chocolate: where the colour comes from and how it is classed — Sophia’s Garden Artisan</title>
+<meta name="description" content="Ruby chocolate as a formulation: the bean chemistry and acid step behind its colour, how it is defined in the US, and how Canadian food standards classify chocolate.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/ruby-chocolate/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Ruby chocolate: where the colour comes from and how it is classed — Sophia’s Garden Artisan">
+<meta property="og:description" content="Ruby chocolate as a formulation: the bean chemistry and acid step behind its colour, how it is defined in the US, and how Canadian food standards classify chocolate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/ruby-chocolate/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2026</time></p>
+ <h1 class="sga-kicker">Ruby chocolate</h1>
+ <p class="sga-title">Ruby chocolate: the colour, the process, and the Canadian standards</p>
+ <p class="sga-standfirst">Its colour is not added. It comes from beans that were never fully fermented and an acid step that holds them red. This is what the published record shows, and where Canada's chocolate standards come in.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/ruby-chocolate.jpg" alt="Process diagram for ruby chocolate: beans fermented up to 3 days or not at all pass through a citric acid step to red or purple cocoa material, beside the usual fermented route to brown" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Ruby chocolate gets its colour from what was left out of the process, not from anything added to it. In the United States, where a regulator has written down what it is, the definition says it contains no added colouring. The colour comes from cocoa beans that were never fully fermented, and from an acid step that holds their pigments red.</p>
+ <p>That makes ruby chocolate a formulation question more than a flavour one. The colour is set by bean selection, acid, pH and temperature, and the patent behind it describes it in exactly those terms.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#why-most-cocoa-is-brown">Why most cocoa is brown</a></li>
+ <li><a href="#the-acid-step">The acid step</a></li>
+ <li><a href="#how-ruby-chocolate-is-defined-in-the-united-states">How ruby chocolate is defined in the United States</a></li>
+ <li><a href="#how-canadian-food-standards-classify-ruby-chocolate">How Canadian food standards classify ruby chocolate</a></li>
+ <li><a href="#what-does-not-change">What does not change</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="why-most-cocoa-is-brown">Why most cocoa is brown</h2>
+ <p>Fermentation is the step that decides it. A patent assigned to Barry Callebaut, <a href="https://patents.google.com/patent/US9107430B2/en">US 9,107,430</a>, sets out the colour of beans at each stage: fully fermented beans are predominantly brown, while unfermented beans are predominantly slaty, with blue, purple or violet patches. Beans fermented for up to three days, which the patent calls underfermented, are usually purple, blue or violet.</p>
+ <p>The same document makes a point that is easy to miss. Material made from unfermented or underfermented beans is not red either, unless it goes through the process the patent describes. A purple bean on its own does not give red cocoa material.</p>
+ <p>The patent also gives the chemical reason those beans are worth the trouble. Unfermented and underfermented beans have a higher polyphenol content than fermented ones, and the claimed process works only on beans of that kind.</p>
+ <h2 id="the-acid-step">The acid step</h2>
+ <p>Claim 1 of the patent covers treating cocoa material from those polyphenol-rich beans with an acid for long enough to make it red or purple, by a process that is non-enzymatic, with the result holding at least 20 mg of polyphenols per gram. In the granted claim the material is cocoa liquor, unfermented or underfermented, acidified directly in the conche. The description also covers soaking the nibs before they are ground.</p>
+ <p>Citric acid is the acid the description names as particularly preferred. For nibs, its preferred conditions are an aqueous solution at pH 1 to 3, held for about three to six hours at 5 to 30 °C. After that, the nibs are ground cold: the description prefers a mill or refiner set at 20 to 40 °C.</p>
+ <h3>pH sets the shade</h3>
+ <p>The description ties colour to acidity. Red material comes from a pH below 4, preferably 2 to 3.5. Purple comes from a pH above 4, in a band from about 4.2 to 6.6. In other words, the same beans can end up either shade, and the line between them is a pH value. That is why acid strength and contact time are process parameters here, not seasoning.</p>
+ <p>The acid also shows in the finished product. A <a href="https://hrcak.srce.hr/file/334632">2019 study from the University of Zagreb</a> compared ruby with dark, milk and white chocolate and found that acidity was ruby's most intense sensory attribute. The same study measured its total phenolic content between that of milk and white chocolate.</p>
+ <p>The patent describes red or purple cocoa material, not a named product. The 2019 study is the link: its authors cite US 9,107,430 when they describe how red or purple cocoa material is made, and they place its launch in Shanghai in September 2017. The published record is a patent and a regulatory permit. Neither is a process sheet.</p>
+ <h2 id="how-ruby-chocolate-is-defined-in-the-united-states">How ruby chocolate is defined in the United States</h2>
+ <p>The clearest formal definition comes from the US Food and Drug Administration. In <a href="https://www.federalregister.gov/documents/2019/11/22/2019-25325/ruby-chocolate-deviating-from-identity-standard-temporary-permit-for-market-testing">a 2019 notice</a> it issued Barry Callebaut U.S.A. LLC a temporary permit to market test ruby chocolate, because the product deviates from the US standards of identity for chocolate. For the permit, ruby chocolate is cacao fat mixed and ground with one or more cacao ingredients, citric acid, optional dairy ingredients and optional sweeteners, with:</p>
+ <ul>
+ <li>not less than 1.5% nonfat cacao solids</li>
+ <li>not less than 20% cacao fat</li>
+ <li>not less than 2.5% milk fat and 12% total milk solids</li>
+ <li>not more than 1.5% emulsifying agents and 5% whey</li>
+ <li>no added colouring, and no flavouring that imitates chocolate, milk, butter, berry or another fruit</li>
+ </ul>
+ <p>Citric acid is written into the definition as an ingredient. The FDA said the product deviates from the existing standards in final composition, taste and colour. In <a href="https://www.federalregister.gov/documents/2021/09/03/2021-19096/ruby-chocolate-deviating-from-identity-standard-temporary-permit-for-market-testing">2021</a> it extended the permit while the company petitioned for a standard of identity, to run until a final rule comes into force or 30 days after the petition is denied.</p>
+ <h2 id="how-canadian-food-standards-classify-ruby-chocolate">How Canadian food standards classify ruby chocolate</h2>
+ <p>Canada classifies chocolate by composition, under the <a href="https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-B.01.042">Food and Drug Regulations</a>. The chocolate standards used to sit in Division 4 of those regulations. That division was repealed in 2024, and the standards now live in Volume 4 of the <a href="https://inspection.canada.ca/en/about-cfia/acts-and-regulations/list-acts-and-regulations/documents-incorporated-reference/canadian-food-compositional-standards-0">Canadian Food Compositional Standards</a>, a CFIA document the regulations incorporate by reference.</p>
+ <h3>The common names Volume 4 sets out</h3>
+ <p>Volume 4 defines a chocolate product as one derived from cocoa products, and lists chocolate, bittersweet, semi-sweet, dark, sweet, milk and white chocolate. Each has a standard. Milk chocolate, for example, needs at least 25% total cocoa solids, of which at least 15% is cocoa butter and 2.5% is fat-free cocoa solids, plus at least 12% milk solids and 3.39% milk fat.</p>
+ <p>Two sections of the regulations do the work. Section B.01.001 makes the boldface name in a standard the food's common name. Section B.01.042 says a food with a standard may contain only the ingredients the standard sets out, within its limits. The <a href="https://inspection.canada.ca/en/food-labels/labelling/industry/confectionery-chocolate-and-snacks">CFIA's labelling guidance</a> spells out the consequence: a product whose composition differs from a standard is unstandardized and cannot use a standardized common name.</p>
+ <h3>Citric acid, ruby chocolate and the additive lists</h3>
+ <p>Section B.01.043 lets a standardized food contain a substance another provision permits. Health Canada's <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/10-adjusting-agents.html">List of Permitted Acidity Regulators and Acid-Reacting Materials</a> permits citric acid in cocoa products, the Volume 4 category that includes nibs and cocoa liquor, up to 1.0% calculated on a fat-free basis.</p>
+ <p>So the Canadian question about any ruby chocolate product is the same one asked of every chocolate: what is in it, and in what proportions. The name on the label is where the answer shows.</p>
+ <h2 id="what-does-not-change">What does not change</h2>
+ <p>For all the attention on colour, the fat phase of ruby chocolate is still cacao fat, with milk fat where dairy ingredients are used, according to the FDA definition. The crystallisation that any chocolate built on cocoa butter has to be steered through, covered in our post on <a href="/blog/tempering-milk-chocolate/">tempering milk chocolate</a>, comes with it. What the acid step adds is a constraint on what follows. The patent prefers grinding the acidified nibs cold, and avoiding heat when they are made into flakes, so that their polyphenol content is not substantially affected.</p>
+ <p>That is the useful lesson for any formulator. A property set early in a process has to be protected at every later step. It is the same reasoning behind our <a href="/cannabinoid-formulation-science/">formulation science</a>, where the extract is worked into the cocoa butter itself rather than added to finished chocolate.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/tempering-milk-chocolate/"><span class="sga-rel-thumb"><img src="/static/img/products/micro-zen-milk-a.jpg" alt="MICRO ZEN MILK — milk chocolate pieces" loading="lazy"></span><span class="sga-rel-meta">October 22, 2026</span><span class="sga-rel-title">Tempering milk chocolate: milk fat and cocoa butter crystals</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/why-chocolate-is-a-delivery-system/"><span class="sga-rel-thumb sga-rel-ph"><img src="/static/img/logo-vertical-negative.png" alt="" loading="lazy"></span><span class="sga-rel-meta">August 27, 2026</span><span class="sga-rel-title">Why chocolate is a delivery system, not just a confection</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What gives ruby chocolate its colour?</summary>
+ <div class="sga-faq-a"><p>Not an added colour; the US permit that defines it says it contains no added colouring. The published patent route uses beans that were never fully fermented and an acid step, with citric acid the preferred acid, which turns the cocoa material red or purple.</p></div>
+ </details>
+ <details>
+ <summary>Is ruby chocolate made from a different kind of cocoa bean?</summary>
+ <div class="sga-faq-a"><p>The patent behind it describes beans with a higher polyphenol content than fermented beans, meaning unfermented beans or beans fermented for no more than three days. It is the processing, not a separate species, that the patent claims.</p></div>
+ </details>
+ <details>
+ <summary>Is ruby chocolate a standardized chocolate in Canada?</summary>
+ <div class="sga-faq-a"><p>Canada's chocolate standards, in Volume 4 of the Canadian Food Compositional Standards, set out the common names chocolate, bittersweet, semi-sweet, dark, sweet, milk and white chocolate. The CFIA says a product whose composition differs from a standard cannot use a standardized common name, so a given product's classification depends on its composition.</p></div>
+ </details>
+ <details>
+ <summary>Why is ruby chocolate described as sour?</summary>
+ <div class="sga-faq-a"><p>A 2019 sensory study comparing it with dark, milk and white chocolate found acidity was ruby's most intense attribute. That fits a process built on acidifying the cocoa material to low pH.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What gives ruby chocolate its colour?","acceptedAnswer":{"@type":"Answer","text":"Not an added colour; the US permit that defines it says it contains no added colouring. The published patent route uses beans that were never fully fermented and an acid step, with citric acid the preferred acid, which turns the cocoa material red or purple."}},{"@type":"Question","name":"Is ruby chocolate made from a different kind of cocoa bean?","acceptedAnswer":{"@type":"Answer","text":"The patent behind it describes beans with a higher polyphenol content than fermented beans, meaning unfermented beans or beans fermented for no more than three days. It is the processing, not a separate species, that the patent claims."}},{"@type":"Question","name":"Is ruby chocolate a standardized chocolate in Canada?","acceptedAnswer":{"@type":"Answer","text":"Canada's chocolate standards, in Volume 4 of the Canadian Food Compositional Standards, set out the common names chocolate, bittersweet, semi-sweet, dark, sweet, milk and white chocolate. The CFIA says a product whose composition differs from a standard cannot use a standardized common name, so a given product's classification depends on its composition."}},{"@type":"Question","name":"Why is ruby chocolate described as sour?","acceptedAnswer":{"@type":"Answer","text":"A 2019 sensory study comparing it with dark, milk and white chocolate found acidity was ruby's most intense attribute. That fits a process built on acidifying the cocoa material to low pH."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
