@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is white chocolate chocolate? What the Canadian standard says — Sophia’s Garden Artisan</title>
+<meta name="description" content="Is white chocolate chocolate? What white chocolate is made of, the Canadian compositional standard that defines it, and how it differs from the standard for chocolate itself.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/is-white-chocolate-chocolate/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Is white chocolate chocolate? What the Canadian standard says — Sophia’s Garden Artisan">
+<meta property="og:description" content="Is white chocolate chocolate? What white chocolate is made of, the Canadian compositional standard that defines it, and how it differs from the standard for chocolate itself.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/is-white-chocolate-chocolate/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Is white chocolate chocolate</h1>
+ <p class="sga-title">Is white chocolate chocolate: the composition and the Canadian standard</p>
+ <p class="sga-standfirst">It contains cocoa butter and nothing else from the bean's solids. Canada has written a standard for it, and that standard answers the question more precisely than taste or colour can.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/is-white-chocolate-chocolate.jpg" alt="Chart of the Canadian minimums behind the question is white chocolate chocolate: cocoa butter, fat-free cocoa solids, milk solids and milk fat for chocolate, milk chocolate and white chocolate" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Is white chocolate chocolate? In Canada the question has a written answer, because the composition of white chocolate is set by a federal standard, and so is the composition of the thing called chocolate. The two standards are different, and reading them side by side shows exactly where white chocolate sits.</p>
+ <p>The short version: white chocolate is a chocolate product with a name of its own. It is not, in the regulated sense, "chocolate" without a qualifier. The reason is one ingredient it is not required to contain.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-white-chocolate-is-made-of">What white chocolate is made of</a></li>
+ <li><a href="#is-white-chocolate-chocolate-under-canadian-rules">Is white chocolate chocolate under Canadian rules?</a></li>
+ <li><a href="#white-chocolate-beside-milk-chocolate">White chocolate beside milk chocolate</a></li>
+ <li><a href="#what-the-composition-means-in-production">What the composition means in production</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-white-chocolate-is-made-of">What white chocolate is made of</h2>
+ <p>The standard is in Volume 4 of the <a href="https://inspection.canada.ca/en/about-cfia/acts-and-regulations/list-acts-and-regulations/documents-incorporated-reference/canadian-food-compositional-standards-0">Canadian Food Compositional Standards</a>, section 4.1.9. White chocolate contains, combined with a sweetening ingredient:</p>
+ <ul>
+ <li>not less than 20% cocoa butter</li>
+ <li>not less than 14% total milk solids from milk ingredients</li>
+ <li>not less than 3.5% milk fat</li>
+ </ul>
+ <p>It may also contain less than 5% whey or whey products, spices, salt, and flavouring preparations other than those that imitate the flavour of chocolate or milk. Volume 4 defines a sweetening ingredient as any sweetening agent except icing sugar.</p>
+ <p>The list is short, and what matters is the one cocoa ingredient in it. Cocoa butter is the fat of the cocoa bean. The non-fat part of the bean is counted separately in the standards, as fat-free cocoa solids, and the white chocolate standard sets no minimum for it.</p>
+ <h2 id="is-white-chocolate-chocolate-under-canadian-rules">Is white chocolate chocolate under Canadian rules?</h2>
+ <p>Two parts of Volume 4 answer this, and they point in slightly different directions.</p>
+ <p>The first is a definition. Section 4.0.1 defines a chocolate product as a product derived from one or more cocoa products, and lists what it includes: chocolate, bittersweet chocolate, semi-sweet chocolate, dark chocolate, sweet chocolate, milk chocolate and white chocolate. White chocolate is on that list by name.</p>
+ <p>The second is the standard for chocolate itself, section 4.1.6, which also covers bittersweet, semi-sweet and dark chocolate. It requires cocoa liquor, cocoa liquor with cocoa butter, or cocoa butter with cocoa powder, combined with a sweetening ingredient, and at least 35% total cocoa solids. Of that, at least 18% must be cocoa butter and at least 14% must be fat-free cocoa solids.</p>
+ <p>White chocolate cannot meet 4.1.6 on its own standard's terms. Its standard lists cocoa butter as its only cocoa ingredient, so the 14% of fat-free cocoa solids that chocolate requires is not part of it.</p>
+ <h3>The regulations behind the names</h3>
+ <p>Those standards are not guidance. The <a href="https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-B.01.042">Food and Drug Regulations</a> incorporate the document by reference: section B.01.002 says it sets out the standards of composition for the foods it covers, and section B.01.001 makes the name printed in boldface in a standard the food's common name. Section B.01.042 then requires a food with a standard to contain only the ingredients set out in it, within its limits, and to be labelled and advertised in accordance with it.</p>
+ <p>Until 2024 these standards sat in the regulations themselves, in Division 4. That division was repealed and its standards moved into the compositional standards document, which is why older references to Division 4 now lead to repealed sections.</p>
+ <h3>So is white chocolate chocolate?</h3>
+ <p>The <a href="https://inspection.canada.ca/en/food-labels/labelling/industry/confectionery-chocolate-and-snacks">CFIA's labelling guidance</a> puts the two halves together. A product that meets one of the Volume 4 standards takes that standard's boldface name as its common name, and the unqualified term "chocolate" may only be used for food that meets the chocolate standard. So is white chocolate chocolate? It is a chocolate product, standardized in its own right, and its common name is white chocolate. The word chocolate on its own is reserved for 4.1.6.</p>
+ <p>The same guidance shows the principle running the other way. It accepts "dark milk chocolate" for milk chocolate with added cocoa, because milk chocolate is the standardized product and "dark" describes how it differs. The name follows the composition, word by word.</p>
+ <h3>When a white product is not white chocolate</h3>
+ <p>The standard also decides what falls outside it. The CFIA's guidance gives the commonest case: a product with added vegetable fats other than fat from cocoa is an unstandardized food and cannot use a standardized common name. It needs another common name, or a modified one that shows how it differs from the standard.</p>
+ <p>Coatings are the clearest example. The CFIA describes compound coatings as having the appearance but not the composition of chocolate, says there should be no indication that they are chocolate, and has accepted "chocolate flavoured", "chocolate-like" and "chocolaty" as descriptions. A white coating built on another fat is in that position. It may look like white chocolate; under the standard it is not.</p>
+ <p>Additions are handled the same way. Where a chocolate product contains extra ingredients such as nuts or raisins, the CFIA expects the common name to say so, as in "milk chocolate with nuts".</p>
+ <h2 id="white-chocolate-beside-milk-chocolate">White chocolate beside milk chocolate</h2>
+ <p>Set against the milk chocolate standard in section 4.1.8, the white chocolate standard is not a weaker version of it. It asks for more of some things and nothing of another.</p>
+ <ul>
+ <li>Cocoa butter: at least 15% in milk chocolate, at least 20% in white chocolate.</li>
+ <li>Fat-free cocoa solids: at least 2.5% in milk chocolate; no minimum in white chocolate.</li>
+ <li>Total milk solids: at least 12% in milk chocolate, at least 14% in white chocolate.</li>
+ <li>Milk fat: at least 3.39% in milk chocolate, at least 3.5% in white chocolate.</li>
+ <li>Whey or whey products: less than 5% in both.</li>
+ </ul>
+ <p>Milk chocolate also has a total cocoa solids floor of 25%, which white chocolate does not, because its only cocoa solid is the cocoa butter it already has to carry at 20%.</p>
+ <h2 id="what-the-composition-means-in-production">What the composition means in production</h2>
+ <p>White chocolate's fat phase is cocoa butter and milk fat, with the sweetening ingredient and the milk solids dispersed through it. The standard's minimums make cocoa butter the larger of the two fats: at least 20%, against at least 3.5% milk fat.</p>
+ <p>Cocoa butter behaves the same way here as anywhere else. A 2020 paper in <a href="https://doi.org/10.3390/molecules25225313">Molecules</a> notes that cocoa butter can crystallise in six forms, that form V is the one that gives gloss, snap, clean release from a mould and resistance to fat bloom, and that cocoa butter needs tempering to crystallise in form V. That applies to white chocolate as much as to any other product built on cocoa butter. Its milk fat changes the process too, as it does in milk chocolate, which our post on <a href="/blog/tempering-milk-chocolate/">tempering milk chocolate</a> covers in detail.</p>
+ <p>For a formulator the standard is a specification as much as a label rule. Whatever is added to a white chocolate base has to fit inside its ingredient list or the product leaves the standard, and with it the name. How a cannabinoid fits into a cocoa butter phase is a separate question, and our <a href="/cannabinoid-formulation-science/">formulation science</a> page explains why the extract is worked into the cocoa butter itself rather than added to finished chocolate.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/tempering-milk-chocolate/"><span class="sga-rel-thumb"><img src="/static/img/products/micro-zen-milk-a.jpg" alt="MICRO ZEN MILK — milk chocolate pieces" loading="lazy"></span><span class="sga-rel-meta">October 22, 2026</span><span class="sga-rel-title">Tempering milk chocolate: milk fat and cocoa butter crystals</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>Is white chocolate chocolate in Canada?</summary>
+ <div class="sga-faq-a"><p>It is a chocolate product with its own standard and its own common name. Volume 4 of the Canadian Food Compositional Standards lists white chocolate among chocolate products, but the plain name &quot;chocolate&quot; belongs to a separate standard that requires at least 35% total cocoa solids, including 14% fat-free cocoa solids.</p></div>
+ </details>
+ <details>
+ <summary>What is white chocolate made of?</summary>
+ <div class="sga-faq-a"><p>Under the Canadian standard, cocoa butter (at least 20%), milk solids from milk ingredients (at least 14%) and milk fat (at least 3.5%), combined with a sweetening ingredient. It may also contain less than 5% whey, spices, salt and flavouring that does not imitate chocolate or milk.</p></div>
+ </details>
+ <details>
+ <summary>Does white chocolate contain cocoa solids?</summary>
+ <div class="sga-faq-a"><p>It contains cocoa butter, which is the fat of the cocoa bean. The white chocolate standard sets no minimum for fat-free cocoa solids, the non-fat part of the bean that the standards for chocolate and milk chocolate both require.</p></div>
+ </details>
+ <details>
+ <summary>Does white chocolate need to be tempered?</summary>
+ <div class="sga-faq-a"><p>Its main fat is cocoa butter, and a 2020 paper in Molecules notes that cocoa butter needs tempering to crystallise in form V, the form that gives gloss, snap and bloom resistance. The milk fat it also contains changes that process, as it does in milk chocolate.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is white chocolate chocolate in Canada?","acceptedAnswer":{"@type":"Answer","text":"It is a chocolate product with its own standard and its own common name. Volume 4 of the Canadian Food Compositional Standards lists white chocolate among chocolate products, but the plain name \"chocolate\" belongs to a separate standard that requires at least 35% total cocoa solids, including 14% fat-free cocoa solids."}},{"@type":"Question","name":"What is white chocolate made of?","acceptedAnswer":{"@type":"Answer","text":"Under the Canadian standard, cocoa butter (at least 20%), milk solids from milk ingredients (at least 14%) and milk fat (at least 3.5%), combined with a sweetening ingredient. It may also contain less than 5% whey, spices, salt and flavouring that does not imitate chocolate or milk."}},{"@type":"Question","name":"Does white chocolate contain cocoa solids?","acceptedAnswer":{"@type":"Answer","text":"It contains cocoa butter, which is the fat of the cocoa bean. The white chocolate standard sets no minimum for fat-free cocoa solids, the non-fat part of the bean that the standards for chocolate and milk chocolate both require."}},{"@type":"Question","name":"Does white chocolate need to be tempered?","acceptedAnswer":{"@type":"Answer","text":"Its main fat is cocoa butter, and a 2020 paper in Molecules notes that cocoa butter needs tempering to crystallise in form V, the form that gives gloss, snap and bloom resistance. The milk fat it also contains changes that process, as it does in milk chocolate."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
