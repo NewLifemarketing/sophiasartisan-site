@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecithin in chocolate: what it does to flow, and why so little — Sophia’s Garden Artisan</title>
+<meta name="description" content="Lecithin in chocolate explained: how a fraction of a percent changes the way molten chocolate flows, why adding more stops helping, and the Canadian limit on its use.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/lecithin-in-chocolate/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Lecithin in chocolate: what it does to flow, and why so little — Sophia’s Garden Artisan">
+<meta property="og:description" content="Lecithin in chocolate explained: how a fraction of a percent changes the way molten chocolate flows, why adding more stops helping, and the Canadian limit on its use.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/lecithin-in-chocolate/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Lecithin in chocolate</h1>
+ <p class="sga-title">Lecithin in chocolate: how a fraction of a percent changes the flow</p>
+ <p class="sga-standfirst">Molten chocolate is a dense suspension of particles in fat, and it resists being moved. A small dose of a surface-active ingredient changes that, up to a point. Past that point, more of it works against the process.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/lecithin-in-chocolate.jpg" alt="Diagram of lecithin in chocolate: phospholipid molecules with their polar heads on a sugar particle and fatty tails in the cocoa butter, keeping neighbouring particles apart" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Lecithin in chocolate is measured in tenths of a percent, and it changes how the whole mass moves. A dark chocolate studied in a 2024 paper in <a href="https://doi.org/10.3390/molecules29215185">Molecules</a> carried 0.3% of it. Too little, and molten chocolate stays a thick paste that pumps slowly. Too much, and it starts to resist flowing in a different way. The working range sits between those two failures, and it is narrow.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#why-molten-chocolate-resists-flowing">Why molten chocolate resists flowing</a></li>
+ <li><a href="#what-lecithin-in-chocolate-does">What lecithin in chocolate does</a></li>
+ <li><a href="#why-so-little-lecithin-in-chocolate-is-used">Why so little lecithin in chocolate is used</a></li>
+ <li><a href="#a-small-dose-with-a-large-job">A small dose with a large job</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="why-molten-chocolate-resists-flowing">Why molten chocolate resists flowing</h2>
+ <p>Molten chocolate is not a liquid in the ordinary sense. It is a suspension: solid particles of sugar and cocoa, and milk solids where present, dispersed through a continuous fat phase. The 2024 paper notes that most chocolates contain 25 to 35% fat, which means the solids are packed closely, and that kind of mixture does not flow like oil.</p>
+ <p>The paper describes the flow of melted chocolate with two numbers. The <em>yield value</em> is the energy needed to start the mass moving. The <em>plastic viscosity</em> is the energy needed to keep it moving once it does. Both matter on a production line, and the paper gives a plain illustration of why: with the same pump, a chocolate with twice the viscosity takes about twice as long to move a given distance.</p>
+ <p>Particle surface drives both numbers. Smaller particles have more surface, so more of the fat is taken up coating them and less is left free to lubricate the mass. The paper reports that at the same fat content, chocolate with finer particles is more viscous. More fat lowers the viscosity, the paper notes, because it moves the particles further apart, but adding fat changes the formulation.</p>
+ <p>Water works against flow at the same surfaces. Molten chocolate typically holds 0.5 to 1.5% moisture, the paper notes, mostly inside the cocoa solids. More than that raises viscosity significantly, which the authors attribute to layers of syrup forming on the surface of the sugar particles and increasing the friction between them.</p>
+ <h2 id="what-lecithin-in-chocolate-does">What lecithin in chocolate does</h2>
+ <p>Lecithin works at the particle surface instead. Commercial soy lecithin, the paper says, is a mixture of 65 to 75% phospholipids with triglycerides and smaller amounts of other substances. Its main phospholipids are phosphatidylcholine, phosphatidylethanolamine and inositol-containing phosphatides.</p>
+ <p>A phospholipid molecule has two different ends: a polar head that is attracted to water-loving surfaces and fatty tails that sit comfortably in fat. Sugar is a hydrophilic particle sitting in fat. The paper describes what follows: lecithin molecules surround the sugar particles, adsorbing by their hydrophilic part while the lipophilic end stays in the fat. The coating separates the individual particles and stops the sugar from forming aggregates.</p>
+ <p>The result is flow from less fat. The paper puts it in production terms: lecithin reduces costs by decreasing the amount of cocoa butter needed to reach similar flow.</p>
+ <h3>Viscosity, not yield value</h3>
+ <p>Lecithin does not move both flow numbers the same way. The paper describes lecithin as the ingredient used mainly to lower plastic viscosity. A second ingredient, polyglycerol polyricinoleate (PGPR), is used for the other number: it lowers the yield value. In the paper's tests, raising PGPR from 0.2% to 0.3% brought the yield value of one batch down from 3.71 to 0.47 Pa, and at 0.4% and above it fell so close to zero that the rheometer could no longer resolve it. The two are the emulsifiers most used in the chocolate industry, according to the paper, and the chocolate it studied contained both.</p>
+ <h2 id="why-so-little-lecithin-in-chocolate-is-used">Why so little lecithin in chocolate is used</h2>
+ <p>The 2024 study is useful because it went past the normal dose on purpose. It took an industrial dark chocolate of 48% cocoa, made with 0.3% lecithin and 0.2% PGPR, and raised the lecithin in steps of 0.2% up to 1.1%, across three production batches.</p>
+ <p>Two things happened. Plastic viscosity fell as lecithin rose, but only until about 0.5 to 0.6%; beyond that it levelled off and further lecithin changed little. The fall was steepest in the batch with the least fat, which fits the paper's observation that lecithin changes more when the fat content is lower. Yield value did the opposite. It rose in a straight line over the whole range. In one batch it went from 2.37 Pa at 0.3% lecithin to 21.02 Pa at 1.1%, close to nine times higher.</p>
+ <p>The paper also measured texture. Stickiness and hardness both increased with lecithin and decreased with PGPR, and stickiness tracked the yield value closely enough that the authors concluded the stickiness was caused by the lecithin. So the useful dose has a ceiling set by the chemistry: past the point where viscosity stops falling, more lecithin in chocolate adds only resistance to starting flow. The paper describes the industrial range as up to about 0.6% lecithin and 0.3% PGPR.</p>
+ <h3>The Canadian limit on lecithin in chocolate</h3>
+ <p>There is also a legal ceiling, and it sits above the technical one. A food additive may be sold as one in Canada only if it appears in the Lists of Permitted Food Additives, under section B.16.009 of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-B.16.009">Food and Drug Regulations</a>, and section B.01.043 lets a standardized food contain an additive that a provision of the regulations permits. Health Canada's <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/lists-permitted/4-emulsifying-gelling-stabilizing-thickening-agents.html">List of Permitted Emulsifying, Gelling, Stabilizing or Thickening Agents</a> sets the terms for chocolate and cocoa products as defined in the Canadian compositional standards:</p>
+ <ul>
+ <li>lecithin used alone: not more than 1.0%</li>
+ <li>lecithin in combination with other emulsifying agents: not more than 1.5% in total, with lecithin still not more than 1.0%</li>
+ <li>PGPR, listed as polyglycerol esters of interesterified castor oil fatty acids: not more than 0.5% alone</li>
+ </ul>
+ <p>For a cannabis edible the same list applies. Section 102(5) of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/FullText.html#s-102">Cannabis Regulations</a> permits a food additive in edible cannabis only on the terms the list sets for the food the product would be without its cannabis, up to the same maximum level of use.</p>
+ <h2 id="a-small-dose-with-a-large-job">A small dose with a large job</h2>
+ <p>Lecithin in chocolate is an example of a general rule in formulation: the smallest ingredients by weight are often the ones that decide whether a process works. A fraction of a percent of a surface-active molecule changes how a dense suspension pumps, and getting the dose wrong in either direction shows up in production rather than on paper. That is why, as our <a href="/product-innovation/">product innovation</a> page puts it, a formulation is run through a full tempering and moulding cycle, because a recipe that works in a beaker and fails on a line is not a formulation.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/tempering-milk-chocolate/"><span class="sga-rel-thumb"><img src="/static/img/products/micro-zen-milk-a.jpg" alt="MICRO ZEN MILK — milk chocolate pieces" loading="lazy"></span><span class="sga-rel-meta">October 22, 2026</span><span class="sga-rel-title">Tempering milk chocolate: milk fat and cocoa butter crystals</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>Why is lecithin added to chocolate?</summary>
+ <div class="sga-faq-a"><p>To make molten chocolate flow. Lecithin molecules coat the sugar particles, with one end on the particle and the other in the fat, which keeps the particles apart and lowers the plastic viscosity. A 2024 study notes it also reduces the cocoa butter needed to reach the same flow.</p></div>
+ </details>
+ <details>
+ <summary>How much lecithin is in chocolate?</summary>
+ <div class="sga-faq-a"><p>Very little. A 2024 study describes the industrial range as up to about 0.6%, and the chocolate it tested started at 0.3%. In Canada, the permitted limit for lecithin in chocolate and cocoa products is 1.0%.</p></div>
+ </details>
+ <details>
+ <summary>Why not add more lecithin to chocolate?</summary>
+ <div class="sga-faq-a"><p>Because the benefit stops. In the 2024 study, plastic viscosity fell until about 0.5 to 0.6% lecithin and then levelled off, while the yield value kept rising across the whole range tested, along with measured stickiness and hardness.</p></div>
+ </details>
+ <details>
+ <summary>What is the difference between lecithin and PGPR in chocolate?</summary>
+ <div class="sga-faq-a"><p>They act on different parts of flow. Lecithin mainly lowers plastic viscosity, the resistance once chocolate is moving. PGPR mainly lowers yield value, the force needed to start it moving. The chocolate in the 2024 study contained both.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is lecithin added to chocolate?","acceptedAnswer":{"@type":"Answer","text":"To make molten chocolate flow. Lecithin molecules coat the sugar particles, with one end on the particle and the other in the fat, which keeps the particles apart and lowers the plastic viscosity. A 2024 study notes it also reduces the cocoa butter needed to reach the same flow."}},{"@type":"Question","name":"How much lecithin is in chocolate?","acceptedAnswer":{"@type":"Answer","text":"Very little. A 2024 study describes the industrial range as up to about 0.6%, and the chocolate it tested started at 0.3%. In Canada, the permitted limit for lecithin in chocolate and cocoa products is 1.0%."}},{"@type":"Question","name":"Why not add more lecithin to chocolate?","acceptedAnswer":{"@type":"Answer","text":"Because the benefit stops. In the 2024 study, plastic viscosity fell until about 0.5 to 0.6% lecithin and then levelled off, while the yield value kept rising across the whole range tested, along with measured stickiness and hardness."}},{"@type":"Question","name":"What is the difference between lecithin and PGPR in chocolate?","acceptedAnswer":{"@type":"Answer","text":"They act on different parts of flow. Lecithin mainly lowers plastic viscosity, the resistance once chocolate is moving. PGPR mainly lowers yield value, the force needed to start it moving. The chocolate in the 2024 study contained both."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
