@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch record: what a cannabis processor writes down per lot — Sophia’s Garden Artisan</title>
+<meta name="description" content="What goes into the batch record for each lot of edible cannabis, from inputs to distribution, and how long the Cannabis Regulations require each part to be kept.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/batch-record/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Batch record: what a cannabis processor writes down per lot — Sophia’s Garden Artisan">
+<meta property="og:description" content="What goes into the batch record for each lot of edible cannabis, from inputs to distribution, and how long the Cannabis Regulations require each part to be kept.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/batch-record/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Batch record</h1>
+ <p class="sga-title">The batch record: what a processor writes down for every lot, and why</p>
+ <p class="sga-standfirst">Every lot of edible cannabis leaves a paper trail that has to exist before the lot can be sold. This is what the Cannabis Regulations require it to contain, and how long each part of it is kept.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/batch-record.jpg" alt="Diagram of a batch record for one lot of edible cannabis, linking inputs, production, testing, quality release and distribution documents to their retention periods" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>A batch record is the written account of one production run: what went in, what was done to it, what testing showed, who released it and where it went. In edible cannabis manufacturing it is not optional and not loosely defined. The Cannabis Regulations list what each lot's documents must contain, and how long each one is kept.</p>
+ <p>The Regulations speak of documents retained for each lot or batch rather than of one bound file. Taken together, those documents are the batch record, and the lot number printed on the package is the reference they share.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-the-batch-record-for-an-edible-holds">What the batch record for an edible holds</a></li>
+ <li><a href="#what-came-in-and-from-where">What came in, and from where</a></li>
+ <li><a href="#the-document-that-ties-a-batch-record-to-the-rules">The document that ties a batch record to the rules</a></li>
+ <li><a href="#where-it-went">Where it went</a></li>
+ <li><a href="#how-long-each-part-of-the-batch-record-is-kept">How long each part of the batch record is kept</a></li>
+ <li><a href="#why-it-is-written-down">Why it is written down</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-the-batch-record-for-an-edible-holds">What the batch record for an edible holds</h2>
+ <p>The production document comes from <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-225.html">section 225</a>. For each lot or batch of edible cannabis a processor produces, it must keep a document containing:</p>
+ <ul>
+ <li>the date of production and the net weight or volume on that date</li>
+ <li>where the product is made in discrete units, the date it was put into that form, the net weight or volume of each unit and the number of units</li>
+ <li>for the cannabis used to make it, its description, net weight or volume, lot or batch number and the date it was produced</li>
+ <li>the list of ingredients that has to appear on the label, with the net weight, net volume or concentration of each</li>
+ <li>any information obtained through testing that relates to its phytocannabinoid and terpene content</li>
+ </ul>
+ <p>A second document covers packaging: a description including the brand name, the date it was packaged, and the net weight or volume on that date. Both are kept for at least two years after the day they are prepared.</p>
+ <p>The cannabis line in that list is what makes the record traceable. A finished lot names the lot of cannabis it was made from, so one number leads back to the next.</p>
+ <h2 id="what-came-in-and-from-where">What came in, and from where</h2>
+ <p>The inputs have their own documents, and they are created before production starts. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-226.html">Section 226</a> covers cannabis obtained from another person: who supplied it, the address, the date, the quantity, a description with any brand name, and its lot or batch number.</p>
+ <p><a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-226.1.html">Section 226.1</a> does the same for everything else. For anything a processor obtains or produces to use as an ingredient, it records the supplier's name and business address, the date it took possession, a description of the thing including the name it is generally known by and, where they apply, its chemical name, INCI name and CAS registry number, and any lot code or other identifier that lets it be traced. A chocolate's sugar and cocoa butter are documented under that section as ingredients, just as the cannabis that goes into it is documented as an input.</p>
+ <h2 id="the-document-that-ties-a-batch-record-to-the-rules">The document that ties a batch record to the rules</h2>
+ <p>The production document says what was made. A separate obligation requires proof of how. Section 231(1)(a) of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-231.html">Cannabis Regulations</a> requires a licence holder to do the following, as written: "for each lot or batch of cannabis any portion of which has been sold or exported, retain a document demonstrating that the cannabis and anything that was used as an ingredient was produced, packaged, labelled, distributed, stored, sampled and tested in accordance with the applicable provisions of Parts 5 and 6".</p>
+ <p>Parts 5 and 6 are the good production practices and the product requirements. The sentence therefore points back at everything else in the batch record: the standard operating procedures that <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-80.html">section 80</a> requires every one of those activities to follow, the sanitation program, the storage conditions, the testing. How those practices work is set out in <a href="/blog/good-production-practices-cannabis/">good production practices cannabis processors work under</a>.</p>
+ <p>The same section adds three more records to the file. One names every substance applied directly or indirectly to the cannabis, other than water, with the date it was applied. Another describes the validated methods used for testing. The third, for each lot or batch tested, contains the test results. How that testing is done is covered in <a href="/blog/how-legal-cannabis-testing-works/">how a legal product is checked</a>.</p>
+ <h3>Release: the batch record is read before the lot moves</h3>
+ <p>Under <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-88.html">section 88(1)(e)</a>, every lot or batch must be approved by the quality assurance person before it is made available for sale. Health Canada's <a href="https://www.canada.ca/en/health-canada/services/cannabis-regulations-licensed-producers/good-production-practices-guide/guidance-document.html">good production practices guide</a> describes what that approval involves: before approving, the quality assurance person should confirm that the documentation shows the lot was produced according to approved procedures. The release decision is made on the batch record, not alongside it.</p>
+ <h2 id="where-it-went">Where it went</h2>
+ <p>The last document follows the product out. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-227.html">Section 227</a> requires a document for cannabis that is sold, distributed or exported, naming the recipient, the addresses it left from and went to, the date, the quantity, a description with any brand name, and the lot or batch number. With the input documents at one end and this at the other, a lot can be traced in both directions, which is what a recall depends on. The sequence a recall follows is in <a href="/blog/cannabis-recall-canada/">cannabis recall Canada</a>.</p>
+ <h2 id="how-long-each-part-of-the-batch-record-is-kept">How long each part of the batch record is kept</h2>
+ <p>The retention periods are not all the same, and the difference is in where the clock starts. Some run from the day a document is prepared:</p>
+ <ul>
+ <li>the production and packaging documents under section 225: at least two years after the day they are prepared</li>
+ <li>the input documents under sections 226 and 226.1: the same</li>
+ <li>the distribution document under section 227: the same</li>
+ <li>the documents showing the preventive control plan was implemented, under <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-88.94.html">section 88.94(3)</a>: the same</li>
+ </ul>
+ <p>Others run from the end of the lot's life in the market. Section 231(2)(a) keeps the document of compliance, as written, "for at least two years after the day on which the last sale or export of any portion of the lot or batch takes place", and section 231(2)(c) keeps the test results for the same period. A lot that sells slowly keeps its proof longer.</p>
+ <p>The procedures themselves are kept by version. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-232.html">Section 232</a> requires documentation of the standard operating procedures and the sanitation program in use, and each version is kept for at least two years after it is replaced. A batch record can therefore be read against the procedure that was in force when the lot was made. And under <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-222.html">section 222</a>, if a licence ends, the documents are still kept to the end of their periods, and the Minister is told where.</p>
+ <h2 id="why-it-is-written-down">Why it is written down</h2>
+ <p>Health Canada's guide states the purpose in one line: a licence holder must be able to demonstrate that its cannabis has been produced, distributed and sold in accordance with the Regulations. A batch record is that demonstration, lot by lot.</p>
+ <p>It is also the most direct answer to a buyer's question about a manufacturer. Our <a href="/canadian-craft-manufacturing/">craft manufacturing</a> page names how batch records are kept as one of the questions worth asking, since that is what an inspection reads. Our <a href="/co-manufacturing/">co-manufacturing</a> page puts the same point as a standard: the test of a manufacturer is making a product the same way on the twentieth run as on the first, and showing the records that say so. The parameters that produced a result become the documented process.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/good-production-practices-cannabis/"><span class="sga-rel-thumb"><img src="/static/img/blog/good-production-practices-cannabis.jpg" alt="Diagram of Part 5 of the Cannabis Regulations: sections 80 to 88.94 feeding into section 79, sale only when all are met" loading="lazy"></span><span class="sga-rel-meta">December 1, 2026</span><span class="sga-rel-title">Good production practices cannabis processors work under</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/how-legal-cannabis-testing-works/"><span class="sga-rel-thumb"><img src="/static/img/blog/thc-structure.jpg" alt="Chemical structure of delta-9-tetrahydrocannabinol (THC), molecular formula C21H30O2" loading="lazy"></span><span class="sga-rel-meta">October 23, 2026</span><span class="sga-rel-title">Cannabis testing: how a legal product is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What is a batch record?</summary>
+ <div class="sga-faq-a"><p>It is the documented account of one production run, from the inputs that went in to where the finished product went. For edible cannabis, the Cannabis Regulations set out what that account has to contain, lot by lot.</p></div>
+ </details>
+ <details>
+ <summary>How long does a cannabis processor keep a batch record?</summary>
+ <div class="sga-faq-a"><p>It depends on the part. Production, ingredient and distribution documents are kept for at least two years after they are prepared. The document showing the lot was made to the rules, and the test results, are kept for at least two years after the last sale or export of any part of the lot.</p></div>
+ </details>
+ <details>
+ <summary>Who checks the batch record before a lot is sold?</summary>
+ <div class="sga-faq-a"><p>The quality assurance person. Section 88(1)(e) requires every lot or batch to be approved by that person before it is made available for sale, and Health Canada's guidance expects the documentation to be reviewed as part of that approval.</p></div>
+ </details>
+ <details>
+ <summary>What happens to the records if a licence ends?</summary>
+ <div class="sga-faq-a"><p>They are still kept. Section 222 requires a former licence holder to keep retaining every document until its retention period ends, and to tell the Minister where the documents are held.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a batch record?","acceptedAnswer":{"@type":"Answer","text":"It is the documented account of one production run, from the inputs that went in to where the finished product went. For edible cannabis, the Cannabis Regulations set out what that account has to contain, lot by lot."}},{"@type":"Question","name":"How long does a cannabis processor keep a batch record?","acceptedAnswer":{"@type":"Answer","text":"It depends on the part. Production, ingredient and distribution documents are kept for at least two years after they are prepared. The document showing the lot was made to the rules, and the test results, are kept for at least two years after the last sale or export of any part of the lot."}},{"@type":"Question","name":"Who checks the batch record before a lot is sold?","acceptedAnswer":{"@type":"Answer","text":"The quality assurance person. Section 88(1)(e) requires every lot or batch to be approved by that person before it is made available for sale, and Health Canada's guidance expects the documentation to be reviewed as part of that approval."}},{"@type":"Question","name":"What happens to the records if a licence ends?","acceptedAnswer":{"@type":"Answer","text":"They are still kept. Section 222 requires a former licence holder to keep retaining every document until its retention period ends, and to tell the Minister where the documents are held."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
