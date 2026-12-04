@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How is chocolate made? Bean to bar, in order — Sophia’s Garden Artisan</title>
+<meta name="description" content="How is chocolate made: the production steps in order, from fermenting cocoa seeds to roasting, winnowing, grinding, refining, conching, tempering and moulding.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/how-is-chocolate-made/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="How is chocolate made? Bean to bar, in order — Sophia’s Garden Artisan">
+<meta property="og:description" content="How is chocolate made: the production steps in order, from fermenting cocoa seeds to roasting, winnowing, grinding, refining, conching, tempering and moulding.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/how-is-chocolate-made/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">How is chocolate made</h1>
+ <p class="sga-title">How is chocolate made: eight steps from cocoa seed to moulded piece</p>
+ <p class="sga-standfirst">Chocolate is decided in stages, and the first happens far from any factory. This is the sequence in production order, what each step changes in the material, and where the published figures come from.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/how-is-chocolate-made.jpg" alt="Process flow showing how is chocolate made in eight steps, from fermentation through roasting, winnowing, grinding, refining, conching, tempering and moulding" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>The answer to how is chocolate made starts at origin, in a mass of cocoa seeds still coated in the pulp of the pod, left to ferment for days before anything that looks like a factory is involved. By the time the material reaches a refiner it has been fermented, roasted, cracked and ground, and much of what decides the finished chocolate has already happened.</p>
+ <p>What follows is the sequence in production order. Each step changes the material in one specific way, and each depends on the one before it.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#at-origin-fermentation">At origin: fermentation</a></li>
+ <li><a href="#in-the-factory-roasting-winnowing-and-grinding">In the factory: roasting, winnowing and grinding</a></li>
+ <li><a href="#refining-conching-and-tempering">Refining, conching and tempering</a></li>
+ <li><a href="#how-is-chocolate-made-into-a-finished-piece">How is chocolate made into a finished piece</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="at-origin-fermentation">At origin: fermentation</h2>
+ <p>Under Canada's compositional standards, <a href="https://inspection.canada.ca/en/about-cfia/acts-and-regulations/list-acts-and-regulations/documents-incorporated-reference/canadian-food-compositional-standards-0#a4">cocoa beans</a> are the seeds of <i>Theobroma cacao</i> or a closely related species. Fresh from the pod they are not yet a chocolate ingredient in any useful sense.</p>
+ <p><strong>1. Fermentation.</strong> The seeds and their pulp ferment spontaneously. A 2024 review in the <a href="https://doi.org/10.1590/1981-6723.13323">Brazilian Journal of Food Technology</a> gives the duration as 4 to 7 days, depending on the variety and conditions, and describes a succession of microorganisms: yeasts first, converting the pulp's sugars mainly to ethanol, then lactic acid bacteria, then acetic acid bacteria once the mass is stirred and air gets in. As the ethanol is oxidised, the temperature of the mass rises to 45 to 50 °C. This is where the aroma precursors form. The review is blunt about the alternative: without fermentation, the beans develop no flavour. Fermentation is stopped when the furrows of the bean are well opened and visible.</p>
+ <h2 id="in-the-factory-roasting-winnowing-and-grinding">In the factory: roasting, winnowing and grinding</h2>
+ <p>Cocoa beans arrive at the factory at about 6 to 7% moisture, on the 2024 review's figures, against 40 to 60% in the freshly fermented mass.</p>
+ <p><strong>2. Roasting.</strong> Heat triggers the Maillard reaction in the beans, acting on the precursors that fermentation produced. The 2024 review gives 150 °C for 45 minutes as a typical roast, around 120 °C where the aim is to keep more of the bean's own aroma compounds, and notes that temperatures above 160 °C for 35 minutes favour the formation of pyrazines. Roasting also takes bean moisture from about 8% to 2%.</p>
+ <p>The order of the next two steps is not fixed. The <a href="https://www.icco.org/processing-cocoa/">International Cocoa Organization</a> describes the flavour target as a key factor in deciding the type and blend of beans to process and whether to roast whole beans or nibs, so some lines winnow first and roast the nibs. The sequence here follows the order the 2024 review uses: whole beans roasted, then cracked and winnowed.</p>
+ <p><strong>3. Winnowing.</strong> The roasted beans are cracked, and the shell and germ are separated from the kernel by blowers, leaving cocoa nibs. The Canadian standard allows nibs a residual shell content of no more than 1.75%, which gives a sense of how complete the separation has to be.</p>
+ <p><strong>4. Grinding.</strong> Nibs carry a great deal of fat, and grinding releases it. The standard defines cocoa liquor, also called cocoa mass, as the product of mechanically disintegrating the nib, and requires it to contain at least 50% cocoa butter. Liquor is the point where the chain divides. It can go on into chocolate, or it can be pressed: the cocoa butter is separated out, and the partially defatted solid left behind is pulverised into cocoa powder, which under the same standard keeps at least 10% cocoa butter.</p>
+ <p>Chocolate is then a recombination. Section 4.1.6 of the standard describes it as cocoa liquor, or liquor with added cocoa butter, or cocoa butter with cocoa powder, combined with a sweetening ingredient, at no less than 35% total cocoa solids.</p>
+ <h2 id="refining-conching-and-tempering">Refining, conching and tempering</h2>
+ <p><strong>5. Refining.</strong> The mixture still contains solid particles of sugar and cocoa large enough to matter, and refining grinds them down. In the bean-to-bar process the 2024 review describes, particles are reduced below about 20 to 25 micrometres over roughly 24 hours. On that small scale, grinding and refining run together in a stone mill called a melanger, which is why the review gives a particle target for both. The International Cocoa Organization lists nib grinding and the particle reduction of chocolate as separate stages, but the purpose of refining is the same in both settings: to bring the solid particles below a specified size.</p>
+ <p><strong>6. Conching.</strong> The refined chocolate is agitated for a long period with heat, at 50 to 100 °C on the review's figures, which drives off undesirable volatile acids such as acetic acid, and reduces moisture. What conching does to particles, viscosity and volatiles is set out in <a href="/blog/chocolate-conching/">our post on chocolate conching</a>.</p>
+ <p><strong>7. Tempering.</strong> Cocoa butter can set in several crystal forms, and tempering exists to direct it into the one, Form V, that a 2021 study in <a href="https://doi.org/10.1038/s41467-021-25206-1">Nature Communications</a> ties to surface gloss and mechanical strength. Tempering steers the fat into that form: on the review's figures, melt completely at 45 °C, cool at about 2 °C per minute into the 26 to 30 °C range where the stable beta crystals form, then warm to about 32 °C so unstable crystals melt out and the stable ones remain to seed the rest. Why the fat behaves this way is covered in <a href="/blog/cocoa-butter-melting-point/">cocoa butter melting point</a>, and what milk fat does to the process in <a href="/blog/tempering-milk-chocolate/">tempering milk chocolate</a>.</p>
+ <h2 id="how-is-chocolate-made-into-a-finished-piece">How is chocolate made into a finished piece</h2>
+ <p><strong>8. Moulding and cooling.</strong> Tempered chocolate is deposited into moulds and cooled until it sets. The review groups tempering, moulding and cooling as one stage, because the crystal structure tempering started is completed as the piece cools. What can go wrong in the fat after that point is covered in <a href="/blog/chocolate-bloom/">our post on chocolate bloom</a>.</p>
+ <p>That fixed structure is why, for a cannabis chocolate, the question of how is chocolate made has one more step in it, and the step comes early. As our <a href="/cannabinoid-formulation-science/">formulation science</a> page explains, the cannabinoid is worked into the cocoa butter phase before the chocolate is made, not stirred into finished chocolate, because whatever distribution exists in the batch is locked into each unit the moment it sets. On our <a href="/canadian-craft-manufacturing/">manufacturing</a> page that is a controlled step of its own, followed by tempering and moulding into individual units under controlled temperature and humidity. The full sequence for a licensed edible, from inputs to release, is in <a href="/blog/how-are-cannabis-edibles-made/">how are cannabis edibles made</a>.</p>
+ <p>Seen whole, the answer to how is chocolate made is a chain of irreversible changes. Fermentation and roasting build the chemistry, grinding and refining set the particle size, conching settles the volatiles and the flow, and tempering and cooling fix the crystal structure. A fault at any link travels forward into the piece, and none of the later steps can take it back out.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/chocolate-conching/"><span class="sga-rel-thumb"><img src="/static/img/blog/chocolate-conching.jpg" alt="Diagram of conching: flake or powder to paste to free-flowing liquid, with moisture and acetic acid leaving and cocoa butter and lecithin added" loading="lazy"></span><span class="sga-rel-meta">December 2, 2026</span><span class="sga-rel-title">Chocolate conching: particles, viscosity and volatiles</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cocoa-butter-melting-point/"><span class="sga-rel-thumb"><img src="/static/img/blog/cocoa-butter-melting-point.jpg" alt="Bar chart of the melting ranges of cocoa butter crystal forms I to VI, with Form V at 30.0 to 34.5 °C highlighted" loading="lazy"></span><span class="sga-rel-meta">November 13, 2026</span><span class="sga-rel-title">Cocoa butter melting point: why it is a range</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/tempering-milk-chocolate/"><span class="sga-rel-thumb"><img src="/static/img/products/micro-zen-milk-a.jpg" alt="MICRO ZEN MILK — milk chocolate pieces" loading="lazy"></span><span class="sga-rel-meta">October 22, 2026</span><span class="sga-rel-title">Tempering milk chocolate: milk fat and cocoa butter crystals</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>How is chocolate made from cocoa beans?</summary>
+ <div class="sga-faq-a"><p>The seeds are fermented with their pulp, then shipped to a factory where they are roasted and winnowed to leave nibs. The nibs are ground into cocoa liquor, combined with a sweetening ingredient and often extra cocoa butter, then refined, conched, tempered and moulded.</p></div>
+ </details>
+ <details>
+ <summary>Why are cocoa beans fermented?</summary>
+ <div class="sga-faq-a"><p>Fermentation forms the precursor compounds that roasting later turns into chocolate aroma. A 2024 review states that there is no development of flavour in the beans without it, and that spontaneous fermentation lasts 4 to 7 days.</p></div>
+ </details>
+ <details>
+ <summary>What is the difference between cocoa liquor, cocoa butter and cocoa powder?</summary>
+ <div class="sga-faq-a"><p>Cocoa liquor is ground nib and, under the Canadian standard, contains at least 50% cocoa butter. Pressing the liquor separates cocoa butter from a partially defatted solid, which is pulverised into cocoa powder containing at least 10% cocoa butter.</p></div>
+ </details>
+ <details>
+ <summary>Why does chocolate have to be tempered?</summary>
+ <div class="sga-faq-a"><p>Cocoa butter can set in several crystal forms, and production aims for Form V, which a 2021 Nature Communications study links to surface gloss and mechanical strength. Tempering melts every crystal, cools the chocolate to form crystals, then warms it slightly so only the stable form remains to seed the rest.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is chocolate made from cocoa beans?","acceptedAnswer":{"@type":"Answer","text":"The seeds are fermented with their pulp, then shipped to a factory where they are roasted and winnowed to leave nibs. The nibs are ground into cocoa liquor, combined with a sweetening ingredient and often extra cocoa butter, then refined, conched, tempered and moulded."}},{"@type":"Question","name":"Why are cocoa beans fermented?","acceptedAnswer":{"@type":"Answer","text":"Fermentation forms the precursor compounds that roasting later turns into chocolate aroma. A 2024 review states that there is no development of flavour in the beans without it, and that spontaneous fermentation lasts 4 to 7 days."}},{"@type":"Question","name":"What is the difference between cocoa liquor, cocoa butter and cocoa powder?","acceptedAnswer":{"@type":"Answer","text":"Cocoa liquor is ground nib and, under the Canadian standard, contains at least 50% cocoa butter. Pressing the liquor separates cocoa butter from a partially defatted solid, which is pulverised into cocoa powder containing at least 10% cocoa butter."}},{"@type":"Question","name":"Why does chocolate have to be tempered?","acceptedAnswer":{"@type":"Answer","text":"Cocoa butter can set in several crystal forms, and production aims for Form V, which a 2021 Nature Communications study links to surface gloss and mechanical strength. Tempering melts every crystal, cools the chocolate to form crystals, then warms it slightly so only the stable form remains to seed the rest."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
