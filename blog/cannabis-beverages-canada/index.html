@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cannabis beverages Canada: the 10 mg rule and how drinks differ — Sophia’s Garden Artisan</title>
+<meta name="description" content="Cannabis beverages Canada rules explained: the 10 mg of THC per container limit for all edible cannabis, the 3% definition, and where a drink and a solid edible differ.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/cannabis-beverages-canada/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Cannabis beverages Canada: the 10 mg rule and how drinks differ — Sophia’s Garden Artisan">
+<meta property="og:description" content="Cannabis beverages Canada rules explained: the 10 mg of THC per container limit for all edible cannabis, the 3% definition, and where a drink and a solid edible differ.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/cannabis-beverages-canada/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Cannabis beverages canada</h1>
+ <p class="sga-title">Cannabis beverages Canada: one limit per container, whatever the volume</p>
+ <p class="sga-standfirst">A drink is edible cannabis in law, held to the same 10 mg of THC per container as any solid edible. This is how the Regulations define a cannabis beverage and the few places they handle it differently.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/cannabis-beverages-canada.jpg" alt="Comparison chart of cannabis beverages Canada rules beside solid edible cannabis: class, THC limit per container, label quantity and Schedule 3 equivalent" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Cannabis beverages Canada regulates as edible cannabis are held to the same limit as a package of chocolate: no more than 10 mg of THC in a container, however large the container is. A drink is not its own class under the Cannabis Act. It is an edible that happens to be liquid, and the Regulations give it a definition, a different way of stating quantity on the label and a different weight in the possession rules, but no separate THC limit.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#how-cannabis-beverages-canada-wide-are-defined">How cannabis beverages Canada-wide are defined</a></li>
+ <li><a href="#cannabis-beverages-canada-wide-10-mg-per-container">Cannabis beverages Canada-wide: 10 mg per container</a></li>
+ <li><a href="#where-a-drink-and-a-solid-edible-part-ways">Where a drink and a solid edible part ways</a></li>
+ <li><a href="#why-the-drink-figure-changed-in-2022">Why the drink figure changed in 2022</a></li>
+ <li><a href="#what-may-go-into-the-drink">What may go into the drink</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="how-cannabis-beverages-canada-wide-are-defined">How cannabis beverages Canada-wide are defined</h2>
+ <p>Subsection 1(1) of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/FullText.html">Cannabis Regulations</a> defines a cannabis beverage, for the Act and the Regulations both, as edible cannabis that is intended to be consumed by drinking and has a concentration of 3% w/w or less of THC, taking into account the potential to convert THCA into THC. Edible cannabis, in turn, is a substance containing cannabis that is intended to be consumed in the same manner as food.</p>
+ <p>The definition has two tests and both have to be met. The first is the manner of consumption: drinking. The second is the concentration ceiling. A substance above 3% w/w of THC falls under the Regulations' separate definition of a cannabis concentrate, whatever form it takes.</p>
+ <p>The ceiling is not a practical limit on a legal drink, because the container limit arrives first. A drink weighing 355 g at 3% w/w would hold more than 10,000 mg of THC. The Regulations allow the container 10 mg. The 3% figure decides what counts as a beverage; the 10 mg figure decides what a legal one may hold.</p>
+ <h2 id="cannabis-beverages-canada-wide-10-mg-per-container">Cannabis beverages Canada-wide: 10 mg per container</h2>
+ <p>Section 102.7 sets the rule for all edible cannabis that is a cannabis product: it must not contain more than 10 mg of THC per immediate container, taking into account the potential to convert THCA into THC. The section makes no distinction between solid and liquid. A single drink in its container is held to the same 10 mg as a package of chocolate, and a larger bottle is held to it too.</p>
+ <p>Where the two differ is in what that 10 mg is divided into. A solid edible can split the container limit into pieces. On our <a href="/responsible-consumption/">responsible consumption</a> page, the Micro format divides the 10 mg package cap into ten 1 mg pieces and the Byte format divides it into two pieces of 5 mg. A drink in a single container carries its 10 mg in whatever volume the container holds. How the per-piece and per-package figures read on a solid edible is set out in <a href="/blog/what-10mg-of-thc-means/">what 10mg of THC means on a legal edible</a>.</p>
+ <h2 id="where-a-drink-and-a-solid-edible-part-ways">Where a drink and a solid edible part ways</h2>
+ <p>The first difference is on the label. For edible cannabis in discrete units, paragraph 132.18(1)(a) requires the net weight in grams if the product is in solid form and the net volume in millilitres in any other case. Paragraph 132.19(1)(a) says the same for edible cannabis that is not in discrete units. A chocolate states grams; a drink states millilitres.</p>
+ <p>The THC lines follow the format of the product rather than its state. A product in discrete units lists the number of units, the "Total THC per unit" and the "Total THC" for the container, under section 132.18. A product that is not in discrete units lists only the "Total THC", under section 132.19.</p>
+ <p>The second difference is in the Act itself. Schedule 3 to the <a href="https://laws-lois.justice.gc.ca/eng/acts/C-24.5/FullText.html">Cannabis Act</a> converts each class of cannabis into an amount equivalent to 1 g of dried cannabis, for the possession and distribution limits. The schedule lists:</p>
+ <ul>
+ <li>solids containing cannabis: 15 g</li>
+ <li>non-solids containing cannabis, other than cannabis beverages: 70 g</li>
+ <li>cannabis beverages: 570 g</li>
+ <li>cannabis concentrates: 0.25 g</li>
+ </ul>
+ <p>Paragraph 8(1)(a) prohibits an adult from possessing in a public place more than the equivalent of 30 g of dried cannabis, measured through Schedule 3. For solids that is 450 g. For cannabis beverages it is 17,100 g, which the federal analysis of the change put at approximately 17.1 L. No class measured in grams carries a larger figure: the 570 g for a drink is 38 times the 15 g for a solid.</p>
+ <h2 id="why-the-drink-figure-changed-in-2022">Why the drink figure changed in 2022</h2>
+ <p>The separate line for drinks is recent. Until a 2022 amendment, the cannabis beverages Canada's law recognised sat in a single class, non-solids containing cannabis, at 70 g to the gram. An <a href="https://gazette.gc.ca/rp-pr/p2/2022/2022-12-21/html/sor-dors252-eng.html">Order Amending Schedule 3 to the Cannabis Act</a>, registered on December 2, 2022, deleted that item and replaced it with two: non-solids other than cannabis beverages, still at 70 g, and cannabis beverages, at 570 g.</p>
+ <p>The <a href="https://gazette.gc.ca/rp-pr/p2/2022/2022-12-21/html/sor-dors251-eng.html">regulatory impact analysis</a> published with it sets out the reason. At 70 g, an adult could possess about 2.1 L of cannabis beverages in public, and because a legal store is a public place, that also capped what could be bought in one visit without exceeding the possession limit; some provinces and territories had set matching sales limits. The change raised the public possession limit for drinks to about 17.1 L. The same analysis records that the existing controls in the Regulations on accidental consumption and overconsumption stayed in place, and the 10 mg container limit was not touched.</p>
+ <h2 id="what-may-go-into-the-drink">What may go into the drink</h2>
+ <p>The ingredient rules are the same for every edible. Section 102(1) allows edible cannabis to contain only food and food additives, and two further sections set limits on caffeine and ethyl alcohol:</p>
+ <ul>
+ <li>Caffeine. Section 102.2 permits it only where it has been introduced through ingredients that naturally contain caffeine, and only up to 30 mg in each immediate container.</li>
+ <li>Ethyl alcohol. Section 102.3 permits it only up to a concentration of 0.5% w/w of the edible cannabis.</li>
+ </ul>
+ <p>Neither rule is written for drinks alone. A chocolate made with an ingredient that naturally contains caffeine is held to the same 30 mg per container as a tea-based drink. The rule follows the class, and a cannabis beverage is in the edible class from its definition onward.</p>
+ <p>That is the shape of the rules on cannabis beverages Canada has written: one class, one 10 mg container limit, one set of ingredient rules, and a definition that adds a 3% concentration test. The label states millilitres instead of grams, and the possession schedule counts a drink by a much larger mass. The rest of the edible rules apply to both.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/what-10mg-of-thc-means/"><span class="sga-rel-thumb"><img src="/static/img/products/micro-zen-milk-hero.jpg" alt="The ten milk chocolate pieces in a pack of MICRO ZEN MILK" loading="lazy"></span><span class="sga-rel-meta">October 20, 2026</span><span class="sga-rel-title">10mg THC on a Canadian edible label, explained</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>How much THC can a cannabis beverage contain in Canada?</summary>
+ <div class="sga-faq-a"><p>No more than 10 mg of THC per immediate container, the same limit section 102.7 of the Cannabis Regulations sets for all edible cannabis. A larger container does not raise it.</p></div>
+ </details>
+ <details>
+ <summary>Are cannabis beverages edibles under Canadian law?</summary>
+ <div class="sga-faq-a"><p>Yes. The Regulations define a cannabis beverage as edible cannabis intended to be consumed by drinking, with a THC concentration of 3% w/w or less. It belongs to the edible cannabis class.</p></div>
+ </details>
+ <details>
+ <summary>Can a cannabis beverage contain caffeine or alcohol?</summary>
+ <div class="sga-faq-a"><p>Only within the rules for all edible cannabis. Caffeine may come only from ingredients that naturally contain it and may not exceed 30 mg per immediate container, and ethyl alcohol may not exceed 0.5% w/w.</p></div>
+ </details>
+ <details>
+ <summary>Why is the possession limit for cannabis drinks so much higher than for solid edibles?</summary>
+ <div class="sga-faq-a"><p>Schedule 3 to the Cannabis Act counts 570 g of cannabis beverage as equivalent to 1 g of dried cannabis, against 15 g for solids. Against the 30 g public possession limit, that works out to 17,100 g of beverage, about 17.1 L, or 450 g of solids. The beverage figure was raised from 70 g in an order registered in December 2022.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much THC can a cannabis beverage contain in Canada?","acceptedAnswer":{"@type":"Answer","text":"No more than 10 mg of THC per immediate container, the same limit section 102.7 of the Cannabis Regulations sets for all edible cannabis. A larger container does not raise it."}},{"@type":"Question","name":"Are cannabis beverages edibles under Canadian law?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Regulations define a cannabis beverage as edible cannabis intended to be consumed by drinking, with a THC concentration of 3% w/w or less. It belongs to the edible cannabis class."}},{"@type":"Question","name":"Can a cannabis beverage contain caffeine or alcohol?","acceptedAnswer":{"@type":"Answer","text":"Only within the rules for all edible cannabis. Caffeine may come only from ingredients that naturally contain it and may not exceed 30 mg per immediate container, and ethyl alcohol may not exceed 0.5% w/w."}},{"@type":"Question","name":"Why is the possession limit for cannabis drinks so much higher than for solid edibles?","acceptedAnswer":{"@type":"Answer","text":"Schedule 3 to the Cannabis Act counts 570 g of cannabis beverage as equivalent to 1 g of dried cannabis, against 15 g for solids. Against the 30 g public possession limit, that works out to 17,100 g of beverage, about 17.1 L, or 450 g of solids. The beverage figure was raised from 70 g in an order registered in December 2022."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
