@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water activity: why it decides shelf stability, not moisture — Sophia’s Garden Artisan</title>
+<meta name="description" content="What water activity measures, why foods with the same moisture differ, the levels microbes need, and where the Cannabis Regulations use water activity.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/water-activity/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Water activity: why it decides shelf stability, not moisture — Sophia’s Garden Artisan">
+<meta property="og:description" content="What water activity measures, why foods with the same moisture differ, the levels microbes need, and where the Cannabis Regulations use water activity.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/water-activity/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2026</time></p>
+ <h1 class="sga-kicker">Water activity</h1>
+ <p class="sga-title">Water activity: why it decides shelf stability more than moisture content</p>
+ <p class="sga-standfirst">Two foods can hold the same amount of water and behave nothing alike on a shelf. The difference is how much of that water is free to move, and it is measured as a single ratio.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/water-activity.jpg" alt="Diagram of a water activity scale from 0.40 to 1.00 marking the minimum levels for bacteria, yeasts and moulds, the 0.85 Cannabis Regulations line, and chocolate below 0.60" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Water activity, not water content, is the figure that decides whether a food can support microbial growth on a shelf. Two foods can hold the same percentage of water and behave nothing alike in storage, and the percentage alone will not say which is which. What matters is how much of that water is free.</p>
+ <p>That distinction sits under every shelf-stable edible. It is also written into the Cannabis Regulations, which use the same measurement, at a fixed temperature, in two separate rules.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-water-activity-measures">What water activity measures</a></li>
+ <li><a href="#same-moisture-different-water-activity">Same moisture, different water activity</a></li>
+ <li><a href="#the-levels-at-which-microorganisms-multiply">The levels at which microorganisms multiply</a></li>
+ <li><a href="#where-water-activity-appears-in-the-cannabis-regulations">Where water activity appears in the Cannabis Regulations</a></li>
+ <li><a href="#holding-the-figure-after-the-line">Holding the figure after the line</a></li>
+ <li><a href="#how-it-is-measured">How it is measured</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-water-activity-measures">What water activity measures</h2>
+ <p>The US Food and Drug Administration's <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-technical-guides/water-activity-aw-foods">inspection technical guide</a> on the subject defines it as the ratio between the vapour pressure of a food, when it is in undisturbed balance with the air around it, and the vapour pressure of distilled water under identical conditions. It is written a<sub>w</sub> and runs from 0 to 1.0. A reading of 0.80 means the food's vapour pressure is 80% of pure water's.</p>
+ <p>The same number can be read off the air. When a sealed sample reaches equilibrium, the relative humidity of the air above it, divided by 100, is its a<sub>w</sub>. That is why the measurement is sometimes reported as equilibrium relative humidity instead.</p>
+ <p>The reason the ratio differs from the water content is binding. The FDA guide explains that part of the water in a food is held tightly at specific sites, such as the hydroxyl groups of polysaccharides and the carbonyl and amino groups of proteins, and does not act as a solvent. A microorganism can only take in nutrients that are dissolved. Water that is bound is present on a moisture analysis and unavailable to a cell.</p>
+ <h2 id="same-moisture-different-water-activity">Same moisture, different water activity</h2>
+ <p>Manitoba Agriculture's guide to <a href="https://www.gov.mb.ca/agriculture/food-safety/education-resources/water-content-water-activity.html">water content</a> and food safety puts it plainly: water content on its own is not enough to determine food safety or to predict shelf life. Its example is two meats. Salami and cooked beef each hold about 60% water. The salami measures 0.82; the cooked beef measures about 0.98.</p>
+ <p>The FDA guide has the reverse case. Peanut butter at 15% total moisture and dry milk at 8% total moisture both measure 0.70. One holds nearly twice the water of the other, and the water in each is equally available.</p>
+ <p>Dissolved material is what pulls the figure down. The FDA notes that the vapour pressure of a salt or sugar solution is lower than that of pure water, and that water activity in shelf-stable foods is usually controlled with salt or sugar. The guide also says it can be controlled by formulation, provided the formulation has been tied to a given level by sufficient data.</p>
+ <h2 id="the-levels-at-which-microorganisms-multiply">The levels at which microorganisms multiply</h2>
+ <p>The point of the measurement is that each group of microorganisms has a floor. Below it, the group cannot multiply. Manitoba Agriculture gives these minimum levels for growth:</p>
+ <ul>
+ <li>most gram-negative bacteria: 0.97</li>
+ <li>most gram-positive bacteria: 0.90</li>
+ <li>most yeasts: 0.88</li>
+ <li>most moulds: 0.80</li>
+ <li>xerophilic moulds and osmophilic yeasts: 0.60 to 0.62</li>
+ </ul>
+ <p>The FDA guide adds that the minimum for <i>Clostridium botulinum</i> is approximately 0.93. Manitoba's guide notes that most moulds need more available water to produce mycotoxins than they need simply to multiply.</p>
+ <p>Most foods sit above 0.95, according to both sources, which leaves enough available water for bacteria, yeasts and moulds alike. In the same Manitoba table, biscuits and chocolate sit below 0.60. That places chocolate under the lowest floor on the list.</p>
+ <h2 id="where-water-activity-appears-in-the-cannabis-regulations">Where water activity appears in the Cannabis Regulations</h2>
+ <p>The <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-1.html">Cannabis Regulations</a> define the term twice. The general definition in section 1 refers to a meat product, poultry product or fish, because that is where it is first used. Under <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-102.html">section 102(3)</a>, a meat, poultry or fish ingredient in edible cannabis must have a water activity that does not exceed 0.85 at a temperature of 22 ± 2 °C at the time the processor obtains it.</p>
+ <p>The second use is in <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-102.5.html">section 102.5</a>, with its own definition: the ratio of the water vapour pressure of the component to the vapour pressure of pure water, at the same temperature and pressure. It prohibits selling or distributing edible cannabis in a hermetically sealed container if any component has a pH above 4.6 and a water activity above 0.85, again at 22 ± 2 °C. How that rule and the refrigeration rule beside it shape what a legal edible can be is covered in <a href="/blog/do-edibles-expire/">do edibles expire</a>.</p>
+ <p>Neither rule is left to good intentions. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-88.94.html">Section 88.94</a> requires a processor's written preventive control plan to describe the measures that ensure sections 102 and 102.5, among others, are met.</p>
+ <h3>Why the water activity rules name a temperature</h3>
+ <p>Both sources say water activity rises with temperature, so a reading without a temperature is incomplete. The FDA guide cites a 1978 collaborative study by Stoloff: at 25 °C, a difference of 0.1 °C between the sample and the air above it shifts the reading by about 0.005, and a difference of 1 °C by about 0.05. Fixing the measurement at 22 ± 2 °C means every reading against the 0.85 line is taken under the same condition.</p>
+ <h2 id="holding-the-figure-after-the-line">Holding the figure after the line</h2>
+ <p>A product's water activity is not fixed once it leaves production. The FDA guide describes the exchange: a product gives off moisture to the air only when the vapour pressure in the air is lower than its own, and at equilibrium water is neither given off nor absorbed. The reverse holds as well. A dry product held in humid air takes up moisture until the two balance.</p>
+ <p>That is why the room matters as much as the recipe. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-88.2.html">Section 88.2</a> requires a processor to keep the temperature and humidity of any area where cannabis or an ingredient is produced, packaged, labelled, stored or tested at levels appropriate to the activity. On our line, as our <a href="/canadian-craft-manufacturing/">craft manufacturing</a> page sets out, each batch is tempered and moulded into individual units under controlled temperature and humidity.</p>
+ <p>Ingredients can move the figure too. The FDA guide warns that a change of ingredient supplier may change the figure for a finished product, and that periodic measurement is appropriate even when a formulation has been shown to hit its target.</p>
+ <h2 id="how-it-is-measured">How it is measured</h2>
+ <p>Every method rests on the same principle: seal a sample in a small chamber, let the air above it come to equilibrium, and read the humidity of that air. The FDA guide notes that equilibrium in the headspace can take several hours with older instruments, and that the chamber's temperature has to be closely controlled for the reason above.</p>
+ <p>In Canada, Health Canada's <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/research-programs-analytical-methods/analytical-methods/compendium-methods/laboratory-procedures-microbiological-analysis-foods-compendium-analytical-methods.html">Compendium of Analytical Methods</a> carries two laboratory procedures for it in Volume 3: MFLP-63, which uses the Novasina instrument, and MFLP-66, which uses the Aqualab instrument. Moisture content is a separate test with separate methods, which is the practical form of the whole argument. One number says how wet a product is. Water activity says what that water can do.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/do-edibles-expire/"><span class="sga-rel-thumb"><img src="/static/img/blog/do-edibles-expire.jpg" alt="Diagram of a generic edible label marking packaging date, storage conditions and best before, with expiry date struck out as not permitted" loading="lazy"></span><span class="sga-rel-meta">November 17, 2026</span><span class="sga-rel-title">Do edibles expire? Shelf life and the label dates</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What is water activity?</summary>
+ <div class="sga-faq-a"><p>It is the ratio of the water vapour pressure of a food to that of pure water at the same temperature. It runs from 0 to 1.0, and a reading of 0.80 means the food's vapour pressure is 80% of pure water's.</p></div>
+ </details>
+ <details>
+ <summary>How is water activity different from moisture content?</summary>
+ <div class="sga-faq-a"><p>Moisture content is how much water a food holds. Water activity is how much of that water is free to move and to be used by microorganisms. Salami and cooked beef both hold about 60% water, yet their water activities are 0.82 and about 0.98.</p></div>
+ </details>
+ <details>
+ <summary>What water activity does chocolate have?</summary>
+ <div class="sga-faq-a"><p>Manitoba Agriculture's reference table places chocolate below 0.60, alongside biscuits. That is below the lowest minimum it lists for any microorganism, 0.60 to 0.62 for xerophilic moulds and osmophilic yeasts.</p></div>
+ </details>
+ <details>
+ <summary>Where do the Cannabis Regulations use water activity?</summary>
+ <div class="sga-faq-a"><p>In two places, both at 0.85 measured at 22 ± 2 °C. Section 102 sets it as the ceiling for any meat, poultry or fish ingredient, and section 102.5 prohibits a hermetically sealed container when a component exceeds both pH 4.6 and a water activity of 0.85.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is water activity?","acceptedAnswer":{"@type":"Answer","text":"It is the ratio of the water vapour pressure of a food to that of pure water at the same temperature. It runs from 0 to 1.0, and a reading of 0.80 means the food's vapour pressure is 80% of pure water's."}},{"@type":"Question","name":"How is water activity different from moisture content?","acceptedAnswer":{"@type":"Answer","text":"Moisture content is how much water a food holds. Water activity is how much of that water is free to move and to be used by microorganisms. Salami and cooked beef both hold about 60% water, yet their water activities are 0.82 and about 0.98."}},{"@type":"Question","name":"What water activity does chocolate have?","acceptedAnswer":{"@type":"Answer","text":"Manitoba Agriculture's reference table places chocolate below 0.60, alongside biscuits. That is below the lowest minimum it lists for any microorganism, 0.60 to 0.62 for xerophilic moulds and osmophilic yeasts."}},{"@type":"Question","name":"Where do the Cannabis Regulations use water activity?","acceptedAnswer":{"@type":"Answer","text":"In two places, both at 0.85 measured at 22 ± 2 °C. Section 102 sets it as the ceiling for any meat, poultry or fish ingredient, and section 102.5 prohibits a hermetically sealed container when a component exceeds both pH 4.6 and a water activity of 0.85."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
