@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta 8 Canada: how the Cannabis Act applies to delta-8 THC — Sophia’s Garden Artisan</title>
+<meta name="description" content="Delta 8 Canada rules explained: why delta-8 THC is cannabis under the Cannabis Act whether it comes from hemp or synthesis, and what Health Canada recommends.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/delta-8-canada/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Delta 8 Canada: how the Cannabis Act applies to delta-8 THC — Sophia’s Garden Artisan">
+<meta property="og:description" content="Delta 8 Canada rules explained: why delta-8 THC is cannabis under the Cannabis Act whether it comes from hemp or synthesis, and what Health Canada recommends.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/delta-8-canada/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2026</time></p>
+ <h1 class="sga-kicker">Delta 8 canada</h1>
+ <p class="sga-title">Delta 8 Canada: one law, whatever the starting material</p>
+ <p class="sga-standfirst">Delta-8 THC is cannabis in law whether it was concentrated from hemp or made by synthesis. This is how the Act, the Regulations and Health Canada's guidance apply to it.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/delta-8-canada.jpg" alt="Diagram of delta 8 Canada rules: plant, hemp and synthesized sources all leading to cannabis under Schedule 1 of the Cannabis Act" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Delta 8 Canada-wide falls under the same federal law as every other form of cannabis, and where it came from does not change that. Delta-8-THC can be concentrated from plant material, including hemp, or produced by synthesis. The Cannabis Act was drafted so that neither route leads outside it, and Health Canada's guidance to licensed processors starts from the same position.</p>
+ <p>The chemistry explains why the question comes up at all. According to <a href="https://pubchem.ncbi.nlm.nih.gov/compound/638026">PubChem</a>, the public chemical database, delta-8-THC and delta-9-THC share the molecular formula C21H30O2 and differ in the position of one double bond in a ring. The Cannabis Regulations define THC as delta-9-tetrahydrocannabinol and nothing else, so every THC limit in them is written about the delta-9 form. The space between that definition and its near neighbour is what the rest of this post is about.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#why-delta-8-canada-wide-is-cannabis-whatever-its-source">Why delta 8 Canada-wide is cannabis, whatever its source</a></li>
+ <li><a href="#hemp-derived-is-not-a-separate-category">Hemp-derived is not a separate category</a></li>
+ <li><a href="#what-delta-8-canada-s-regulations-limit-and-what-they-leave-">What delta 8 Canada's Regulations limit, and what they leave to guidance</a></li>
+ <li><a href="#synthesis-testing-and-what-sits-outside-the-system">Synthesis, testing, and what sits outside the system</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="why-delta-8-canada-wide-is-cannabis-whatever-its-source">Why delta 8 Canada-wide is cannabis, whatever its source</h2>
+ <p>Subsection 2(1) of the <a href="https://laws-lois.justice.gc.ca/eng/acts/C-24.5/FullText.html">Cannabis Act</a> defines cannabis as a cannabis plant and anything referred to in Schedule 1, except what Schedule 2 excludes. Schedule 1 has three items. The first is any part of a cannabis plant, including the phytocannabinoids produced by or found in it, whether or not that part has been processed. The second is any substance or mixture that contains or has on it any part of such a plant. The third reads, word for word: "Any substance that is identical to any phytocannabinoid produced by, or found in, such a plant, regardless of how the substance was obtained".</p>
+ <p>That last clause is the one that matters here. A compound identical to one found in the plant is cannabis whether it was extracted, concentrated or synthesized. The <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/FullText.html">Cannabis Regulations</a> follow the same line. Their definition of a cannabis extract includes a substance produced by synthesizing a substance identical to a phytocannabinoid found in a cannabis plant, and their definition of edible cannabis covers anything in item 1 or item 3 of Schedule 1 that is intended to be consumed in the same manner as food.</p>
+ <p>Health Canada's <a href="https://www.canada.ca/en/health-canada/services/cannabis-regulations-licensed-producers/intoxicating-cannabinoids.html">guidance on cannabis products with intoxicating cannabinoids other than delta-9-THC</a> names delta-8-THC in its list of cannabinoids that bind to and activate the type 1 cannabinoid receptor, and notes that cannabinoids of this kind can occur naturally at low amounts in cannabis plants. It states that, besides delta-9-THC, many other cannabinoids, including their isomers and derivatives, are subject to the Act and included in the definition of cannabis under subsection 2(1). It adds one caution: whether a particular substance is controlled under the Cannabis Act or the Controlled Drugs and Substances Act depends on several factors and is decided case by case.</p>
+ <h2 id="hemp-derived-is-not-a-separate-category">Hemp-derived is not a separate category</h2>
+ <p>Industrial hemp is sometimes described as though it sat outside cannabis law. The <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-145/FullText.html">Industrial Hemp Regulations</a> say otherwise. Subsection 1(2) defines industrial hemp, for the purposes of the Act and those Regulations, as a cannabis plant, or any part of one, in which the THC concentration in the flowering heads and leaves is 0.3% w/w or less. In law, hemp is a cannabis plant with a low delta-9 content. It is not a different thing.</p>
+ <p>The exclusions in Schedule 2 to the Act are narrow. They cover non-viable seeds, mature stalks without any leaf, flower, seed or branch, fibre from those stalks, roots, and certain derivatives of them. A derivative of the stalk is excluded only if it does not contain an isolated or concentrated phytocannabinoid, and the flowering heads and leaves are not in Schedule 2 at all. Section 28 of the hemp regulations also limits where those parts can go: a hemp licence holder may sell flowering heads, leaves and branches only to another licence holder under those Regulations or to a holder of a licence under the Cannabis Regulations.</p>
+ <p>So a label that says hemp-derived describes the starting material. It does not describe a legal category, and it does not move delta-8 out of Schedule 1.</p>
+ <h2 id="what-delta-8-canada-s-regulations-limit-and-what-they-leave-">What delta 8 Canada's Regulations limit, and what they leave to guidance</h2>
+ <p>Because the Regulations define THC as the delta-9 form, their limits are delta-9 limits. Section 102.7 caps edible cannabis at 10 mg of THC per immediate container. Section 101.2 caps a cannabis extract or topical at 1,000 mg per immediate container. Neither section names delta-8.</p>
+ <p>Health Canada's guidance closes that space by recommendation rather than by regulation. It asks licensed processors to apply the controls that apply to delta-9-THC to every other cannabinoid on its list, and sets out three:</p>
+ <ul>
+ <li>A combined limit. The total of all such cannabinoids, delta-9-THC included, should not exceed the regulatory limit for total THC per immediate container or discrete unit. Its worked example is an edible with 2 mg of CBN and 8 mg of delta-9-THC, which aligns, and one with 3 mg of CBN and 8 mg of delta-9-THC, which does not, because the total passes 10 mg.</li>
+ <li>Measurement. A suitable validated method should measure the quantity or concentration of each of these cannabinoids in every lot or batch, similar to sections 90 and 92 of the Regulations.</li>
+ <li>Labelling. The label should give the name and the quantity or concentration of each, and carry the standardized cannabis symbol, similar to paragraph 123(1)(f).</li>
+ </ul>
+ <p>Applied to an edible, the arithmetic is the same as for any other cannabinoid on the list: delta-8-THC and delta-9-THC together stay within the 10 mg a package may hold. Under that recommendation, any delta 8 Canada's licensed processors put into a product counts against the delta-9 limit, even though the limit itself is written for delta-9 alone. The guidance is plain about why. Health Canada says it does not have enough evidence to fully understand these cannabinoids relative to delta-9-THC, alone or in combination, and that products made with them to get around the delta-9 controls pose an increased risk.</p>
+ <p>How the delta-9 limits themselves work on a package, per piece and per container, is covered in <a href="/blog/what-10mg-of-thc-means/">what 10mg of THC means on a legal edible</a>.</p>
+ <h2 id="synthesis-testing-and-what-sits-outside-the-system">Synthesis, testing, and what sits outside the system</h2>
+ <p>A synthesized cannabinoid brings two practical problems with it. The first is measurement. Health Canada warns that some test methods do not have the specificity to tell delta-9-THC apart from cannabinoids that are unexpected or not usually present in significant quantities, which can lead to misidentification or incorrect quantification. It recommends that a licence holder tell the third-party licensed analytical laboratory doing the testing when a sample may contain synthesized cannabinoids or their by-products, so that a method validated for that distinction is used. How lot testing works in general is set out in <a href="/blog/how-legal-cannabis-testing-works/">how legal cannabis testing works</a>.</p>
+ <p>The second is contamination. The guidance asks that the preventive control plan required for edible cannabis and cannabis extracts identify the risk from chemical substances used in synthesis and from the by-products that synthesis can leave, and that contaminant testing look for precursors and other impurities.</p>
+ <p>Everything above concerns licensed products. The Act also defines illicit cannabis: cannabis that is or was sold, produced or distributed by a person prohibited from doing so under the Act or a provincial Act, or imported by a person prohibited from doing so. Section 10 prohibits selling cannabis unless authorized under the Act, and paragraph 8(1)(b) prohibits an adult from possessing cannabis they know is illicit. A delta-8 product does not change category because its label mentions hemp. If it is cannabis under Schedule 1 and the person selling it is not authorized to sell cannabis, the Act's definition of illicit cannabis applies to it.</p>
+ <p>That is the delta 8 Canada position in one line: an identical compound is the same cannabis under the same Act, whatever the starting material. What the law requires a legal package to carry, and why, is set out in <a href="/blog/why-legal-packaging-looks-like-that/">why legal cannabis packaging looks the way it does</a>.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/what-10mg-of-thc-means/"><span class="sga-rel-thumb"><img src="/static/img/products/micro-zen-milk-hero.jpg" alt="The ten milk chocolate pieces in a pack of MICRO ZEN MILK" loading="lazy"></span><span class="sga-rel-meta">October 20, 2026</span><span class="sga-rel-title">10mg THC on a Canadian edible label, explained</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/how-legal-cannabis-testing-works/"><span class="sga-rel-thumb"><img src="/static/img/blog/thc-structure.jpg" alt="Chemical structure of delta-9-tetrahydrocannabinol (THC), molecular formula C21H30O2" loading="lazy"></span><span class="sga-rel-meta">October 23, 2026</span><span class="sga-rel-title">Cannabis testing: how a legal product is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/why-legal-packaging-looks-like-that/"><span class="sga-rel-thumb sga-rel-ph"><img src="/static/img/logo-vertical-negative.png" alt="" loading="lazy"></span><span class="sga-rel-meta">August 21, 2026</span><span class="sga-rel-title">Why legal cannabis packaging looks the way it does</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>Is delta-8 THC legal in Canada?</summary>
+ <div class="sga-faq-a"><p>Delta-8-THC is cannabis under the Cannabis Act, so it is legal only within the licensed system that governs all cannabis. Sold by a person who is not authorized to sell cannabis, it meets the Act's definition of illicit cannabis.</p></div>
+ </details>
+ <details>
+ <summary>Is hemp-derived delta-8 regulated differently from synthesized delta-8?</summary>
+ <div class="sga-faq-a"><p>No. The Industrial Hemp Regulations define hemp as a cannabis plant with 0.3% w/w THC or less in its flowering heads and leaves, and Schedule 1 to the Act covers any substance identical to a phytocannabinoid found in the plant, regardless of how it was obtained.</p></div>
+ </details>
+ <details>
+ <summary>Does the 10 mg limit for edibles apply to delta-8?</summary>
+ <div class="sga-faq-a"><p>The Regulations define THC as delta-9-THC, so the 10 mg per container limit in section 102.7 is written for delta-9. Health Canada recommends that the total of all such cannabinoids, delta-8 included, stay within that same limit.</p></div>
+ </details>
+ <details>
+ <summary>How should delta-8 appear on a legal label?</summary>
+ <div class="sga-faq-a"><p>Health Canada's guidance recommends that the label give the name and the quantity or concentration of every such cannabinoid in the product, and carry the standardized cannabis symbol.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is delta-8 THC legal in Canada?","acceptedAnswer":{"@type":"Answer","text":"Delta-8-THC is cannabis under the Cannabis Act, so it is legal only within the licensed system that governs all cannabis. Sold by a person who is not authorized to sell cannabis, it meets the Act's definition of illicit cannabis."}},{"@type":"Question","name":"Is hemp-derived delta-8 regulated differently from synthesized delta-8?","acceptedAnswer":{"@type":"Answer","text":"No. The Industrial Hemp Regulations define hemp as a cannabis plant with 0.3% w/w THC or less in its flowering heads and leaves, and Schedule 1 to the Act covers any substance identical to a phytocannabinoid found in the plant, regardless of how it was obtained."}},{"@type":"Question","name":"Does the 10 mg limit for edibles apply to delta-8?","acceptedAnswer":{"@type":"Answer","text":"The Regulations define THC as delta-9-THC, so the 10 mg per container limit in section 102.7 is written for delta-9. Health Canada recommends that the total of all such cannabinoids, delta-8 included, stay within that same limit."}},{"@type":"Question","name":"How should delta-8 appear on a legal label?","acceptedAnswer":{"@type":"Answer","text":"Health Canada's guidance recommends that the label give the name and the quantity or concentration of every such cannabinoid in the product, and carry the standardized cannabis symbol."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
