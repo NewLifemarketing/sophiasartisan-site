@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allergen cross contact: how a shared facility controls it — Sophia’s Garden Artisan</title>
+<meta name="description" content="How allergen cross contact is prevented in a facility that makes several products: what the Cannabis Regulations require, the controls used, and how it is declared.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/allergen-cross-contact/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Allergen cross contact: how a shared facility controls it — Sophia’s Garden Artisan">
+<meta property="og:description" content="How allergen cross contact is prevented in a facility that makes several products: what the Cannabis Regulations require, the controls used, and how it is declared.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/allergen-cross-contact/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Allergen cross contact</h1>
+ <p class="sga-title">Allergen cross contact: how it is controlled and declared in a shared facility</p>
+ <p class="sga-standfirst">An allergen can reach a product that was never meant to contain it through a shared surface, a shared room or a shared schedule. This is what the Cannabis Regulations require of a processor, and how the controls are built.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/allergen-cross-contact.jpg" alt="Flow diagram of allergen cross contact controls, from receiving and storage through scheduling, cleaning and checking to records, above three routes by which it enters" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Allergen cross contact is the unintentional incorporation of a food allergen into a food, in the words of the US food regulation that <a href="https://www.law.cornell.edu/cfr/text/21/117.3">defines it</a>. Nothing about it is deliberate. A product picks up an allergen it was never formulated to contain, from a surface, a room or a schedule it shared with something that did.</p>
+ <p>The question gets harder the more products share a building. Our own facility is a working example: we make our own brands in the same building where we manufacture for other licence holders, as our <a href="/canadian-craft-manufacturing/">craft manufacturing</a> page explains. Every additional formulation is another set of ingredients that has to be kept where it belongs.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-the-cannabis-regulations-require">What the Cannabis Regulations require</a></li>
+ <li><a href="#where-allergen-cross-contact-comes-from">Where allergen cross contact comes from</a></li>
+ <li><a href="#how-allergen-cross-contact-is-controlled">How allergen cross contact is controlled</a></li>
+ <li><a href="#how-it-is-declared">How it is declared</a></li>
+ <li><a href="#why-the-record-matters">Why the record matters</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-the-cannabis-regulations-require">What the Cannabis Regulations require</h2>
+ <p>The Regulations use the term allergen cross-contamination, and they put it at the foundation of Part 5. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-78.1.html">Section 78.1</a> defines a sanitary condition as one that does not present a risk of contamination, allergen cross-contamination or the introduction of an extraneous substance. Wherever Part 5 requires work to be done under sanitary conditions, freedom from that risk is part of the requirement.</p>
+ <p>The equipment rule names it directly. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-86.html">Section 86(1)(e)</a> requires equipment to be designed, constructed, maintained, operated and arranged so that it protects cannabis and its ingredients against allergen cross-contamination. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-87.html">Section 87</a> then requires a written sanitation program with procedures for effectively cleaning the building, the equipment and the conveyances.</p>
+ <p>For a processor of edibles, allergens are also a hazard to be analysed. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-88.93.html">Section 88.93</a> requires the processor to identify the biological, chemical and physical hazards to its cannabis and ingredients, and to control them with measures shown by evidence to be effective. Health Canada's <a href="https://www.canada.ca/en/health-canada/services/cannabis-regulations-licensed-producers/good-production-practices-guide/guidance-document.html">good production practices guide</a> lists food allergens such as peanuts, tree nuts, sesame seeds, milk, eggs, fish, crustaceans and shellfish among those hazards. Its example of how they arrive is plain: allergen-free ingredients contaminated with allergens because of inadequate separation. The controls go into the written preventive control plan required by <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-88.94.html">section 88.94</a>.</p>
+ <h3>What a shared facility can and cannot share</h3>
+ <p><a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-88.3.html">Section 88.3</a> draws one hard line. A processor must not produce, package, label or store cannabis at a site where food that is to be sold is also produced, packaged or labelled, unless that food work happens in a different building on the site. A shared cannabis facility shares its building with other cannabis products, not with a line making food for sale.</p>
+ <p>Inside the building, the same section requires physical or other effective means to separate incompatible activities. The GPP guide explains that those means can be separation by time, space or preparation practices, and lists cleaning between the production of different lots or batches as one way to demonstrate compliance. It also expects procedures for handling cannabis and ingredients with allergens to be in place, specifically to protect cannabis and ingredients without them.</p>
+ <h2 id="where-allergen-cross-contact-comes-from">Where allergen cross contact comes from</h2>
+ <p>Manitoba Agriculture's guide to <a href="https://www.gov.mb.ca/agriculture/food-safety/education-resources/food-allergens-as-chemical-hazards.html">food allergens as chemical hazards</a> is written for food processors, but the routes it describes are physical and apply to any line. It names two broad sources of unintended allergens. The first is common equipment used without appropriate controls. The second is an input that carries an allergen nobody declared, such as an additive, a flavour or a spice.</p>
+ <p>The guide singles out conveyor belts as difficult to clean and sanitize, and warns against layouts where an allergen-containing product passes over an allergen-free one. In both cases the allergen does not need to be an ingredient of the product it ends up in. Allergen cross contact only needs a path.</p>
+ <h2 id="how-allergen-cross-contact-is-controlled">How allergen cross contact is controlled</h2>
+ <p>The controls follow the material through the building. The Manitoba guide sets them out in roughly this order.</p>
+ <h3>Receiving and storage</h3>
+ <p>Shipments are inspected on arrival for spills and damaged containers, and the guide recommends a letter from each supplier guaranteeing that its ingredients are free of undeclared allergens. Allergenic ingredients are stored separately from everything else. Where that is not possible, the guide suggests keeping them about 1.5 metres apart, on the bottom rack, and labelling or colour coding them so they are recognised at a glance. Packaging materials are kept in designated areas for the same reason.</p>
+ <h3>Scheduling</h3>
+ <p>Time is a separation method in its own right. The guide recommends running allergen-containing products last on a line and keeping allergen-free runs together. Where it is feasible, equipment and lines can be dedicated to allergenic products altogether.</p>
+ <h3>Checking for allergen cross contact after cleaning</h3>
+ <p>Shared equipment needs a written procedure that describes the cleaning in detail, and the equipment is inspected for allergens before the next product begins. To confirm the result, the guide recommends allergen test kits to assess how effective the cleaning was. Health Canada's GPP guide makes the same demand of the sanitation program as a whole: its effectiveness is monitored and verified. A clean line is something that is shown, with a result on file, not something assumed because the procedure was followed.</p>
+ <h2 id="how-it-is-declared">How it is declared</h2>
+ <p>A label is the last control, not the first. For edible cannabis in discrete units, <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-132.18.html">section 132.18(1)(l)</a> requires the source of any food allergen or gluten present to be shown, except where it is present as a result of cross-contamination. The mandatory declaration covers what was formulated in.</p>
+ <p>A precautionary line is permitted. If a label carries one, <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-132.24.html">section 132.24</a> fixes where it sits and section 132.18(4) requires it to name the source. For food, the Canadian Food Inspection Agency's <a href="https://inspection.canada.ca/en/food-labels/labelling/industry/how-label-allergens">allergen labelling guidance</a> describes the statement as covering an allergen that may be present unintentionally despite good manufacturing practices, and recommends the wording "May contain" followed by the allergen. The Manitoba guide is blunter: a blanket statement should not be a substitute for good manufacturing practices.</p>
+ <h2 id="why-the-record-matters">Why the record matters</h2>
+ <p>Each of these controls produces paper: receiving checks, storage logs, the production sequence, cleaning sign-offs and test results. The Manitoba guide notes that those records matter most in a recall or an audit, which is exactly when a processor has to show what happened on a given day. Under section 88.94(3), the documents showing the preventive control plan was implemented are kept for at least two years after they are prepared.</p>
+ <p>That is the practical meaning of allergen cross contact control in a shared facility. As our craft manufacturing page puts it, chocolate manufacturing already carries the sanitation and handling practices any food producer is held to, and cannabis regulation is layered on top of them. The controls keep an allergen on the path it was meant to take, and the records prove it stayed there.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/good-production-practices-cannabis/"><span class="sga-rel-thumb"><img src="/static/img/blog/good-production-practices-cannabis.jpg" alt="Diagram of Part 5 of the Cannabis Regulations: sections 80 to 88.94 feeding into section 79, sale only when all are met" loading="lazy"></span><span class="sga-rel-meta">December 1, 2026</span><span class="sga-rel-title">Good production practices cannabis processors work under</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What is allergen cross contact?</summary>
+ <div class="sga-faq-a"><p>It is the unintentional incorporation of a food allergen into a food that is not meant to contain it, the definition used in US food regulation. The Cannabis Regulations use the term allergen cross-contamination for the same thing.</p></div>
+ </details>
+ <details>
+ <summary>Do the Cannabis Regulations require a processor to control it?</summary>
+ <div class="sga-faq-a"><p>Yes. A sanitary condition is defined as one without a risk of allergen cross-contamination, and section 86 requires equipment to protect cannabis and its ingredients against it. Allergens are also among the hazards a processor of edibles must identify and control under section 88.93.</p></div>
+ </details>
+ <details>
+ <summary>Can edible cannabis be made in a facility that also makes food?</summary>
+ <div class="sga-faq-a"><p>Not in the same building. Section 88.3 prohibits producing, packaging, labelling or storing cannabis at a site where food for sale is also produced, packaged or labelled, unless the food work happens in a different building on that site.</p></div>
+ </details>
+ <details>
+ <summary>Does a may contain statement replace the controls?</summary>
+ <div class="sga-faq-a"><p>No. The Regulations permit a precautionary declaration and set where it goes on the label, but provincial food-safety guidance is explicit that such a statement should not be a substitute for good manufacturing practices.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is allergen cross contact?","acceptedAnswer":{"@type":"Answer","text":"It is the unintentional incorporation of a food allergen into a food that is not meant to contain it, the definition used in US food regulation. The Cannabis Regulations use the term allergen cross-contamination for the same thing."}},{"@type":"Question","name":"Do the Cannabis Regulations require a processor to control it?","acceptedAnswer":{"@type":"Answer","text":"Yes. A sanitary condition is defined as one without a risk of allergen cross-contamination, and section 86 requires equipment to protect cannabis and its ingredients against it. Allergens are also among the hazards a processor of edibles must identify and control under section 88.93."}},{"@type":"Question","name":"Can edible cannabis be made in a facility that also makes food?","acceptedAnswer":{"@type":"Answer","text":"Not in the same building. Section 88.3 prohibits producing, packaging, labelling or storing cannabis at a site where food for sale is also produced, packaged or labelled, unless the food work happens in a different building on that site."}},{"@type":"Question","name":"Does a may contain statement replace the controls?","acceptedAnswer":{"@type":"Answer","text":"No. The Regulations permit a precautionary declaration and set where it goes on the label, but provincial food-safety guidance is explicit that such a statement should not be a substitute for good manufacturing practices."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
