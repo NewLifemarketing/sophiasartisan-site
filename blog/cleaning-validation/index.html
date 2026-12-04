@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning validation: proving a line is clean between products — Sophia’s Garden Artisan</title>
+<meta name="description" content="What cleaning validation is, what the Cannabis Regulations require of cleaning, and how a cleaning procedure is shown to work rather than assumed to.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/cleaning-validation/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Cleaning validation: proving a line is clean between products — Sophia’s Garden Artisan">
+<meta property="og:description" content="What cleaning validation is, what the Cannabis Regulations require of cleaning, and how a cleaning procedure is shown to work rather than assumed to.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/cleaning-validation/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Cleaning validation</h1>
+ <p class="sga-title">Cleaning validation: proving a line is clean between products, not assuming it</p>
+ <p class="sga-standfirst">A line that looks clean has been inspected. A line that has been shown to be clean has been sampled against a limit set in advance. This is the difference, and how the second is done.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/cleaning-validation.jpg" alt="Process diagram of cleaning validation from worst case selection and a limit set in advance through cleaning, swab and rinse sampling and comparison with the limit, to repeated cleans and ongoing monitoring" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Cleaning validation is the evidence that a cleaning procedure works, gathered before anyone relies on it. Without it, a clean line is an assumption: the procedure was followed, the surfaces look right, and the next product goes on. With it, a clean line is a result that was measured against a limit decided in advance.</p>
+ <p>The difference matters most where one line makes many products. We make our own brands in the same facility where we manufacture for other licence holders, as our <a href="/canadian-craft-manufacturing/">craft manufacturing</a> page explains, and our <a href="/co-manufacturing/">co-manufacturing</a> page describes chocolate made at doses from zero THC up to the regulated package cap. When those share equipment, what is left behind after cleaning includes the previous product's ingredients and the cannabinoid itself.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-the-cannabis-regulations-ask-of-cleaning">What the Cannabis Regulations ask of cleaning</a></li>
+ <li><a href="#how-cleaning-validation-is-done">How cleaning validation is done</a></li>
+ <li><a href="#why-testing-until-clean-does-not-count">Why testing until clean does not count</a></li>
+ <li><a href="#a-validated-procedure-stays-validated-only-if-nothing-change">A validated procedure stays validated only if nothing changes</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-the-cannabis-regulations-ask-of-cleaning">What the Cannabis Regulations ask of cleaning</h2>
+ <p>The word the Regulations keep using is effective. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-84.html">Section 84</a> requires buildings to permit the effective cleaning of all surfaces. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-86.html">Section 86</a> requires equipment to permit the effective cleaning of its surfaces and, where cleaning needs it, to be easily disassembled. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-87.html">Section 87</a> requires a sanitation program setting out procedures for effectively cleaning the building, the equipment and the conveyances. Under <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-81.1.html">section 81.1</a>, every sanitizer on site must be clearly identified, suitable for its use, and used according to its manufacturer's instructions.</p>
+ <p>Health Canada's <a href="https://www.canada.ca/en/health-canada/services/cannabis-regulations-licensed-producers/good-production-practices-guide/guidance-document.html">good production practices guide</a> adds what it expects to see. Cleaning is done between the production of different lots or batches. The effectiveness of the sanitation program is monitored and verified. And any change that may affect the cleaning process is assessed and documented.</p>
+ <h3>Effective is a claim, and cleaning validation is its evidence</h3>
+ <p>For a processor of edibles, <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-88.93.html">section 88.93</a> goes further. Hazards must be prevented, eliminated or reduced to an acceptable level using control measures that are shown by evidence to be effective. The GPP guide lists what that evidence may include: scientific literature, validation studies, and scientifically valid sampling and testing. It also says evidence of effectiveness should be kept up to date. Where cleaning between products is the control measure for a hazard, such as an allergen carried from one product to the next, the same standard applies to the cleaning.</p>
+ <h2 id="how-cleaning-validation-is-done">How cleaning validation is done</h2>
+ <p>The most detailed description Health Canada publishes is its <a href="https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/good-manufacturing-practices/validation/cleaning-validation-guidelines-guide-0028/document.html">cleaning validation guide, GUI-0028</a>. It is written for drug manufacturers, not cannabis processors, and its limits are set for that sector. The method it sets out is general, and it describes cleaning validation as an overall program: appropriately controlled cleaning procedures, plus enough data to show they are effective. The work is planned in a written protocol that states the objectives, the sampling procedures and locations, and the acceptance criteria before any sample is taken.</p>
+ <h3>Choosing the worst case</h3>
+ <p>Not every product has to be studied. The guide allows validation on worst case products only, chosen on factors such as how difficult the product is to clean and how soluble its residues are in the cleaning agents used. Similar equipment can be grouped, like for like, and products or equipment can be bracketed where there is a justification. A procedure proven against the hardest case is taken to cover the easier ones.</p>
+ <h3>Setting the limit first</h3>
+ <p>The acceptance limit is fixed before sampling, from what a residue would mean in the next product made on the line. Whatever figure is chosen, the guide adds that the equipment must also meet a visually clean standard. A surface can pass a numerical limit and still fail because residue can be seen.</p>
+ <h3>Sampling the surface</h3>
+ <p>The guide describes two methods. Swab sampling wipes an equipment surface with a specified material wetted with a solvent. Rinse sampling washes the relevant surfaces with a defined quantity of a specified solvent and tests what comes off. Neither result is trusted at face value. The guide requires studies showing that the sampling and analytical methods can adequately measure the residue, with a percentage established for each surface material, and that percentage is used when the residue left on the equipment is calculated.</p>
+ <h3>Repeating it</h3>
+ <p>One good clean proves little. The guide notes that a three-clean assessment has long been the industry norm, and that a risk assessment may justify a different number. It also asks a processor to establish how long equipment can sit dirty before cleaning starts, and how long it can be held clean before use, and to show that neither interval undermines the result.</p>
+ <h2 id="why-testing-until-clean-does-not-count">Why testing until clean does not count</h2>
+ <p>The guide is direct on one point: continued cleaning failures, or testing until clean, are not acceptable. A line that passes on the third swab after two extra washes has not shown that the procedure works. It has shown that the procedure, as written, did not work.</p>
+ <p>Visual inspection has the same limit in a different form. The guide calls it a qualitative method of evaluating cleanliness, and says that relying on it as the only routine check should be justified by a risk assessment. Looking clean is necessary, but it is not proof.</p>
+ <p>That is the line between cleaning validation and routine verification. The Canadian Food Inspection Agency's guidance on <a href="https://inspection.canada.ca/en/food-safety-industry/preventive-control-plans/control-measure-effective">evidence that a control measure is effective</a> puts it in food terms: once that evidence exists, a business only needs monitoring and verification data to confirm the measure is implemented as intended. Validation establishes that the procedure reaches the limit. Verification after each clean confirms an expected result, rather than searching for one.</p>
+ <h2 id="a-validated-procedure-stays-validated-only-if-nothing-change">A validated procedure stays validated only if nothing changes</h2>
+ <p>The guide expects ongoing monitoring after the initial study, and a change control system that assesses every change for whether the cleaning procedure should be redeveloped or requalified. A new product, a new cleaning agent or a new piece of equipment each raises that question. The GPP guide's requirement that changes affecting the cleaning process be assessed and documented is the same idea in cannabis terms.</p>
+ <p>The paper trail follows the procedure. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-232.html">Section 232</a> requires documentation of the sanitation program in use, and each version is kept for at least two years after it is replaced, so a clean done on a given day can be judged against the procedure that applied to it. How the rest of Part 5 fits around this is set out in <a href="/blog/good-production-practices-cannabis/">good production practices cannabis processors work under</a>.</p>
+ <p>Making a product the same way on the twentieth run as on the first, and showing the records that say so, is the standard our co-manufacturing page sets. Cleaning validation is the part of that standard that happens between runs.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/good-production-practices-cannabis/"><span class="sga-rel-thumb"><img src="/static/img/blog/good-production-practices-cannabis.jpg" alt="Diagram of Part 5 of the Cannabis Regulations: sections 80 to 88.94 feeding into section 79, sale only when all are met" loading="lazy"></span><span class="sga-rel-meta">December 1, 2026</span><span class="sga-rel-title">Good production practices cannabis processors work under</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What is cleaning validation?</summary>
+ <div class="sga-faq-a"><p>It is the program that shows, with data, that a cleaning procedure reliably removes residue to a limit set in advance. Health Canada's cleaning validation guide describes it as controlled cleaning procedures together with enough data to show they are effective.</p></div>
+ </details>
+ <details>
+ <summary>Is cleaning validation the same as checking that a line is clean?</summary>
+ <div class="sga-faq-a"><p>No. A check after cleaning verifies one clean. Validation is the evidence, gathered beforehand, that the procedure works when it is followed, so that routine monitoring and verification confirm it is being carried out as intended.</p></div>
+ </details>
+ <details>
+ <summary>Do the Cannabis Regulations require cleaning to be effective?</summary>
+ <div class="sga-faq-a"><p>Yes. Sections 84, 86 and 87 all require effective cleaning, and section 88.93 requires a processor of edibles to use control measures shown by evidence to be effective. Health Canada's guide expects the sanitation program's effectiveness to be monitored and verified.</p></div>
+ </details>
+ <details>
+ <summary>Why is testing until clean not acceptable?</summary>
+ <div class="sga-faq-a"><p>Because it proves nothing about the procedure. If a line passes only after repeated cleaning and retesting, the written procedure did not work. Health Canada's cleaning validation guide names continued cleaning failures and testing until clean as unacceptable.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is cleaning validation?","acceptedAnswer":{"@type":"Answer","text":"It is the program that shows, with data, that a cleaning procedure reliably removes residue to a limit set in advance. Health Canada's cleaning validation guide describes it as controlled cleaning procedures together with enough data to show they are effective."}},{"@type":"Question","name":"Is cleaning validation the same as checking that a line is clean?","acceptedAnswer":{"@type":"Answer","text":"No. A check after cleaning verifies one clean. Validation is the evidence, gathered beforehand, that the procedure works when it is followed, so that routine monitoring and verification confirm it is being carried out as intended."}},{"@type":"Question","name":"Do the Cannabis Regulations require cleaning to be effective?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sections 84, 86 and 87 all require effective cleaning, and section 88.93 requires a processor of edibles to use control measures shown by evidence to be effective. Health Canada's guide expects the sanitation program's effectiveness to be monitored and verified."}},{"@type":"Question","name":"Why is testing until clean not acceptable?","acceptedAnswer":{"@type":"Answer","text":"Because it proves nothing about the procedure. If a line passes only after repeated cleaning and retesting, the written procedure did not work. Health Canada's cleaning validation guide names continued cleaning failures and testing until clean as unacceptable."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
