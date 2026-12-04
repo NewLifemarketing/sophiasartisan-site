@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocoa nibs: the kernel of the bean in chocolate processing — Sophia’s Garden Artisan</title>
+<meta name="description" content="What cocoa nibs are, how breaking and winnowing separate them from the shell, the 1.75% shell limit in the Canadian standard, and where the nib goes next in chocolate processing.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/cocoa-nibs/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Cocoa nibs: the kernel of the bean in chocolate processing — Sophia’s Garden Artisan">
+<meta property="og:description" content="What cocoa nibs are, how breaking and winnowing separate them from the shell, the 1.75% shell limit in the Canadian standard, and where the nib goes next in chocolate processing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/cocoa-nibs/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Cocoa nibs</h1>
+ <p class="sga-title">Cocoa nibs: the kernel of the bean and where it sits in the process</p>
+ <p class="sga-standfirst">Every cocoa product made in a factory starts as nib, the bean with its shell taken off. This is how that separation is done, what the Canadian standard allows to remain, and what the nib carries into everything made after it.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/cocoa-nibs.jpg" alt="Flow diagram of cocoa beans cleaned, roasted, broken and winnowed into cocoa nibs and shell, with the nibs ground into cocoa liquor" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Cocoa nibs are the bean without its shell: the kernel that every factory cocoa product is made from. Liquor, butter, powder and chocolate all start here, and the shell that surrounded the nib is treated as something to be removed as completely as practical. In the Canadian standard, the line between the two is a number.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-a-cocoa-nib-is">What a cocoa nib is</a></li>
+ <li><a href="#how-cocoa-nibs-are-separated-from-the-shell">How cocoa nibs are separated from the shell</a></li>
+ <li><a href="#the-1-75-shell-limit">The 1.75% shell limit</a></li>
+ <li><a href="#what-is-inside-cocoa-nibs">What is inside cocoa nibs</a></li>
+ <li><a href="#where-cocoa-nibs-go-next">Where cocoa nibs go next</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-a-cocoa-nib-is">What a cocoa nib is</h2>
+ <p>Volume 4 of the <a href="https://inspection.canada.ca/en/about-cfia/acts-and-regulations/list-acts-and-regulations/documents-incorporated-reference/canadian-food-compositional-standards-0">Canadian Food Compositional Standards</a>, the CFIA document that now holds the cocoa standards formerly in the Food and Drug Regulations, starts with the bean. Under section 4.1.1, cocoa beans are the seeds of Theobroma cacao L. or a closely related species. Section 4.1.2 then defines the next product in the chain: cocoa nibs are the product prepared by removing the shell from cleaned cocoa beans.</p>
+ <p>Botanically, the nib is the cotyledon, the seed's storage tissue. A 2022 review in the <a href="https://doi.org/10.3390/ijms232214365">International Journal of Molecular Sciences</a> calls it the essential part of the bean: processing into liquor, powder and butter requires the nibs, so they have to be separated from the shells first.</p>
+ <p>The Foods review cited below divides industrial chocolate production into two parts, which may run in one facility or in separate ones: processing beans into cocoa liquor, cocoa butter and cocoa powder, and then making chocolate from those materials. The nib belongs entirely to the first part. It is made, and used up, before chocolate making begins.</p>
+ <h2 id="how-cocoa-nibs-are-separated-from-the-shell">How cocoa nibs are separated from the shell</h2>
+ <p>By the time beans reach a factory, they have already been fermented at origin. A 2023 review in <a href="https://doi.org/10.3390/foods12163070">Foods</a> describes incoming beans being checked for moisture below 8% and by a cut test for fermentation and defects. The beans are then cleaned to remove sand, stones, twigs and other impurities, which is why the standard specifies nibs from cleaned beans.</p>
+ <p>Two operations then free the kernel. Breaking applies pressure to the beans to loosen the shells. Winnowing separates the shell fragments from the nibs so that only the nibs remain. The Foods review describes the result as nibs of relatively uniform size, and the IJMS review describes thorough separation as necessary for the quality of everything made afterwards.</p>
+ <h3>Roasting whole beans, or roasting cocoa nibs</h3>
+ <p>The order is a choice. Roasting, at 110 to 160 °C depending on the bean according to the Foods review, develops the flavour chemistry and takes moisture below 2%. The IJMS review describes whole-bean roasting as the usual route, partly because roasting the bean whole makes the shell easier to remove at breaking and winnowing.</p>
+ <p>The alternative is to break and winnow first and roast cocoa nibs on their own. That order has one specific use: with the shell already gone, the nibs can be treated with an alkali solution before roasting, the most common way of making alkalized, or Dutched, cocoa.</p>
+ <h2 id="the-1-75-shell-limit">The 1.75% shell limit</h2>
+ <p>The Canadian definition of cocoa nibs carries a ceiling: residual shell content may not exceed 1.75%. The standard also fixes how that is measured, by the method in the Official Methods of Analysis of the Association of Official Analytical Chemists, 12th edition (1975), sections 13.010 to 13.014, under the heading Shell in Cacao Nibs.</p>
+ <p>One further detail: if the nibs, or the beans they came from, have been processed with alkali, the shell content is calculated to an alkali free basis, so the figure is expressed without the alkali added in processing.</p>
+ <p>The limit sits at this stage because the next one is grinding, and grinding works on whatever came through the winnower. Shell that was not removed there is ground into the cocoa liquor along with the nib.</p>
+ <h2 id="what-is-inside-cocoa-nibs">What is inside cocoa nibs</h2>
+ <p>Most of the nib is fat. A 2019 review in <a href="https://doi.org/10.3390/molecules24173163">Molecules</a> puts the fat content of cocoa beans at 50 to 58%, and 97 to 98% of that fat is triglyceride. The same review gives proteins at 10 to 15% and polyphenols at 12 to 18% of the dry weight of unfermented beans.</p>
+ <p>The fat is built mostly from three fatty acids. The review gives 24.1 to 27.1% palmitic acid, 32.9 to 37.6% stearic acid and 32.7 to 37.6% oleic acid, with 2.3 to 3.7% linoleic acid, and notes that the proportions vary with the origin and variety of the beans. Fats rich in symmetrical triglycerides of this kind, the review notes, show a high degree of polymorphism: cocoa butter can set in six different crystal forms, and choosing among them is what tempering is for.</p>
+ <p>Those components are held in two kinds of storage cell. Polyphenolic cells each hold a large vacuole filled with polyphenols and alkaloids. Lipid-protein cells hold small vacuoles of fat and protein packed tightly in the cytoplasm. The review describes fermentation acids as starting the breakdown of those cells. Once they are broken open in grinding, the fat is free to become the continuous phase of the ground material.</p>
+ <p>The nib and shell also exchange material before the factory. During fermentation, the Molecules review reports, acetic acid frees theobromine from its bonds with tannins and part of it diffuses out of the kernel into the shell. Theobromine makes up about 4% of the non-fat solids of the bean, on the review's figures. So the nib that reaches the winnower has already been changed by the steps at origin, chemically as well as physically.</p>
+ <h2 id="where-cocoa-nibs-go-next">Where cocoa nibs go next</h2>
+ <p>The next step is grinding. The Foods review describes it as multistage, taking nib pieces of roughly 0.5 cm down to particles below 40 µm. Under section 4.1.3 of the Canadian standard, the result of the mechanical disintegration of the cocoa nib is cocoa liquor, which must contain not less than 50% cocoa butter. Pressing the liquor then separates cocoa butter from the solids that become cocoa powder.</p>
+ <p>That makes the nib the source of the cocoa butter in every chocolate, whether it arrives inside the liquor or as pressed butter added on its own. For a cannabinoid chocolate, that fat is where the extract goes: our <a href="/cannabinoid-formulation-science/">formulation science</a> page describes the extract being worked into the cocoa butter itself rather than added to finished chocolate. How that fat later crystallises is covered in our post on <a href="/blog/tempering-milk-chocolate/">tempering milk chocolate</a>. The phase the extract is distributed in started as the storage fat of cocoa nibs, released by a grinder after the shell had been taken away.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/tempering-milk-chocolate/"><span class="sga-rel-thumb"><img src="/static/img/products/micro-zen-milk-a.jpg" alt="MICRO ZEN MILK — milk chocolate pieces" loading="lazy"></span><span class="sga-rel-meta">October 22, 2026</span><span class="sga-rel-title">Tempering milk chocolate: milk fat and cocoa butter crystals</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What are cocoa nibs?</summary>
+ <div class="sga-faq-a"><p>They are cocoa beans with the shell removed. The Canadian Food Compositional Standards define cocoa nibs as the product prepared by removing the shell from cleaned cocoa beans, with residual shell content not exceeding 1.75%.</p></div>
+ </details>
+ <details>
+ <summary>How are cocoa nibs separated from the shell?</summary>
+ <div class="sga-faq-a"><p>By breaking and winnowing. Breaking applies pressure to crack the beans and loosen the shell; winnowing then separates the light shell fragments from the heavier nib pieces. It can be done before or after roasting.</p></div>
+ </details>
+ <details>
+ <summary>Why is the shell removed before grinding?</summary>
+ <div class="sga-faq-a"><p>The semi-finished cocoa products are made from the kernel, not the shell, and a 2022 review describes thorough separation as necessary for quality. The Canadian standard caps residual shell in nibs at 1.75%, measured by a set AOAC method.</p></div>
+ </details>
+ <details>
+ <summary>What do cocoa nibs become?</summary>
+ <div class="sga-faq-a"><p>Ground cocoa nibs become cocoa liquor, which must contain at least 50% cocoa butter. Pressing the liquor then separates cocoa butter from the solids that become cocoa powder.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are cocoa nibs?","acceptedAnswer":{"@type":"Answer","text":"They are cocoa beans with the shell removed. The Canadian Food Compositional Standards define cocoa nibs as the product prepared by removing the shell from cleaned cocoa beans, with residual shell content not exceeding 1.75%."}},{"@type":"Question","name":"How are cocoa nibs separated from the shell?","acceptedAnswer":{"@type":"Answer","text":"By breaking and winnowing. Breaking applies pressure to crack the beans and loosen the shell; winnowing then separates the light shell fragments from the heavier nib pieces. It can be done before or after roasting."}},{"@type":"Question","name":"Why is the shell removed before grinding?","acceptedAnswer":{"@type":"Answer","text":"The semi-finished cocoa products are made from the kernel, not the shell, and a 2022 review describes thorough separation as necessary for quality. The Canadian standard caps residual shell in nibs at 1.75%, measured by a set AOAC method."}},{"@type":"Question","name":"What do cocoa nibs become?","acceptedAnswer":{"@type":"Answer","text":"Ground cocoa nibs become cocoa liquor, which must contain at least 50% cocoa butter. Pressing the liquor then separates cocoa butter from the solids that become cocoa powder."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
