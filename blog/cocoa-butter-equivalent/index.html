@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocoa butter equivalent: what it is and what it does to the name — Sophia’s Garden Artisan</title>
+<meta name="description" content="What a cocoa butter equivalent is, which fats qualify and why their triglycerides matter, and what Canadian food standards then allow a product containing one to be called.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/cocoa-butter-equivalent/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Cocoa butter equivalent: what it is and what it does to the name — Sophia’s Garden Artisan">
+<meta property="og:description" content="What a cocoa butter equivalent is, which fats qualify and why their triglycerides matter, and what Canadian food standards then allow a product containing one to be called.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/cocoa-butter-equivalent/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Cocoa butter equivalent</h1>
+ <p class="sga-title">Cocoa butter equivalent: the fats that can stand in, and the name that follows</p>
+ <p class="sga-standfirst">A handful of vegetable fats are close enough to cocoa butter in molecular make-up to crystallise with it. This is what qualifies them, and why in Canada adding one changes what the product may be called.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/cocoa-butter-equivalent.jpg" alt="Decision diagram for a cocoa butter equivalent, showing that chocolate made with only cocoa and milk fats keeps its standardized name, while added vegetable fat needs a different common name" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>A cocoa butter equivalent is a vegetable fat chosen and processed so that its molecules look, to a crystallising chocolate, almost like cocoa butter's own. It has to melt, set and temper with cocoa butter as if it were part of it. Whether a product containing one may still be called chocolate is a separate question, and in Canada the answer turns on the wording of a food standard rather than on the chemistry.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-cocoa-butter-is-molecule-by-molecule">What cocoa butter is, molecule by molecule</a></li>
+ <li><a href="#what-makes-a-fat-a-cocoa-butter-equivalent">What makes a fat a cocoa butter equivalent</a></li>
+ <li><a href="#how-much-the-eu-allows-and-what-the-label-says">How much the EU allows, and what the label says</a></li>
+ <li><a href="#what-a-cocoa-butter-equivalent-does-to-the-name-in-canada">What a cocoa butter equivalent does to the name in Canada</a></li>
+ <li><a href="#why-the-name-follows-the-fat-into-edible-cannabis">Why the name follows the fat into edible cannabis</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-cocoa-butter-is-molecule-by-molecule">What cocoa butter is, molecule by molecule</h2>
+ <p>Cocoa butter is unusual among natural fats because it is built from very few kinds of molecule. A 2021 study in <a href="https://doi.org/10.1038/s41467-021-25206-1">Nature Communications</a> measured its fatty acids at 37.3% stearic, 25.4% palmitic and 33.5% oleic acid. Work at the <a href="https://www.esrf.fr/UsersAndScience/Publications/Highlights/2004/SCM/SCM8">European Synchrotron Radiation Facility</a> names the three triglycerides those acids mostly form: POP, POS and SOS, where P is palmitic, S is stearic and O is oleic, with the oleic chain in the middle position each time.</p>
+ <p>That symmetry is what lets cocoa butter pack into regular crystals, and the same study describes the stable Form V of chocolate as a triple-chain-length stacking of those molecules. The Nature Communications paper links Form V to the texture, gloss, snap and melting profile of chocolate.</p>
+ <h2 id="what-makes-a-fat-a-cocoa-butter-equivalent">What makes a fat a cocoa butter equivalent</h2>
+ <p>The clearest legal definition is European. Annex II of <a href="https://www.legislation.gov.uk/eudr/2000/36/annex/II">Directive 2000/36/EC</a>, the EU directive on cocoa and chocolate products, sets three criteria for the vegetable fats it calls cocoa butter equivalents:</p>
+ <ul>
+ <li>they are non-lauric vegetable fats, rich in symmetrical monounsaturated triglycerides of the type POP, POSt and StOSt (St is the directive's abbreviation for stearic acid)</li>
+ <li>they are miscible in any proportion with cocoa butter, and compatible with its physical properties: melting point and crystallisation temperature, melting rate, and the need for a tempering phase</li>
+ <li>they are obtained only by refining and/or fractionation, which excludes enzymatic modification of the triglyceride structure</li>
+ </ul>
+ <p>The first criterion is the chemistry described above: the same three symmetrical triglycerides cocoa butter is made of. The second is the practical test, and it explicitly includes tempering. Such a fat has to be tempered with the chocolate, not around it. The third limits how the fat may be made: refining and fractionation are allowed, and enzymatic modification of the triglyceride structure is excluded by name.</p>
+ <h3>Which fats qualify as a cocoa butter equivalent</h3>
+ <p>The directive lists the permitted fats by plant source, singly or in blends:</p>
+ <ul>
+ <li>illipe, Borneo tallow or tengkawang (Shorea spp.)</li>
+ <li>palm oil (Elaeis guineensis, Elaeis olifera)</li>
+ <li>sal (Shorea robusta)</li>
+ <li>shea (Butyrospermum parkii)</li>
+ <li>kokum gurgi (Garcinia indica)</li>
+ <li>mango kernel (Mangifera indica)</li>
+ </ul>
+ <p>Coconut oil, a lauric fat, sits outside that list. The directive allows member states to permit it only in chocolate used to make ice cream and similar frozen products.</p>
+ <h2 id="how-much-the-eu-allows-and-what-the-label-says">How much the EU allows, and what the label says</h2>
+ <p>Under <a href="https://www.legislation.gov.uk/eudr/2000/36/article/2">Article 2</a> of the directive, these fats may make up no more than 5% of the finished product, after deducting the weight of any other edible matter such as nuts, and without reducing the minimum content of cocoa butter or total dry cocoa solids. A product that uses them must say so: "contains vegetable fats in addition to cocoa butter", in the same field of vision as the ingredient list and in bold.</p>
+ <p>So in the EU, a chocolate with a cocoa butter equivalent remains chocolate, with a disclosure and a ceiling.</p>
+ <h2 id="what-a-cocoa-butter-equivalent-does-to-the-name-in-canada">What a cocoa butter equivalent does to the name in Canada</h2>
+ <p>Canada's chocolate standards used to sit in Division 4 of the Food and Drug Regulations. That division was repealed by SOR/2024-244, and the standards now sit in Volume 4 of the CFIA's <a href="https://inspection.canada.ca/en/about-cfia/acts-and-regulations/list-acts-and-regulations/documents-incorporated-reference/canadian-food-compositional-standards-0">Canadian Food Compositional Standards</a>, incorporated by reference into the Regulations.</p>
+ <p>Section 4.1.6 builds chocolate, bittersweet, semi-sweet or dark chocolate from cocoa liquor, cocoa liquor and cocoa butter, or cocoa butter and cocoa powder, combined with a sweetening ingredient. It requires at least 35% total cocoa solids, of which at least 18% is cocoa butter, and lists what the chocolate may also contain: less than 5% milk solids from milk ingredients, spices, flavouring preparations that do not imitate chocolate or milk, and salt. The milk chocolate and white chocolate standards, sections 4.1.8 and 4.1.9, bring in a second fat, milk fat, through the milk ingredients Volume 4 defines, which include butter and butter oil.</p>
+ <p>The CFIA's <a href="https://inspection.canada.ca/en/food-labels/labelling/industry/confectionery-chocolate-and-snacks">labelling guidance for confectionery and chocolate</a> then states the consequence directly. Products whose composition differs from a standard of identity are unstandardized foods and cannot use a standardized common name, and the example it gives is "added vegetable fats other than fat from cocoa or chocolate products". Such a product must use another common name, or a modified standardized common name that reflects how it differs.</p>
+ <p>That is the Canadian answer. However closely the fat matches cocoa butter in the crystal, a product containing it is not chocolate under the standardized name. The guidance adds that the unqualified word chocolate may be used only for food meeting the chocolate standard, outside its use as a flavour designation where the product is not likely to be mistaken for real chocolate.</p>
+ <h3>Compound coatings</h3>
+ <p>The same guidance covers products that look like chocolate without its composition, which it calls compound coatings. There should be no indication that a compound coating is chocolate, though "chocolate flavoured", "chocolate-like" and "chocolaty" have been accepted as descriptions. Something called a chocolate coating, by contrast, is expected to meet the chocolate standard.</p>
+ <h2 id="why-the-name-follows-the-fat-into-edible-cannabis">Why the name follows the fat into edible cannabis</h2>
+ <p>The Cannabis Regulations borrow the food definition. Under <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-105.html">section 105</a>, common name, in respect of edible cannabis, has the same meaning as in the Food and Drug Regulations, and <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/section-132.21.html">section 132.21</a> requires each ingredient in the list to be named by the CFIA's common names document or by its common name. The question of whether something is chocolate is answered by the same food standard inside and outside a cannabis label.</p>
+ <p>For a cannabinoid chocolate, the fat phase also matters for a second reason. Our <a href="/cannabinoid-formulation-science/">formulation science</a> page explains that the extract is worked into the cocoa butter itself, and how cocoa butter crystallises during tempering is covered in our post on <a href="/blog/tempering-milk-chocolate/">tempering milk chocolate</a>. The fat that carries the cannabinoid is the same fat that decides the crystal form and, under Canadian standards, the name.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/tempering-milk-chocolate/"><span class="sga-rel-thumb"><img src="/static/img/products/micro-zen-milk-a.jpg" alt="MICRO ZEN MILK — milk chocolate pieces" loading="lazy"></span><span class="sga-rel-meta">October 22, 2026</span><span class="sga-rel-title">Tempering milk chocolate: milk fat and cocoa butter crystals</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What is a cocoa butter equivalent?</summary>
+ <div class="sga-faq-a"><p>It is a vegetable fat close enough to cocoa butter in composition to mix with it in any proportion and crystallise with it. The EU directive on cocoa and chocolate products requires such fats to be non-lauric, rich in the triglycerides POP, POSt and StOSt, and made only by refining or fractionation.</p></div>
+ </details>
+ <details>
+ <summary>Which fats are used as a cocoa butter equivalent?</summary>
+ <div class="sga-faq-a"><p>The EU directive lists six sources: illipe (Borneo tallow or tengkawang), palm oil, sal, shea, kokum gurgi and mango kernel, used singly or in blends.</p></div>
+ </details>
+ <details>
+ <summary>Can chocolate with a cocoa butter equivalent be called chocolate in Canada?</summary>
+ <div class="sga-faq-a"><p>Not under the standardized name. The CFIA's labelling guidance gives added vegetable fats other than fat from cocoa or chocolate products as an example of a composition that makes a product unstandardized, so it needs another common name or a modified one that reflects the difference.</p></div>
+ </details>
+ <details>
+ <summary>How much vegetable fat does the EU allow in chocolate?</summary>
+ <div class="sga-faq-a"><p>Up to 5% of the finished product, after deducting other edible matter such as nuts, without reducing the minimum cocoa butter or total cocoa solids. The label must state that it contains vegetable fats in addition to cocoa butter.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a cocoa butter equivalent?","acceptedAnswer":{"@type":"Answer","text":"It is a vegetable fat close enough to cocoa butter in composition to mix with it in any proportion and crystallise with it. The EU directive on cocoa and chocolate products requires such fats to be non-lauric, rich in the triglycerides POP, POSt and StOSt, and made only by refining or fractionation."}},{"@type":"Question","name":"Which fats are used as a cocoa butter equivalent?","acceptedAnswer":{"@type":"Answer","text":"The EU directive lists six sources: illipe (Borneo tallow or tengkawang), palm oil, sal, shea, kokum gurgi and mango kernel, used singly or in blends."}},{"@type":"Question","name":"Can chocolate with a cocoa butter equivalent be called chocolate in Canada?","acceptedAnswer":{"@type":"Answer","text":"Not under the standardized name. The CFIA's labelling guidance gives added vegetable fats other than fat from cocoa or chocolate products as an example of a composition that makes a product unstandardized, so it needs another common name or a modified one that reflects the difference."}},{"@type":"Question","name":"How much vegetable fat does the EU allow in chocolate?","acceptedAnswer":{"@type":"Answer","text":"Up to 5% of the finished product, after deducting other edible matter such as nuts, without reducing the minimum cocoa butter or total cocoa solids. The label must state that it contains vegetable fats in addition to cocoa butter."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
