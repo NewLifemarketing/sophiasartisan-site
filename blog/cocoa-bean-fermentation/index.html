@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocoa bean fermentation: the step that sets flavour chemistry — Sophia’s Garden Artisan</title>
+<meta name="description" content="How cocoa bean fermentation works at origin, the yeasts and bacteria that run it in sequence, what it changes inside the bean, and why roasting depends on it.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/cocoa-bean-fermentation/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Cocoa bean fermentation: the step that sets flavour chemistry — Sophia’s Garden Artisan">
+<meta property="og:description" content="How cocoa bean fermentation works at origin, the yeasts and bacteria that run it in sequence, what it changes inside the bean, and why roasting depends on it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/cocoa-bean-fermentation/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Cocoa bean fermentation</h1>
+ <p class="sga-title">Cocoa bean fermentation: the first step that decides flavour</p>
+ <p class="sga-standfirst">Before any cocoa reaches a factory, it spends several days in a heap or a box while three groups of microbes work through the pulp around it. This is what they do, what that does to the bean, and why the later steps depend on it.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/cocoa-bean-fermentation.jpg" alt="Timeline of cocoa bean fermentation with yeasts, then lactic acid bacteria, then acetic acid bacteria, the products each forms, and the rise in temperature" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Cocoa bean fermentation happens before any factory is involved, and it decides more about the chemistry of chocolate than most of the steps that follow. Fresh cocoa beans come out of the pod wrapped in a sugary white pulp. Left in a heap or a box for several days, that pulp is consumed by a succession of yeasts and bacteria, and the acid and heat they produce change the bean inside it. Roasting, much later, can only work with what fermentation has made available.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#where-cocoa-bean-fermentation-happens">Where cocoa bean fermentation happens</a></li>
+ <li><a href="#three-groups-of-microbes-in-sequence">Three groups of microbes, in sequence</a></li>
+ <li><a href="#what-changes-inside-the-bean">What changes inside the bean</a></li>
+ <li><a href="#why-cocoa-bean-fermentation-decides-flavour">Why cocoa bean fermentation decides flavour</a></li>
+ <li><a href="#what-the-factory-receives">What the factory receives</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="where-cocoa-bean-fermentation-happens">Where cocoa bean fermentation happens</h2>
+ <p>A 2018 paper in <a href="https://doi.org/10.1098/rsos.180964">Royal Society Open Science</a> describes the setting plainly. Fermentation takes place mainly in the pulp, a white mucilaginous mass that surrounds the bean, and unlike most food fermentations it runs spontaneously; a 2023 review in <a href="https://doi.org/10.3390/foods12163070">Foods</a> describes it carried out in wooden boxes without any addition of microorganisms. The methods vary by region and farm: heaps, boxes, baskets, trays, sacks and platforms. The whole process takes 2 to 10 days depending on local practice, while a 2020 study in <a href="https://doi.org/10.3389/fmicb.2020.00650">Frontiers in Microbiology</a> gives a range of 3 to 7 days.</p>
+ <p>That lack of control is the defining feature. The Frontiers study notes that most fermentations happen in open containers, without control of the variables and without standardized local protocols, which is why producing consistent beans remains difficult. Every lot of beans arrives at a factory having been fermented once, in a way the factory did not run and cannot repeat.</p>
+ <h2 id="three-groups-of-microbes-in-sequence">Three groups of microbes, in sequence</h2>
+ <p>The work is done by three main groups, each taking over as the conditions left by the previous one suit it. A 2019 review in <a href="https://doi.org/10.3390/molecules24173163">Molecules</a> sets out the phases:</p>
+ <ul>
+ <li>Yeasts, first, for roughly 24 to 36 hours. Oxygen is low and the pulp is acidic, below pH 4. The yeasts break down pulp sugars to ethanol, and the Frontiers study notes they also lower the viscosity of the pulp.</li>
+ <li>Lactic acid bacteria, present from the start but most active between 48 and 96 hours, producing lactic acid.</li>
+ <li>Acetic acid bacteria, last, as more air reaches the mass. They oxidise the ethanol the yeasts made into acetic acid.</li>
+ </ul>
+ <p>The Frontiers study adds a fourth, smaller group, bacteria related to the Enterobacteriaceae, with pectin-degrading activity in the early pulp. The sequence is consistent across the literature even where the timings differ: sugars become ethanol, ethanol becomes acetic acid, and lactic acid is produced alongside.</p>
+ <h3>Why cocoa bean fermentation heats up</h3>
+ <p>The conversion of ethanol to acetic acid is exothermic. The Molecules review describes it as responsible for a temperature rise to 50 °C or higher. The Frontiers study puts the bean mass at 40 to 50 °C, and the Foods review at 45 to 50 °C. Heat and acid together end the life of the seed, and the bean's own enzymes are at their most active shortly afterwards.</p>
+ <h2 id="what-changes-inside-the-bean">What changes inside the bean</h2>
+ <p>The microbes work in the pulp, not inside the bean. What crosses into the bean is what they produce. The Molecules review describes the acids formed in the pulp moving into the beans, lowering their pH and breaking down their storage cells. The Foods review gives the bean's pH falling from about 7 to 5 to 5.5.</p>
+ <p>Several things follow at once:</p>
+ <ul>
+ <li>Proteins are cut into smaller pieces. Two of the bean's own enzymes, a carboxypeptidase and an aspartic endoprotease, are most active between pH 3.8 and 5.8, and most active of all shortly after the seed dies, around 24 to 48 hours in. Free amino acids and short peptides accumulate.</li>
+ <li>Sucrose is split. Invertase activity turns it into glucose and fructose, which are reducing sugars.</li>
+ <li>Polyphenols oxidise. Released from their storage cells, they are oxidised by polyphenol oxidase. The review records the result as a browner bean with reduced bitterness and astringency, and uses the fall in purple anthocyanins as an index of how far fermentation has gone.</li>
+ <li>Theobromine moves. Acetic acid frees it from its bonds with tannins, and part of it diffuses out of the kernel into the shell.</li>
+ </ul>
+ <p>Cocoa bean fermentation also leaves volatile compounds of its own. The Molecules review describes esters formed from the alcohols the yeasts produce, ethyl acetate among them, made from ethanol and acetic acid, with the aerobic later phase the most important for that synthesis. It reports ketones such as acetoin, produced by alcoholic fermentation, and cites work finding that the longer the fermentation, the higher the ketone content. In finished chocolate the review gives these a secondary role behind aldehydes and pyrazines, which come mostly from roasting.</p>
+ <h2 id="why-cocoa-bean-fermentation-decides-flavour">Why cocoa bean fermentation decides flavour</h2>
+ <p>None of those changes is itself the flavour of chocolate. What cocoa bean fermentation produces is the set of precursors that flavour will later be made from. The Foods review names them as peptides, free amino acids and reducing sugars. The Molecules review calls fermentation the key stage for producing the precursors of chocolate aroma, and describes the reducing sugars formed there as the main compounds of aroma development in the later processes.</p>
+ <p>The later process is roasting. At 120 to 140 °C, according to the Molecules review, amino acids and reducing sugars react in the Maillard reaction, and Strecker degradation of specific amino acids forms aldehydes and, from there, pyrazines. Those reactions need both partners. The Molecules review notes that unfermented beans have a lower content of free amino acids than fermented ones, and the Foods review is direct about the consequence: badly fermented cocoa can fail to provide specific aromatic compounds in chocolate. Roasting cannot supply what fermentation did not.</p>
+ <h2 id="what-the-factory-receives">What the factory receives</h2>
+ <p>Fermented beans leave the box at 50 to 60% moisture, according to the Foods review, and reach a factory at 7 to 8%. The Molecules review gives 6 to 8%. By the time they arrive, the result of fermentation is fixed.</p>
+ <p>What a factory can do is check it. The Foods review describes incoming beans being assessed for moisture below 8% and by a cut test, in which beans are cut open to judge whether fermentation was adequate and to count defects. Some of what fermentation leaves is also removed later: the Molecules review describes conching evaporating volatile acids, losing short-chain fatty acids such as acetic acid with water in its early stage.</p>
+ <p>Everything else carries through. The cocoa liquor, cocoa butter and cocoa powder that a chocolate maker works with were shaped first by a few days of uncontrolled microbiology in a box or a heap, long before the beans were roasted, ground or tempered.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/why-chocolate-is-a-delivery-system/"><span class="sga-rel-thumb sga-rel-ph"><img src="/static/img/logo-vertical-negative.png" alt="" loading="lazy"></span><span class="sga-rel-meta">August 27, 2026</span><span class="sga-rel-title">Why chocolate is a delivery system, not just a confection</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What is cocoa bean fermentation?</summary>
+ <div class="sga-faq-a"><p>It is the breakdown of the pulp around fresh cocoa beans by yeasts and bacteria, carried out at origin over several days. Reviews put the length between 2 and 10 days depending on the region and the method, in heaps, boxes, baskets or trays.</p></div>
+ </details>
+ <details>
+ <summary>Which microbes carry out cocoa bean fermentation?</summary>
+ <div class="sga-faq-a"><p>Three main groups, in sequence. Yeasts turn pulp sugars into ethanol, lactic acid bacteria then produce lactic acid, and acetic acid bacteria oxidise the ethanol to acetic acid, which releases heat.</p></div>
+ </details>
+ <details>
+ <summary>Why does fermentation matter for chocolate flavour?</summary>
+ <div class="sga-faq-a"><p>It creates the precursors that roasting needs. Enzymes in the bean break proteins into free amino acids and peptides and split sucrose into reducing sugars, and those react in the Maillard reaction during roasting to form aroma compounds.</p></div>
+ </details>
+ <details>
+ <summary>How hot does a cocoa fermentation get?</summary>
+ <div class="sga-faq-a"><p>The acetic acid stage is exothermic. Published reviews put the bean mass at about 40 to 50 °C, and one at 50 °C or higher, which is part of what ends the life of the seed.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is cocoa bean fermentation?","acceptedAnswer":{"@type":"Answer","text":"It is the breakdown of the pulp around fresh cocoa beans by yeasts and bacteria, carried out at origin over several days. Reviews put the length between 2 and 10 days depending on the region and the method, in heaps, boxes, baskets or trays."}},{"@type":"Question","name":"Which microbes carry out cocoa bean fermentation?","acceptedAnswer":{"@type":"Answer","text":"Three main groups, in sequence. Yeasts turn pulp sugars into ethanol, lactic acid bacteria then produce lactic acid, and acetic acid bacteria oxidise the ethanol to acetic acid, which releases heat."}},{"@type":"Question","name":"Why does fermentation matter for chocolate flavour?","acceptedAnswer":{"@type":"Answer","text":"It creates the precursors that roasting needs. Enzymes in the bean break proteins into free amino acids and peptides and split sucrose into reducing sugars, and those react in the Maillard reaction during roasting to form aroma compounds."}},{"@type":"Question","name":"How hot does a cocoa fermentation get?","acceptedAnswer":{"@type":"Answer","text":"The acetic acid stage is exothermic. Published reviews put the bean mass at about 40 to 50 °C, and one at 50 °C or higher, which is part of what ends the life of the seed."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
