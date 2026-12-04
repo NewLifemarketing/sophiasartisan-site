@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chocolate cooling tunnel: why the cold is staged, not fast — Sophia’s Garden Artisan</title>
+<meta name="description" content="How a chocolate cooling tunnel sets moulded chocolate in stages: gentle at the entry for the right crystal, coldest in the middle for contraction, warmer at the exit to stop condensation.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/chocolate-cooling-tunnel/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Chocolate cooling tunnel: why the cold is staged, not fast — Sophia’s Garden Artisan">
+<meta property="og:description" content="How a chocolate cooling tunnel sets moulded chocolate in stages: gentle at the entry for the right crystal, coldest in the middle for contraction, warmer at the exit to stop condensation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/chocolate-cooling-tunnel/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Chocolate cooling tunnel</h1>
+ <p class="sga-title">Chocolate cooling tunnel: gentle at the entry, warmer at the exit</p>
+ <p class="sga-standfirst">Moulded chocolate is not set by the coldest air available. It is set in stages, and each stage answers a different physical problem in the cocoa butter or at the surface.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/chocolate-cooling-tunnel.jpg" alt="Schematic of a chocolate cooling tunnel in three zones, gentle entry, coldest middle and warmer exit, with mould trays carried on a conveyor" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>A chocolate cooling tunnel is the stage between the mould and the packing line, and the obvious way to run one would be as cold and as fast as possible. Published practice does something else. The cold is applied in stages: gently at the entry, hardest in the middle and eased off before the exit. Each stage answers a different physical problem, one in the crystal, one in the mould and one at the surface, and a mistake in any of them shows up on the finished piece.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-a-chocolate-cooling-tunnel-is-for">What a chocolate cooling tunnel is for</a></li>
+ <li><a href="#why-fast-cooling-works-against-the-crystal">Why fast cooling works against the crystal</a></li>
+ <li><a href="#contraction-and-why-the-mould-lets-go">Contraction, and why the mould lets go</a></li>
+ <li><a href="#three-stages-in-a-chocolate-cooling-tunnel">Three stages in a chocolate cooling tunnel</a></li>
+ <li><a href="#the-exit-and-the-dew-point">The exit and the dew point</a></li>
+ <li><a href="#what-the-tunnel-does-not-finish">What the tunnel does not finish</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-a-chocolate-cooling-tunnel-is-for">What a chocolate cooling tunnel is for</h2>
+ <p>The <a href="https://handbook.ashrae.org/Handbooks/R18/SI/R18_Ch42/r18_ch42_si.aspx">ASHRAE Handbook</a>, the refrigeration engineers' reference, describes a cooling tunnel as an insulated box placed around the conveyor, so that product travels through it in a continuous flow while refrigerated air is supplied to the enclosure. For moulded goods it gives 5 to 10 °C as satisfactory and describes a design with 4 °C air introduced against the direction of the chocolate: the coldest air meets the chocolate as it leaves, and the air, warmed on its way through, exits where molten chocolate enters. Running the air counter to the product narrows the temperature difference between the two along the whole length.</p>
+ <p>The tunnel has two kinds of heat to remove. One is the plain fall in temperature. The other is the latent heat released as cocoa butter crystallises, which the same chapter puts at approximately 84 to 93 kJ per kilogram for the grades of chocolate commonly used in production. Its figure for the specific heat of solidified chocolate is 1.3 kJ per kilogram per degree, so the latent heat alone equals the heat given up by cooling solid chocolate through roughly 65 to 72 degrees. Much of the work of the tunnel happens while the crystals are forming, not while the temperature is falling.</p>
+ <h2 id="why-fast-cooling-works-against-the-crystal">Why fast cooling works against the crystal</h2>
+ <p>Cocoa butter can crystallise in several forms, and only one is wanted. A <a href="https://ugspace.ug.edu.gh/items/f03f006e-66e2-4dc2-bedc-a32d35abfb77">2011 review of industrial tempering</a> from the University of Ghana gives Form V a melting range of 32 to 34 °C and describes it as the form that gives a stable, glossy, well-contracted solid. Tempering leaves the chocolate with seed crystals of that form, as set out in <a href="/blog/tempering-milk-chocolate/">tempering milk chocolate</a>. The tunnel's first job is to let those seeds template the rest of the fat as it sets, rather than overrule them.</p>
+ <p>Speed is what overrules them. The ASHRAE chapter notes that chocolate can be cooled below its melting point without crystallising, and that it crystallises in successive stages rather than all at once. It states that the air speed in a cooling tunnel can significantly affect the degree of temper in the finished piece, and that too-rapid cooling often results in poor final temper: a dull matte finish, poor snap and, over time, cocoa butter migrating to the surface with a greyish cast. Its recommendation is higher initial cooling temperatures, 13 to 16 °C, and lower initial air speeds.</p>
+ <p>A <a href="https://doi.org/10.1002/ejlt.200400938">2004 review of fat bloom</a> in the European Journal of Lipid Science and Technology reaches the same point from the other side. Cooling too fast can form unstable crystal forms and leave hair cracks and pores in the surface, and both open a route for liquid fat to reach it. That is the start of fat bloom, covered in <a href="/blog/chocolate-bloom/">chocolate bloom</a>.</p>
+ <h2 id="contraction-and-why-the-mould-lets-go">Contraction, and why the mould lets go</h2>
+ <p>A moulded piece is released by its own shrinkage. As cocoa butter crystallises in the stable form the solid contracts, and the piece pulls away from the cavity. A conference paper indexed by the <a href="https://iifiir.org/en/fridoc/topographical-measurement-of-the-contraction-of-solidifying-chocolate-20245">International Institute of Refrigeration</a> measured those height changes during solidification and recorded that untempered chocolate does not separate easily from the mould.</p>
+ <p>A 2010 study in the <a href="https://doi.org/10.1016/j.jfoodeng.2009.12.019">Journal of Food Engineering</a> measured release directly, as the force needed to separate a flat polycarbonate mould surface from solidified chocolate. Its abstract reports that temperature, contact time and the relative humidity of the surrounding air all significantly affected crystallisation, solidification and adhesion to the mould, and that the findings matched observations in commercial manufacture. The cold air in a chocolate cooling tunnel does not release a piece on its own account. Release depends on the right crystal forming, which takes time in the main zone as well as low temperature.</p>
+ <h2 id="three-stages-in-a-chocolate-cooling-tunnel">Three stages in a chocolate cooling tunnel</h2>
+ <p>The handbook notes that on larger, higher-speed tunnels the cooling is often divided into several zones, where air temperature and velocity can be adjusted independently. Its separate statements on the start, the general air supply and the exit describe three stages between them:</p>
+ <ul>
+ <li>Entry. Higher temperatures, 13 to 16 °C, and lower air speeds, so crystallisation begins from the seed crystals rather than being forced into an unstable form.</li>
+ <li>Main zone. The coldest air, where air supply of 2 to 7 °C at speeds up to 2.5 m/s has generally been found satisfactory. This is where most of the latent heat leaves and the piece contracts.</li>
+ <li>Exit. The product is brought to a temperature well above the dew point of the packing area before it leaves.</li>
+ </ul>
+ <p>None of these figures is a fixed recipe for every chocolate cooling tunnel. The handbook says plainly that only testing will determine how long chocolate should remain in a tunnel and the temperatures that follow, and that good cooling depends on tunnel length, belt speed and the actual time the product is exposed to the cold air. A thicker piece, a different mould or a different recipe moves every number.</p>
+ <h2 id="the-exit-and-the-dew-point">The exit and the dew point</h2>
+ <p>The last stage exists because of water, not fat. A surface colder than the dew point of the air around it collects condensation. The handbook gives the scale of the problem: air at 30 °C and 60% relative humidity, which it calls not unusual in a normal summer, has a dew point of 21 °C. A piece leaving the main zone at a few degrees above freezing and entering a room like that would act as a condensing surface.</p>
+ <p>On chocolate, that film of water does lasting harm. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6749277/">2019 review in Molecules</a> describes sugar bloom forming when moisture condenses on the surface: sugar is drawn out into the water and recrystallises once the water is removed, leaving a pale layer. The 2004 review lists improper temperatures during cooling as one way moisture gets deposited on the product in the first place. That is why the final zone warms the product instead of cooling it further. The handbook also gives the room side of the same equation: packing rooms at 18 °C and 50% relative humidity have been found most practicable.</p>
+ <h2 id="what-the-tunnel-does-not-finish">What the tunnel does not finish</h2>
+ <p>A piece leaving the chocolate cooling tunnel is set enough to release and to handle. It is not finished. The ASHRAE chapter states that once crystallisation has started it continues until completion, taking from several hours to several days depending on the conditions the chocolate is exposed to. What happens after packing, in storage and on the shelf, still decides whether the crystal holds.</p>
+ <p>The tunnel also cannot supply a temper that the tempering step did not. It can protect good seed crystals or undo them, but it cannot create them. For cannabis chocolate there is one more reason the setting stage matters. As our <a href="/education/">education</a> page puts it, a batch has to be homogeneous before it is moulded, because once it sets, whatever variation exists is locked into individual units. On our <a href="/canadian-craft-manufacturing/">manufacturing</a> page, the batch is tempered and moulded into individual units under controlled temperature and humidity. How the dose stays even from one unit to the next is covered in <a href="/blog/dose-uniformity-in-edibles/">dose uniformity in edibles</a>.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/tempering-milk-chocolate/"><span class="sga-rel-thumb"><img src="/static/img/products/micro-zen-milk-a.jpg" alt="MICRO ZEN MILK — milk chocolate pieces" loading="lazy"></span><span class="sga-rel-meta">October 22, 2026</span><span class="sga-rel-title">Tempering milk chocolate: milk fat and cocoa butter crystals</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/chocolate-bloom/"><span class="sga-rel-thumb"><img src="/static/img/blog/chocolate-bloom.jpg" alt="Diagram of fat bloom, with liquid fat moving to the surface as Form V to Form VI crystals, beside sugar bloom forming in a condensed water film" loading="lazy"></span><span class="sga-rel-meta">November 26, 2026</span><span class="sga-rel-title">Chocolate bloom: what fat bloom and sugar bloom are</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>What is a chocolate cooling tunnel?</summary>
+ <div class="sga-faq-a"><p>An insulated enclosure built around a conveyor. Moulded or coated chocolate travels through it in a continuous flow while refrigerated air is supplied inside, so the cocoa butter sets before the piece is released and packed.</p></div>
+ </details>
+ <details>
+ <summary>Why is chocolate not cooled as fast as possible?</summary>
+ <div class="sga-faq-a"><p>Too-rapid cooling works against the crystal. Published guidance links it to poor temper, a dull finish, poor snap and, in time, fat at the surface, and a 2004 review links it to unstable crystal forms, hair cracks and pores. The first stage is kept gentler for that reason.</p></div>
+ </details>
+ <details>
+ <summary>Why is the end of the tunnel warmer than the middle?</summary>
+ <div class="sga-faq-a"><p>A piece that leaves colder than the dew point of the packing room collects condensation. That water dissolves surface sugar, which recrystallises as sugar bloom once the water leaves, so the product has to exit well above the room's dew point.</p></div>
+ </details>
+ <details>
+ <summary>Is chocolate fully set when it leaves the tunnel?</summary>
+ <div class="sga-faq-a"><p>It is set enough to release from the mould and be handled, but crystallisation continues afterwards. The ASHRAE Handbook gives several hours to several days for it to reach completion, depending on conditions.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a chocolate cooling tunnel?","acceptedAnswer":{"@type":"Answer","text":"An insulated enclosure built around a conveyor. Moulded or coated chocolate travels through it in a continuous flow while refrigerated air is supplied inside, so the cocoa butter sets before the piece is released and packed."}},{"@type":"Question","name":"Why is chocolate not cooled as fast as possible?","acceptedAnswer":{"@type":"Answer","text":"Too-rapid cooling works against the crystal. Published guidance links it to poor temper, a dull finish, poor snap and, in time, fat at the surface, and a 2004 review links it to unstable crystal forms, hair cracks and pores. The first stage is kept gentler for that reason."}},{"@type":"Question","name":"Why is the end of the tunnel warmer than the middle?","acceptedAnswer":{"@type":"Answer","text":"A piece that leaves colder than the dew point of the packing room collects condensation. That water dissolves surface sugar, which recrystallises as sugar bloom once the water leaves, so the product has to exit well above the room's dew point."}},{"@type":"Question","name":"Is chocolate fully set when it leaves the tunnel?","acceptedAnswer":{"@type":"Answer","text":"It is set enough to release from the mould and be handled, but crystallisation continues afterwards. The ASHRAE Handbook gives several hours to several days for it to reach completion, depending on conditions."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Using cannabis before age 25 increases your risk of mental disorders like psychosis and schizophrenia. The more often you use, the greater the risk.</p>
+ <p lang="fr">MISE EN GARDE : La consommation de cannabis avant l'âge de 25 ans augmente votre risque de troubles mentaux comme la psychose et la schizophrénie. Plus vous consommez souvent, plus le risque est grand.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
