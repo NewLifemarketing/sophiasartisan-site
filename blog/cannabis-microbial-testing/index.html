@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cannabis microbial testing: what is tested for an edible — Sophia’s Garden Artisan</title>
+<meta name="description" content="Cannabis microbial testing for edibles in Canada: which lot the Cannabis Regulations require to be tested, where the limits come from, and how the finished food is controlled.">
+
+<link rel="canonical" href="https://www.sophiasartisan.ca/blog/cannabis-microbial-testing/">
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="Cannabis microbial testing: what is tested for an edible — Sophia’s Garden Artisan">
+<meta property="og:description" content="Cannabis microbial testing for edibles in Canada: which lot the Cannabis Regulations require to be tested, where the limits come from, and how the finished food is controlled.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sophiasartisan.ca/blog/cannabis-microbial-testing/">
+<meta name="rating" content="adult">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=e399057e">
+<link rel="stylesheet" href="/static/blog-post-v2.css?v=d9ef37f2">
+<script src="/static/interactions.js?v=e399057e" defer></script>
+</head>
+<body>
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle" hidden>
+ <div class="ag-card">
+ <div class="ag-mark"><img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan"></div>
+ <!-- h2, not h1: the gate is a modal and its heading must not compete
+ with the page's own h1. Every page previously shipped two h1s. -->
+ <h2 id="agTitle">Confirm your age to enter</h2>
+ <p class="ag-sub">This website contains information about cannabis products and is intended for adults of legal age in Canada.</p>
+ <form class="ag-form" id="agForm" novalidate>
+ <div class="ag-field">
+ <label for="agProv">Province or territory</label>
+ <select id="agProv" name="province" required>
+ <option value="" selected disabled>Select…</option>
+ <option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option>
+ </select>
+ </div>
+ <div class="ag-field">
+ <label for="agDob">Date of birth</label>
+ <div class="ag-dob">
+ <input type="text" id="agDay" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day" required>
+ <input type="text" id="agMonth" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month" required>
+ <input type="text" id="agYear" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year" required>
+ </div>
+ </div>
+ <p class="ag-error" id="agError" role="alert" hidden></p>
+ <button class="btn btn-solid" type="submit" id="agSubmit">Enter site</button>
+ </form>
+ <p class="ag-fine">We ask only to confirm you are of legal age. Your date of birth is checked in your browser and is not stored or sent to us.</p>
+ </div>
+</div>
+<script>
+(function () {
+ var MIN = {"AB": 18, "BC": 19, "MB": 19, "NB": 19, "NL": 19, "NS": 19, "NT": 19, "NU": 19, "ON": 19, "PE": 19, "QC": 21, "SK": 19, "YT": 19};
+ var gate = document.getElementById('ageGate');
+ var form = document.getElementById('agForm');
+ var err = document.getElementById('agError');
+ // Session-only pass: the visitor is NOT remembered between visits, which
+ // is what lets SGA measure repeat access (Legend s.3).
+ function passed() {
+ try { return sessionStorage.getItem('sga_age_ok') === '1'; }
+ catch (e) { return false; }
+ }
+ if (passed()) return;
+ gate.hidden = false;
+ document.documentElement.classList.add('ag-lock');
+
+ function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+ form.addEventListener('submit', function (ev) {
+ ev.preventDefault();
+ err.hidden = true;
+ var prov = document.getElementById('agProv').value;
+ var d = parseInt(document.getElementById('agDay').value, 10);
+ var m = parseInt(document.getElementById('agMonth').value, 10);
+ var y = parseInt(document.getElementById('agYear').value, 10);
+ if (!prov) { return fail('Please select your province or territory.'); }
+ if (!d || !m || !y || y < 1900) { return fail('Please enter your full date of birth.'); }
+ var dob = new Date(y, m - 1, d);
+ if (dob.getDate() !== d || dob.getMonth() !== m - 1 || dob.getFullYear() !== y) {
+ return fail('That date does not look right. Please check and try again.');
+ }
+ var now = new Date();
+ var age = now.getFullYear() - y;
+ var before = (now.getMonth() < m - 1) || (now.getMonth() === m - 1 && now.getDate() < d);
+ if (before) { age--; }
+ var need = MIN[prov] || 19;
+ if (age < need) {
+ // A visitor who does not meet the age requirement goes nowhere.
+ return fail('You must be ' + need + ' or older to enter this site in that province.');
+ }
+ try { sessionStorage.setItem('sga_age_ok', '1'); } catch (e) {}
+ gate.hidden = true;
+ document.documentElement.classList.remove('ag-lock');
+ });
+})();
+</script>
+<div class="topbar">
+ <div class="wrap topbar-inner">
+ <a href="/contact/">Contact Us</a>
+ <a href="/careers/">Careers</a>
+ <a href="/blog/">Blog</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ </div>
+</div>
+<header class="site-header">
+ <div class="wrap header-inner">
+ <a class="logo" href="/" aria-label="Sophia’s Garden Artisan — home">
+ <img class="brand-logo" src="/static/img/logo.png" alt="Sophia’s Garden Artisan">
+ </a>
+ <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"></button>
+ <nav class="site-nav" id="siteNav" aria-label="Main">
+ <a href="/">Home</a>
+ <div class="nav-drop">
+ <a href="/products/">Products</a>
+ <ul class="drop-menu drop-wide"><li class="drop-head">Euphoreal</li><li><a href="/brands/euphoreal/#zero">Zero <em>0 mg THC</em></a></li><li><a href="/brands/euphoreal/#micro">Micro <em>1 mg THC per piece</em></a></li><li><a href="/brands/euphoreal/#byte">Byte <em>5 mg THC per piece</em></a></li><li class="drop-sku"><a href="/products/zero-zest/">Zero Zest</a></li><li class="drop-sku"><a href="/products/micro-zen-milk/">Micro Zen Milk</a></li><li class="drop-sku"><a href="/products/micro-zest-yuzu/">Micro Zest Yuzu</a></li><li class="drop-sku"><a href="/products/micro-zen-dark/">Micro Zen Dark</a></li><li class="drop-sku"><a href="/products/micro-zest-raspberry/">Micro Zest Raspberry</a></li><li class="drop-sku"><a href="/products/byte-salted-caramel/">Byte Salted Caramel</a></li><li class="drop-head">Infyn Extracts</li><li class="drop-sku"><a href="/products/xtract/">Xtract</a></li></ul>
+ </div>
+ <div class="nav-drop">
+ <a href="/product-innovation/">Capabilities</a>
+ <ul class="drop-menu"><li><a href="/product-innovation/">Product Innovation</a></li><li><a href="/cannabinoid-formulation-science/">Formulation Science</a></li><li><a href="/canadian-craft-manufacturing/">Craft Manufacturing</a></li><li><a href="/co-manufacturing/">Co-Manufacturing</a></li><li><a href="/responsible-consumption/">Responsible Consumption</a></li></ul>
+ </div>
+ <a href="/our-story/">Company</a>
+ <a href="/education/">Education</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/for-retailers/">Retailers</a>
+ <a class="nav-login" href="/login/">Login</a>
+ </nav>
+ </div>
+</header>
+
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<main class="sga-post" data-progress-target>
+ <div class="wrap">
+ <div class="sga-masthead">
+ <div class="sga-masthead-copy">
+ <a class="sga-backlink" href="/blog/">&larr; All posts</a>
+ <p class="sga-date-line">Posted <time data-publish-date="line">00/00/2027</time></p>
+ <h1 class="sga-kicker">Cannabis microbial testing</h1>
+ <p class="sga-title">Cannabis microbial testing: what is tested for an edible, and when</p>
+ <p class="sga-standfirst">For an edible, the microbial test the Cannabis Regulations require is run on the cannabis that goes into it, at a fixed point in production. The finished food is controlled by a written plan instead. This is how the two fit together.</p>
+ </div>
+ <figure class="post-masthead-media">
+ <img src="/static/img/blog/cannabis-microbial-testing.jpg" alt="Cannabis microbial testing for an edible: diagram showing section 91 testing on the input cannabis, limits from Schedule B, and the preventive control plan covering production and the finished edible" width="1800" height="1200">
+ </figure>
+ </div>
+ <div class="sga-introrow">
+ <div class="sga-intro prose">
+ <p>Cannabis microbial testing for an edible happens at a point most people would not guess: before the chocolate exists. Section 91 of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-144/FullText.html">Cannabis Regulations</a> requires microbial and chemical contaminants to be tested, and for edible cannabis it places that test on the cannabis that goes into the product rather than on the finished lot. The finished food is controlled by a different instrument altogether, a written plan built the way food manufacturing builds one.</p>
+ <p>Both halves matter, and they are easy to confuse. This post sets out what each one requires.</p>
+ <p class="sga-toc-label">In this article:</p>
+ <ul class="sga-toc">
+ <li><a href="#what-section-91-requires-for-an-edible">What section 91 requires for an edible</a></li>
+ <li><a href="#where-the-limits-for-cannabis-microbial-testing-come-from">Where the limits for cannabis microbial testing come from</a></li>
+ <li><a href="#how-the-finished-edible-is-controlled">How the finished edible is controlled</a></li>
+ <li><a href="#how-a-sample-for-cannabis-microbial-testing-is-handled">How a sample for cannabis microbial testing is handled</a></li>
+ <li><a href="#where-this-sits-in-our-sequence">Where this sits in our sequence</a></li>
+ </ul>
+ </div>
+ <aside class="sga-sidebar">
+ <h4>Related</h4>
+ <ul>
+ <li><a href="/education/">Education<span class="sb-meta">Guides for adults and retail staff</span></a></li>
+ <li><a href="/cannabinoid-formulation-science/">Formulation science<span class="sb-meta">How we work</span></a></li>
+ <li><a href="/responsible-consumption/">Responsible consumption<span class="sb-meta">Our approach</span></a></li>
+ </ul>
+ </aside>
+ </div>
+ <div class="sga-body prose">
+ <h2 id="what-section-91-requires-for-an-edible">What section 91 requires for an edible</h2>
+ <p>Section 91(1) covers microbial and chemical contaminants, other than pest control product residues, which have their own rules. It applies in two ways. Paragraph (a) covers each lot or batch that is or will become a cannabis product, and it names three exclusions: cannabis plants, cannabis plant seeds and edible cannabis. Paragraph (b) then covers each lot or batch of cannabis that is used to produce edible cannabis.</p>
+ <p>Read together, the two paragraphs place cannabis microbial testing for an edible on its input. Health Canada's <a href="https://www.canada.ca/en/health-canada/services/cannabis-regulations-licensed-producers/good-production-practices-guide/guidance-document.html">good production practices guide</a> says the same thing in one line: for edible cannabis, contaminant testing is conducted on the input cannabis.</p>
+ <p>The timing is fixed as well. Under section 91(2)(b), the test is conducted after the final step in the production process during which contaminants could have been introduced or could be concentrated, whichever is later. A test run earlier than that would describe material that no longer exists by the time it is used.</p>
+ <p>Section 91(3) then ties the result to a standard: it must allow a determination of whether the contaminants are within the tolerance limits in section 94(2).</p>
+ <h2 id="where-the-limits-for-cannabis-microbial-testing-come-from">Where the limits for cannabis microbial testing come from</h2>
+ <p>Section 94(2) sets no figures of its own. It requires cannabis used to produce an edible to carry microbial or chemical contaminants only within generally accepted tolerance limits for human use that are established in a publication referred to in Schedule B to the <a href="https://laws-lois.justice.gc.ca/eng/acts/F-27/FullText.html">Food and Drugs Act</a>, and that are appropriate for a product that is to be ingested.</p>
+ <p>Schedule B is a short list of standards publications, among them the European, British and United States pharmacopoeias and the Canadian Formulary. A processor chooses a specification from one of them that fits a product to be eaten, and its quality assurance person approves it. The GPP guide gives European Pharmacopoeia texts as its examples.</p>
+ <p>The guide also shows how the choice of limit reaches into the laboratory. Its example: a specification of absence of E. coli in 10 g should be tested using 10 g of cannabis, not 1 g. A method has to be able to see what the specification is asking about, so the sample size and the method follow from the limit chosen.</p>
+ <h2 id="how-the-finished-edible-is-controlled">How the finished edible is controlled</h2>
+ <p>In its make-up, the finished product is food. Section 102(1) allows edible cannabis to contain no ingredients other than food and food additives, and the Regulations handle its contamination risks the way food manufacturing does: by analysing hazards in advance and controlling them in the process.</p>
+ <p>Section 88.93 requires a processor making edible cannabis to identify and analyze the biological, chemical and physical hazards that present a risk of contamination, and to prevent, eliminate or reduce them to an acceptable level using control measures shown by evidence to be effective. Section 88.94 requires a written preventive control plan setting out those hazards, the critical control points, their critical limits, how each is monitored, the corrective action for each, and how the plan is verified. Its records are kept for at least two years, and section 88(1)(d) requires the quality assurance person to approve the plan before it is put into use.</p>
+ <p>Health Canada's guidance on <a href="https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/industry-licensees-applicants/preventive-control-plan-extracts-edibles/create-plan.html">creating a preventive control plan</a> names the biological hazards a plan has to consider. Some microorganisms, it says, such as Salmonella, Listeria monocytogenes and Bacillus cereus, can cause illness by their presence alone. Others, such as Clostridium botulinum and Staphylococcus aureus, produce toxins. Among the monitoring activities it lists are microbiological analysis of raw materials before they are used, product or environmental sampling and testing, and, for some products, microbiological analysis of the finished edible before it is released.</p>
+ <p>The finished edible is therefore not outside the system. It sits under a plan whose controls are chosen for that product and that line, rather than under a single test applied the same way to every format.</p>
+ <h2 id="how-a-sample-for-cannabis-microbial-testing-is-handled">How a sample for cannabis microbial testing is handled</h2>
+ <p>Section 92 applies the same discipline as every other required test. Cannabis microbial testing must use validated methods on a representative sample of each lot or batch, and a portion of the sample is retained for at least one year after the last sale of any part of the lot, in a quantity large enough to determine again whether it meets section 94(2).</p>
+ <p>The work is done by a third-party licensed analytical laboratory. Section 23 requires each holder of a licence for analytical testing to retain a head of laboratory at the licensed site who is responsible for the testing under sections 90 to 91.1.</p>
+ <p>A result outside the specification ends the matter for that lot. The GPP guide says product with an out-of-specification result must not be approved for sale, and that a lot is not to be tested over and over until a result falls inside the limit. Section 88(1)(e) leaves the final step to the quality assurance person, who approves every lot before it is made available for sale.</p>
+ <h2 id="where-this-sits-in-our-sequence">Where this sits in our sequence</h2>
+ <p>Cannabinoid inputs are sourced from licensed suppliers and verified on receipt, and they arrive with food ingredients under the record-keeping the licence requires. Chocolate manufacturing has its own standards, temperature control, humidity control, sanitation and the handling practices any food producer is held to, and cannabis regulation is layered on top of that rather than replacing it. A sample from each lot goes to a third-party licensed analytical laboratory, and a quality assurance person confirms the lot meets requirements before it ships. The full sequence is on our <a href="/canadian-craft-manufacturing/">craft manufacturing</a> page.</p>
+ <p>Cannabis microbial testing, for an edible, is one checkpoint in a longer chain: the input is tested at the last point it could change, and the food made from it is controlled by a plan written before the first batch. The other tests a lot passes are described in <a href="/blog/how-legal-cannabis-testing-works/">how cannabis testing works</a>.</p>
+ </div>
+ <div class="sga-related">
+ <h2>Related posts</h2>
+ <div class="sga-related-grid">
+ <a class="sga-rel-card" href="/blog/how-legal-cannabis-testing-works/"><span class="sga-rel-thumb"><img src="/static/img/blog/thc-structure.jpg" alt="Chemical structure of delta-9-tetrahydrocannabinol (THC), molecular formula C21H30O2" loading="lazy"></span><span class="sga-rel-meta">October 23, 2026</span><span class="sga-rel-title">Cannabis testing: how a legal product is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/cannabis-recall-canada/"><span class="sga-rel-thumb"><img src="/static/img/blog/cannabis-recall-canada.jpg" alt="Flow diagram of a recall: licence holder to Health Canada and its Recalls and Safety Alerts website, and to provincial distributor and retailers" loading="lazy"></span><span class="sga-rel-meta">December 4, 2026</span><span class="sga-rel-title">Cannabis recall Canada: how a recall is run</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ <a class="sga-rel-card" href="/blog/dose-uniformity-in-edibles/"><span class="sga-rel-thumb"><img src="/static/img/blog/dose-uniformity-in-edibles.jpg" alt="Diagram of a mould tray of identical cavities, one called out as concentration times mass equals the cannabinoid in the piece" loading="lazy"></span><span class="sga-rel-meta">December 3, 2026</span><span class="sga-rel-title">Dose uniformity in edibles: how each piece is checked</span><span class="sga-rel-go">Read the post &rarr;</span></a>
+ </div>
+ </div>
+ <div class="sga-allposts">
+ <a class="sga-allposts-btn" href="/blog/">&larr; All posts</a>
+ </div>
+ </div>
+</main>
+<section class="sga-faq" id="faq">
+ <div class="wrap">
+ <h2>FAQ</h2>
+ <div class="sga-faq-list">
+ <details>
+ <summary>Is a finished cannabis edible tested for microbes?</summary>
+ <div class="sga-faq-a"><p>Section 91 of the Cannabis Regulations requires microbial and chemical contaminant testing on the cannabis used to produce an edible, not on the finished edible lot. The finished food is covered by the processor's hazard analysis and written preventive control plan, which may include microbiological analysis.</p></div>
+ </details>
+ <details>
+ <summary>When is cannabis microbial testing done for an edible?</summary>
+ <div class="sga-faq-a"><p>After the final step in production in which contaminants could have been introduced into, or concentrated in, the cannabis that will go into the edible. That is section 91(2)(b), and it puts the test at the last point where the result could still change.</p></div>
+ </details>
+ <details>
+ <summary>What are the microbial limits for cannabis in Canada?</summary>
+ <div class="sga-faq-a"><p>The Regulations do not print figures of their own. Section 94(2) requires generally accepted tolerance limits for human use, established in a publication listed in Schedule B to the Food and Drugs Act and appropriate for a product that is to be ingested.</p></div>
+ </details>
+ <details>
+ <summary>Who performs cannabis microbial testing?</summary>
+ <div class="sga-faq-a"><p>A third-party licensed analytical laboratory. Section 23 requires each one to retain a head of laboratory at the licensed site who is responsible for the testing. The processor's quality assurance person then approves the lot before it is made available for sale.</p></div>
+ </details>
+ </div>
+ </div>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a finished cannabis edible tested for microbes?","acceptedAnswer":{"@type":"Answer","text":"Section 91 of the Cannabis Regulations requires microbial and chemical contaminant testing on the cannabis used to produce an edible, not on the finished edible lot. The finished food is covered by the processor's hazard analysis and written preventive control plan, which may include microbiological analysis."}},{"@type":"Question","name":"When is cannabis microbial testing done for an edible?","acceptedAnswer":{"@type":"Answer","text":"After the final step in production in which contaminants could have been introduced into, or concentrated in, the cannabis that will go into the edible. That is section 91(2)(b), and it puts the test at the last point where the result could still change."}},{"@type":"Question","name":"What are the microbial limits for cannabis in Canada?","acceptedAnswer":{"@type":"Answer","text":"The Regulations do not print figures of their own. Section 94(2) requires generally accepted tolerance limits for human use, established in a publication listed in Schedule B to the Food and Drugs Act and appropriate for a product that is to be ingested."}},{"@type":"Question","name":"Who performs cannabis microbial testing?","acceptedAnswer":{"@type":"Answer","text":"A third-party licensed analytical laboratory. Section 23 requires each one to retain a head of laboratory at the licensed site who is responsible for the testing. The processor's quality assurance person then approves the lot before it is made available for sale."}}]}</script>
+</section>
+<footer class="site-footer">
+ <div class="wrap">
+ <div class="foot-warning">
+ <strong>Health warning</strong>
+ <p lang="en">WARNING: Cannabis can cause psychotic symptoms like severe paranoia. The risk is greatest in people younger than 25 or when using products higher in THC.</p>
+ <p lang="fr">MISE EN GARDE : Le cannabis peut entraîner des symptômes de troubles psychotiques comme une paranoïa grave. Le risque est le plus élevé chez les jeunes de moins de 25 ans ou chez les personnes qui consomment des produits à teneur élevée en THC.</p>
+ <p class="foot-warning-source">Health Canada / Santé Canada</p>
+ </div>
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <img class="brand-mark" src="/static/img/logo-vertical-negative.png" alt="Sophia’s Garden Artisan">
+ <p class="foot-name">Sophia's Garden (Artisan) Inc.</p>
+ <p>600 Montreal St., Thunder Bay, ON P7E 6P8, Canada</p>
+ <p><a href="tel:+18558885877">+1 (855) 888-5877</a><br>
+ <a href="mailto:contact@sophiasartisan.com">contact@sophiasartisan.com</a></p>
+ <p>Licensed by Health Canada &middot; Federally licensed producer</p>
+ </div>
+ <div class="foot-col">
+ <h4>Explore</h4>
+ <a href="/products/">Our Brands</a>
+ <a href="/brands/euphoreal/">Euphoreal</a>
+ <a href="/brands/infyn-extracts/">Infyn Extracts</a>
+ <a href="/our-story/">The Company</a>
+ <a href="/product-innovation/">Product Innovation</a>
+ <a href="/cannabinoid-formulation-science/">Formulation Science</a>
+ <a href="/canadian-craft-manufacturing/">Craft Manufacturing</a>
+ <a href="/co-manufacturing/">Co-Manufacturing</a>
+ <a href="/responsible-consumption/">Responsible Consumption</a>
+ <a href="/education/">Education</a>
+ <a href="/blog/">Blog</a>
+ <a href="/where-to-buy/">Where to Buy</a>
+ <a href="/servicing-areas/">Servicing Areas</a>
+ <a href="/careers/">Careers</a>
+ <a href="/for-retailers/">For Retailers</a>
+ <a href="/login/">Login</a>
+ <a href="/contact/">Contact</a>
+ </div>
+ <div class="foot-col">
+ <h4>Legal</h4>
+ <a href="/privacy/">Privacy Policy</a>
+ <a href="/terms/">Terms of Use</a>
+ <a href="/accessibility/">Accessibility</a>
+ 
+ </div>
+ </div>
+ <div class="foot-bottom">
+ <p>19+ &mdash; This site is intended for adults of legal age in Canada. Cannabis products are sold only through authorized retailers.</p>
+ <p>&copy; 2026 Sophia's Garden (Artisan) Inc. All rights reserved. Site by <a href="https://newlifemarketing.ca">Newlife Marketing</a>.</p>
+ </div>
+ </div>
+</footer>
+<script>
+(function () {
+ var t = document.getElementById('navToggle'), n = document.getElementById('siteNav');
+ t.addEventListener('click', function () {
+ var open = n.classList.toggle('open');
+ t.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+})();
+</script>
+</body>
+</html>
